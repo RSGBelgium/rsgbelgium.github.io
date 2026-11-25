@@ -50,7 +50,8 @@ export default async function Index() {
     // A fragment, not <main>: the root layout already wraps every page in the <main> landmark.
     <>
       <HeroSection
-        headline="Welcome to RSG Belgium"
+        headline="Welcome to"
+        headlineAccent="RSG Belgium"
         introText="Your hub for bioinformatics and computational biology students in Belgium. We connect, share, and grow together through workshops, symposia, and networking events."
         ctaLabel="Learn More About Us"
         ctaLink="/about"

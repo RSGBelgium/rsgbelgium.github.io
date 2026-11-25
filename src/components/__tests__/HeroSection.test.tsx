@@ -15,19 +15,49 @@ describe("HeroSection", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(props.headline);
   });
 
+  test("sets the accent line after the headline, with its last word in italic", () => {
+    render(<HeroSection {...props} headline="Welcome to" headlineAccent="RSG Belgium" />);
+    const h1 = screen.getByRole("heading", { level: 1 });
+    expect(h1).toHaveTextContent("Welcome to RSG Belgium");
+    expect(screen.getByText("Belgium")).toHaveClass("italic");
+    expect(screen.getByText("Belgium").parentElement).toHaveClass("accent");
+  });
+
   test("renders the intro text and the call-to-action link", () => {
     render(<HeroSection {...props} />);
     expect(screen.getByText(props.introText)).toBeInTheDocument();
     const cta = screen.getByRole("link", { name: props.ctaLabel });
     expect(cta).toHaveAttribute("href", props.ctaLink);
-    expect(cta).toHaveClass("button-inverse");
+    expect(cta).toHaveClass("button-inverse", "frost");
   });
 
-  test("shows the logo, with a variant for the dark theme", () => {
+  test("is the deep blue card that the nav pill turns dark over", () => {
     render(<HeroSection {...props} />);
-    const logos = screen.getAllByRole("img", { name: "RSG Belgium Logo" });
-    expect(logos).toHaveLength(2);
-    expect(logos[0]).toHaveClass("dark:hidden");
-    expect(logos[1]).toHaveClass("hidden", "dark:block");
+    const card = screen.getByRole("heading", { level: 1 }).closest("[data-nav-ground]");
+    expect(card).toHaveAttribute("data-nav-ground", "card");
+    expect(card).toHaveClass("grain");
+  });
+
+  test("puts the ground over the CSS beams and the figure after the card", () => {
+    render(
+      <HeroSection
+        {...props}
+        ground={<canvas data-testid="shader" />}
+        figure={<figure data-testid="paper" />}
+      />,
+    );
+    const card = screen.getByRole("heading", { level: 1 }).closest("[data-nav-ground]")!;
+    const shader = screen.getByTestId("shader");
+    const paper = screen.getByTestId("paper");
+
+    expect(card).toContainElement(shader);
+    expect(shader.closest('[aria-hidden="true"]')).not.toBeNull();
+    expect(card).not.toContainElement(paper);
+    expect(card.compareDocumentPosition(paper) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  test("renders no figure slot without a figure", () => {
+    const { container } = render(<HeroSection {...props} />);
+    expect(container.querySelector("section")!.children).toHaveLength(1);
   });
 });

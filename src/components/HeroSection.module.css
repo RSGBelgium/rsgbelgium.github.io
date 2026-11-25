@@ -1,0 +1,185 @@
+/*
+ * The home page's hero card (HeroSection.tsx).
+ *
+ * The section slides up under the header spacer (--nav-space), so the card
+ * starts 16px below the top of the page (10px on phones) and the fixed nav
+ * pill floats inside its top edge.
+ */
+
+.hero {
+  position: relative;
+  margin-top: calc(-1 * var(--nav-space));
+  padding: 16px 16px 0;
+}
+
+.card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: max(560px, 90vh);
+  border-radius: 20px;
+  /* The rounded clip again as a clip-path, so a WebGL canvas in the ground keeps the corners. */
+  clip-path: inset(0 round 20px);
+  background-color: rgb(var(--color-card));
+  color: rgb(var(--color-card-foreground));
+}
+
+@media (max-width: 767px) {
+  .hero {
+    padding: 10px 10px 0;
+  }
+
+  .card {
+    min-height: calc(100svh - 20px);
+    border-radius: 14px;
+    clip-path: inset(0 round 14px);
+  }
+}
+
+/* -------------------------------------------------------------------------
+   The ground: the card blue, a little deeper at the top where the pill
+   sits, crossed by three soft beams of light that gather towards the lower
+   edge, where the paper rises. Still: the shader brings the motion and the
+   pulse.
+   ------------------------------------------------------------------------- */
+.ground {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    rgb(0 38 96) 0%,
+    rgb(var(--color-card)) 42%,
+    rgb(var(--color-card)) 100%
+  );
+}
+
+.beam {
+  position: absolute;
+  border-radius: 50%;
+}
+
+/* A wide, faint band crossing from the left to the lower right. */
+.beamWide {
+  left: -30%;
+  top: 46%;
+  width: 135%;
+  height: 52%;
+  transform: rotate(-9deg);
+  background: radial-gradient(
+    closest-side,
+    rgb(var(--color-beam) / 0.5),
+    rgb(var(--color-beam) / 0.2) 55%,
+    rgb(var(--color-beam) / 0)
+  );
+}
+
+/* A narrower, brighter beam rising from the lower right. */
+.beamBright {
+  right: -38%;
+  top: 50%;
+  width: 110%;
+  height: 50%;
+  transform: rotate(-24deg);
+  background: radial-gradient(
+    closest-side,
+    rgb(var(--color-beam-light) / 0.4),
+    rgb(var(--color-beam-light) / 0.14) 48%,
+    rgb(var(--color-beam-light) / 0)
+  );
+}
+
+/* The pale light along the lower edge. */
+.beamLow {
+  left: 12%;
+  bottom: -34%;
+  width: 76%;
+  height: 62%;
+  background: radial-gradient(
+    closest-side,
+    rgb(var(--color-beam-light) / 0.42),
+    rgb(var(--color-beam) / 0.22) 52%,
+    rgb(var(--color-beam) / 0)
+  );
+}
+
+/* The scrim: the card blue, deepened behind the headline, intro and button. */
+.scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    62% 56% at 50% 36%,
+    rgb(0 28 74 / 0.62) 0%,
+    rgb(0 28 74 / 0.3) 46%,
+    rgb(0 28 74 / 0) 74%
+  );
+}
+
+/* -------------------------------------------------------------------------
+   The copy
+   ------------------------------------------------------------------------- */
+.copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: max(148px, 19vh) 24px 96px;
+  text-align: center;
+}
+
+.title {
+  max-width: 17em;
+  font-size: clamp(2.625rem, 5.2vw, 5.5rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.accent {
+  display: block;
+  color: rgb(var(--color-beam-light));
+}
+
+.italic {
+  font-style: italic;
+}
+
+.intro {
+  max-width: 36rem;
+  margin-top: 26px;
+  color: rgb(var(--color-card-foreground) / 0.86);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+.cta {
+  margin-top: 34px;
+}
+
+@media (max-width: 767px) {
+  .copy {
+    padding: max(112px, 16svh) 18px 64px;
+  }
+
+  .title {
+    font-size: clamp(2.25rem, 10.5vw, 3rem);
+  }
+
+  .intro {
+    margin-top: 20px;
+    font-size: 1rem;
+  }
+
+  .cta {
+    margin-top: 28px;
+  }
+}
+
+/* The figure that rises over the card's lower edge. */
+.figure {
+  position: relative;
+  z-index: 2;
+}
