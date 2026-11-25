@@ -1,0 +1,124 @@
+{
+  "family": "Homeodomain",
+  "accession": "PF00046",
+  "version": "PF00046.37",
+  "database": "Pfam",
+  "release": "Pfam 39.0",
+  "interproRelease": "InterPro 111.0",
+  "alignment": "seed",
+  "seedSequences": 135,
+  "url": "https://www.ebi.ac.uk/interpro/entry/pfam/PF00046/",
+  "downloadUrl": "https://www.ebi.ac.uk/interpro/api/entry/pfam/PF00046/?annotation=alignment:seed",
+  "retrieved": "2026-11-25",
+  "licence": "CC0 1.0",
+  "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "licenceStatement": "https://interpro-documentation.readthedocs.io/en/latest/license.html",
+  "columns": 57,
+  "firstPosition": 2,
+  "classes": {
+    "hydrophobic": "GAVLIMFWP",
+    "polar": "STCNQY",
+    "charged": "DEKRH"
+  },
+  "rows": [
+    {
+      "id": "PDX1_HUMAN/147-203",
+      "name": "PDX1_HUMAN",
+      "uniprot": "P52945.1",
+      "organism": "Homo sapiens",
+      "start": 147,
+      "end": 203,
+      "seq": "KRTRTAYTRAQLLELEKEFLFNKYISRPRRVELAVMLNLTERHIKIWFQNRRMKWKK"
+    },
+    {
+      "id": "HXC13_HUMAN/261-317",
+      "name": "HXC13_HUMAN",
+      "uniprot": "P31276.3",
+      "organism": "Homo sapiens",
+      "start": 261,
+      "end": 317,
+      "seq": "RKKRVPYTKVQLKELEKEYAASKFITKEKRRRISATTNLSERQVTIWFQNRRVKEKK"
+    },
+    {
+      "id": "PO5F1_MOUSE/224-280",
+      "name": "PO5F1_MOUSE",
+      "uniprot": "P20263.1",
+      "organism": "Mus musculus",
+      "start": 224,
+      "end": 280,
+      "seq": "KRKRTSIENRVRWSLETMFLKCPKPSLQQITHIANQLGLEKDVVRVWFCNRRQKGKR"
+    },
+    {
+      "id": "NKX25_RAT/138-194",
+      "name": "NKX25_RAT",
+      "uniprot": "O35767.1",
+      "organism": "Rattus norvegicus",
+      "start": 138,
+      "end": 194,
+      "seq": "RKPRVLFSQAQVYELERRFKQQRYLSPAERDQLASVLKLTSTQVKIWFQNRRYKCKR"
+    },
+    {
+      "id": "HMD2_CHICK/2-58",
+      "name": "HMD2_CHICK",
+      "uniprot": "Q02814.1",
+      "organism": "Gallus gallus",
+      "start": 2,
+      "end": 58,
+      "seq": "EKYRVVYTDHQRLELEKEFHCNRYITIRRKSELAVNLGLSERQVKSWFQNRRAKERK"
+    },
+    {
+      "id": "RX1_DANRE/138-194",
+      "name": "RX1_DANRE",
+      "uniprot": "O42356.2",
+      "organism": "Danio rerio",
+      "start": 138,
+      "end": 194,
+      "seq": "RRNRTTFTTYQLHELERAFEKSHYPDVYSREELAMKVNLPEVRVQVWFQNRRAKWRR"
+    },
+    {
+      "id": "BCD_DROME/98-154",
+      "name": "BCD_DROME",
+      "uniprot": "P09081.3",
+      "organism": "Drosophila melanogaster",
+      "start": 98,
+      "end": 154,
+      "seq": "RRTRTTFTSSQIAELEQHFLQGRYLTAPRLADLSAKLALGTAQVKIWFKNRRRRHKI"
+    },
+    {
+      "id": "TIN_DROME/302-358",
+      "name": "TIN_DROME",
+      "uniprot": "P22711.2",
+      "organism": "Drosophila melanogaster",
+      "start": 302,
+      "end": 358,
+      "seq": "RKPRVLFSQAQVLELECRFRLKKYLTGAEREIIAQKLNLSATQVKIWFQNRRYKSKR"
+    },
+    {
+      "id": "MAB5_CAEEL/118-174",
+      "name": "MAB5_CAEEL",
+      "uniprot": "P10038.3",
+      "organism": "Caenorhabditis elegans",
+      "start": 118,
+      "end": 174,
+      "seq": "KRTRQTYSRSQTLELEKEFHYHKYLTRKRRQEISETLHLTERQVKIWFQNRRMKHKK"
+    },
+    {
+      "id": "PHO2_YEAST/78-134",
+      "name": "PHO2_YEAST",
+      "uniprot": "P07269.1",
+      "organism": "Saccharomyces cerevisiae",
+      "start": 78,
+      "end": 134,
+      "seq": "RPKRTRAKGEALDVLKRKFEINPTPSLVERKKISDLIGMPEKNVRIWFQNRRAKLRK"
+    },
+    {
+      "id": "ANL2_ARATH/135-191",
+      "name": "ANL2_ARATH",
+      "uniprot": "Q0WV12.1",
+      "organism": "Arabidopsis thaliana",
+      "start": 135,
+      "end": 191,
+      "seq": "KKRYHRHTPQQIQELESMFKECPHPDEKQRLELSKRLCLETRQVKFWFQNRRTQMKT"
+    }
+  ]
+}
