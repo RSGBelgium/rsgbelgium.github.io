@@ -1,10 +1,8 @@
 import {
-  BEAT_PERIOD,
-  BPM,
   createBeamRenderer,
   FALLBACK_PALETTE,
-  heartbeat,
   parseColor,
+  readColor,
   readPalette,
 } from "../beam-renderer";
 
@@ -34,55 +32,29 @@ describe("parseColor", () => {
   });
 });
 
+describe("readColor", () => {
+  test("takes the first name that holds a colour, else the fallback", () => {
+    const style = styleWith({ "--a": "nonsense", "--b": "#000000" });
+    expect(readColor(style, ["--a", "--b"], [1, 1, 1])).toEqual([0, 0, 0]);
+    expect(readColor(style, ["--missing"], [1, 1, 1])).toEqual([1, 1, 1]);
+  });
+});
+
 describe("readPalette", () => {
   test("falls back to the Direction C colours when the tokens are missing", () => {
     expect(readPalette(styleWith({}))).toEqual(FALLBACK_PALETTE);
     expect(FALLBACK_PALETTE.card).toEqual(parseColor("#00347D"));
     expect(FALLBACK_PALETTE.beam).toEqual(parseColor("#4F86E0"));
     expect(FALLBACK_PALETTE.beamLight).toEqual(parseColor("#BBD3FF"));
-    expect(FALLBACK_PALETTE.pulse).toEqual(parseColor("#E385EC"));
   });
 
   test("reads --color-* tokens first, then the short names", () => {
     const palette = readPalette(
-      styleWith({
-        "--color-card": "1 2 3",
-        "--card": "#ffffff",
-        "--beam": "#000000",
-        "--color-pulse": "rgb(255, 0, 0)",
-      }),
+      styleWith({ "--color-card": "1 2 3", "--card": "#ffffff", "--beam": "#000000" }),
     );
     expect(palette.card).toEqual([1 / 255, 2 / 255, 3 / 255]);
     expect(palette.beam).toEqual([0, 0, 0]);
     expect(palette.beamLight).toEqual(FALLBACK_PALETTE.beamLight);
-    expect(palette.pulse).toEqual([1, 0, 0]);
-  });
-});
-
-describe("heartbeat", () => {
-  test("beats at a resting heart rate of 62 bpm", () => {
-    expect(BPM).toBe(62);
-    expect(BEAT_PERIOD).toBeCloseTo(60 / 62);
-    for (const t of [0.1, 0.37, 0.8]) {
-      expect(heartbeat(t + BEAT_PERIOD)).toBeCloseTo(heartbeat(t));
-      expect(heartbeat(t + 7 * BEAT_PERIOD)).toBeCloseTo(heartbeat(t));
-    }
-  });
-
-  test("peaks at 1 on the first beat, with a weaker second beat (lub-dub)", () => {
-    expect(heartbeat(0.05)).toBeCloseTo(1);
-    const second = heartbeat(BEAT_PERIOD * 0.3 + 0.04);
-    expect(second).toBeGreaterThan(0.55);
-    expect(second).toBeLessThan(1);
-    expect(heartbeat(BEAT_PERIOD * 0.98)).toBeLessThan(0.1);
-  });
-
-  test("stays within 0..1", () => {
-    for (let t = -2; t < 4; t += 0.013) {
-      const value = heartbeat(t);
-      expect(value).toBeGreaterThanOrEqual(0);
-      expect(value).toBeLessThanOrEqual(1);
-    }
   });
 });
 

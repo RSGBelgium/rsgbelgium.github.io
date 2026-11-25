@@ -2,7 +2,8 @@
 
 /**
  * The hero card's moving ground: soft light beams in the card's blue that
- * beat like a resting heart (see beam-renderer.ts for the look).
+ * slowly cross and part (see beam-renderer.ts for the look). The heartbeat
+ * is the molecule's (MoleculeShader); the beams only drift.
  *
  * Put it in the hero card's ground layer: an element that covers the card,
  * is positioned and clips its content. The canvas fills that element. Mark
@@ -12,58 +13,26 @@
  * - It starts after the page has loaded, and draws at most 30 frames a second.
  * - It pauses while the card is off screen or the tab is hidden.
  * - Under `prefers-reduced-motion` it draws one still frame and stops.
- * - Phones (under 720 px) get no WebGL: a still picture of the beams instead.
+ * - Phones (under 768 px) get no WebGL: a still picture of the beams instead.
  * - Without WebGL the canvas stays transparent and the card's own CSS ground
  *   shows. The canvas fades in over that ground once its first frame is drawn.
- * - Colours come from the theme tokens `card`, `beam`, `beam-light` and
- *   `pulse` (see readPalette), and follow a theme switch.
+ * - Colours come from the theme tokens `card`, `beam` and `beam-light`
+ *   (see readPalette), and follow a theme switch.
  */
 
 import { useEffect, useRef } from "react";
-import {
-  createBeamRenderer,
-  DEFAULT_ZONE,
-  heartbeat,
-  readPalette,
-  type Zone,
-} from "./beam-renderer";
-import { subscribeHeroProgress } from "./hero-progress";
+import { afterLoad } from "./after-load";
+import { createBeamRenderer, DEFAULT_ZONE, readPalette, type Zone } from "./beam-renderer";
 import styles from "./BeamShader.module.css";
 
 /** Below this width the card shows the still picture and WebGL never starts. */
-const PHONE_QUERY = "(max-width: 719px)";
+const PHONE_QUERY = "(max-width: 767px)";
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 /** Backing store scale, times devicePixelRatio capped at 1: the beams are soft, half resolution is enough. */
 const RESOLUTION = 0.5;
 const MAX_FPS = 30;
 /** The moment of the sweep drawn as the still frame. */
 const STILL_TIME = 12;
-
-/**
- * Runs `start` once the page has loaded and the browser is idle.
- *
- * @returns A function that cancels it if it hasn't run yet
- */
-function afterLoad(start: () => void): () => void {
-  // Safari has no requestIdleCallback
-  const hasIdle = typeof window.requestIdleCallback === "function";
-  let cancelled = false;
-  let idle = 0;
-  const run = () => {
-    if (cancelled) return;
-    idle = hasIdle
-      ? window.requestIdleCallback(start, { timeout: 600 })
-      : window.setTimeout(start, 0);
-  };
-  if (document.readyState === "complete") run();
-  else window.addEventListener("load", run, { once: true });
-  return () => {
-    cancelled = true;
-    window.removeEventListener("load", run);
-    if (hasIdle) window.cancelIdleCallback(idle);
-    else window.clearTimeout(idle);
-  };
-}
 
 /**
  * The copy's zone in the canvas's coordinates: the union of the elements
@@ -109,22 +78,21 @@ function startBeams(canvas: HTMLCanvasElement): (() => void) | undefined {
   let last = -Infinity;
   let drawn = false;
 
-  const draw = (t: number, beat: number) => {
-    renderer.draw(t, beat);
+  const draw = (t: number) => {
+    renderer.draw(t);
     if (!drawn) {
       drawn = true;
       canvas.dataset.ready = "true";
     }
   };
   // a paused canvas keeps its last frame; after a resize or a colour change it needs a new one
-  const redraw = () => (reduce.matches ? draw(STILL_TIME, 0) : draw(now(), 0));
+  const redraw = () => draw(reduce.matches ? STILL_TIME : now());
 
   const frame = (ms: number) => {
     raf = requestAnimationFrame(frame);
     if (ms - last < 1000 / MAX_FPS - 2) return;
     last = ms;
-    const t = now();
-    draw(t, heartbeat(t));
+    draw(now());
   };
 
   const update = () => {
@@ -181,11 +149,6 @@ function startBeams(canvas: HTMLCanvasElement): (() => void) | undefined {
   document.addEventListener("visibilitychange", onVisibility);
   reduce.addEventListener("change", update);
 
-  // the shade under the copy fades as the paper rises and the copy scrolls away
-  const unsubscribe = subscribeHeroProgress((progress) => {
-    renderer.setZoneStrength(reduce.matches ? 1 : Math.max(0, Math.min(1, 1 - progress * 2)));
-  });
-
   // a lost GPU context (driver reset, too many contexts): fade back to the CSS ground
   const onContextLost = (event: Event) => {
     event.preventDefault();
@@ -206,7 +169,6 @@ function startBeams(canvas: HTMLCanvasElement): (() => void) | undefined {
     document.removeEventListener("visibilitychange", onVisibility);
     reduce.removeEventListener("change", update);
     canvas.removeEventListener("webglcontextlost", onContextLost);
-    unsubscribe();
     renderer.dispose();
     delete canvas.dataset.ready;
   };

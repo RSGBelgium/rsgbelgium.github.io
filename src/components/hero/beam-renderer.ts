@@ -5,11 +5,9 @@
  *
  * Three long soft beams, bent by low-frequency noise, rotate at different
  * rates around drifting offsets, so they cross, part and cross again (a full
- * sweep takes about 40 s). They beat like a resting heart, lub-dub at 62 bpm:
- * on each beat the brightest parts of the beams turn towards the pulse pink,
- * brighten a little and widen a touch, then settle back to blue. Under the
- * hero copy the beams keep their shape but drop to a darker blue, which keeps
- * the white type readable; that shade fades out as the paper rises.
+ * sweep takes about 40 s). The heartbeat lives in the molecule's dots, not
+ * here: the beams only drift. Under the hero copy they keep their shape but
+ * drop to a darker blue, which keeps the white type readable.
  *
  * BeamShader.tsx decides when to draw; this file only knows WebGL.
  */
@@ -17,7 +15,7 @@
 /** A colour in sRGB, each channel 0..1. */
 export type RGB = [number, number, number];
 
-/** The four colours the beams are made of, from the theme tokens. */
+/** The colours the beams are made of, from the theme tokens. */
 export interface BeamPalette {
   /** The card's flat blue: the ground the beams cross. */
   card: RGB;
@@ -25,12 +23,10 @@ export interface BeamPalette {
   beam: RGB;
   /** The beams' bright cores. */
   beamLight: RGB;
-  /** The heartbeat: only the brightest parts of the beams, and only on the beat. */
-  pulse: RGB;
 }
 
 /**
- * The area of the hero copy in card coordinates (0..1, y up): centre and
+ * The area of the hero copy in canvas coordinates (0..1, y up): centre and
  * radii of the soft shape under which the beams turn darker.
  */
 export interface Zone {
@@ -39,12 +35,6 @@ export interface Zone {
   rx: number;
   ry: number;
 }
-
-/** Resting heart rate of the beat. */
-export const BPM = 62;
-
-/** One beat in seconds. */
-export const BEAT_PERIOD = 60 / BPM;
 
 /** The zone used when the card holds no element marked `data-beam-zone`. */
 export const DEFAULT_ZONE: Zone = { cx: 0.5, cy: 0.55, rx: 0.34, ry: 0.24 };
@@ -82,8 +72,27 @@ export function parseColor(value: string): RGB | null {
   return rgb.map((c) => c / 255) as RGB;
 }
 
+/**
+ * Reads one colour from the first of `names` that holds a valid colour.
+ *
+ * @param style - Computed style of an element that sees the tokens, e.g. `<html>`
+ * @param names - Custom property names, tried in order
+ * @param fallback - Used when none of them is set
+ */
+export function readColor(
+  style: Pick<CSSStyleDeclaration, "getPropertyValue">,
+  names: string[],
+  fallback: RGB,
+): RGB {
+  for (const name of names) {
+    const colour = parseColor(style.getPropertyValue(name));
+    if (colour) return colour;
+  }
+  return fallback;
+}
+
 /** sRGB 0..1 from "#RRGGBB". */
-function hex(value: string): RGB {
+export function hex(value: string): RGB {
   return parseColor(value) as RGB;
 }
 
@@ -92,53 +101,18 @@ export const FALLBACK_PALETTE: BeamPalette = {
   card: hex("#00347D"),
   beam: hex("#4F86E0"),
   beamLight: hex("#BBD3FF"),
-  pulse: hex("#E385EC"),
-};
-
-/** Token names per colour, in the order they are tried. */
-const TOKENS: Record<keyof BeamPalette, string[]> = {
-  card: ["--color-card", "--card"],
-  beam: ["--color-beam", "--beam"],
-  beamLight: ["--color-beam-light", "--beam-light"],
-  pulse: ["--color-pulse", "--pulse"],
 };
 
 /**
- * Reads the beam colours from the theme's CSS custom properties.
- *
- * @param style - Computed style of an element that sees the tokens, e.g. `<html>`
- * @returns Each colour from its token, or from {@link FALLBACK_PALETTE} when the token is missing
+ * Reads the beam colours from the theme's CSS custom properties: the
+ * site's `--color-*` tokens first, then the short names.
  */
 export function readPalette(style: Pick<CSSStyleDeclaration, "getPropertyValue">): BeamPalette {
-  const palette = { ...FALLBACK_PALETTE };
-  for (const key of Object.keys(TOKENS) as (keyof BeamPalette)[]) {
-    for (const name of TOKENS[key]) {
-      const colour = parseColor(style.getPropertyValue(name));
-      if (colour) {
-        palette[key] = colour;
-        break;
-      }
-    }
-  }
-  return palette;
-}
-
-/**
- * The heartbeat envelope: a strong beat and a weaker one 30% of a period
- * later (lub-dub), each rising fast and decaying slowly.
- *
- * @param t - Time in seconds
- * @returns 0 (at rest) to 1 (the peak of the first beat)
- */
-export function heartbeat(t: number): number {
-  const phase = ((t % BEAT_PERIOD) + BEAT_PERIOD) % BEAT_PERIOD;
-  const pulse = (at: number, amp: number, rise: number, tau: number) => {
-    const x = phase - at;
-    if (x < 0) return 0;
-    if (x < rise) return amp * (x / rise);
-    return amp * Math.exp(-(x - rise) / tau);
+  return {
+    card: readColor(style, ["--color-card", "--card"], FALLBACK_PALETTE.card),
+    beam: readColor(style, ["--color-beam", "--beam"], FALLBACK_PALETTE.beam),
+    beamLight: readColor(style, ["--color-beam-light", "--beam-light"], FALLBACK_PALETTE.beamLight),
   };
-  return Math.min(1, pulse(0, 1, 0.05, 0.22) + pulse(BEAT_PERIOD * 0.3, 0.55, 0.04, 0.18));
 }
 
 const VERTEX_SHADER = "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}";
@@ -151,10 +125,8 @@ precision mediump float;
 #endif
 uniform vec2 u_res;      // backing store size in px
 uniform float u_t;       // seconds
-uniform float u_beat;    // heartbeat envelope, 0..1
-uniform vec4 u_zone;     // the copy's zone: centre xy, radii zw (card uv, y up)
-uniform float u_zk;      // how much the zone applies (fades out as the paper rises)
-uniform vec3 u_top, u_card, u_floor, u_beam, u_light, u_peak, u_pulse;   // linear RGB
+uniform vec4 u_zone;     // the copy's zone: centre xy, radii zw (canvas uv, y up)
+uniform vec3 u_top, u_card, u_floor, u_beam, u_light, u_peak;   // linear RGB
 
 float hash(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
 float noise(vec2 p){
@@ -182,13 +154,12 @@ void main(){
   vec2 uv = gl_FragCoord.xy / u_res;
   vec2 p = (uv - .5) * vec2(u_res.x / u_res.y, 1.);
   float t = u_t;
-  float w0 = 1.0 + .06 * u_beat * 2.5;
 
   // three beams turning at different rates around drifting offsets
   float om = 6.2831853 / 40.;
-  float b1 = beam(p, t * om + .6,           .12 * sin(t * .05),        .19 * w0, 0.0, t);
-  float b2 = beam(p, -t * om * .62 + 2.1,   .22 * sin(t * .037 + 2.),  .16 * w0, 4.7, t);
-  float b3 = beam(p, t * om * .41 + 3.9,    .30 * cos(t * .043 + 1.),  .27 * w0, 9.1, t);
+  float b1 = beam(p, t * om + .6,           .12 * sin(t * .05),        .19, 0.0, t);
+  float b2 = beam(p, -t * om * .62 + 2.1,   .22 * sin(t * .037 + 2.),  .16, 4.7, t);
+  float b3 = beam(p, t * om * .41 + 3.9,    .30 * cos(t * .043 + 1.),  .27, 9.1, t);
   float f = b1 + b2 + .7 * b3;
 
   // the card's blue, darkest at the top so the nav and the headline keep their floor
@@ -198,18 +169,15 @@ void main(){
 
   // the copy's zone: a soft superellipse over the headline and the intro, no edge to see
   vec2 dz = (uv - u_zone.xy) / u_zone.zw; dz *= dz;
-  float zone = (1. - smoothstep(.12, 1.45, dot(dz, dz))) * u_zk;
+  float zone = 1. - smoothstep(.12, 1.45, dot(dz, dz));
 
-  float gain = 1. + .25 * u_beat;
   float lift = f * (1. - top * .55);
-  vec3 col = mix(ground, u_beam, smoothstep(0., 1.0, lift * .8));
-  col = mix(col, u_light, smoothstep(.7, 1.7, lift) * min(gain, 1.3));
-  col = mix(col, u_peak, smoothstep(1.35, 2.05, lift) * .45 * gain);
-  // the heartbeat: the brightest cores of the beams take a tint of the pulse pink, then let it go
-  col = mix(col, u_pulse, smoothstep(1.05, 1.9, lift) * u_beat * .34);
+  // kept calm: the molecule in front carries the light and the beat
+  vec3 col = mix(ground, u_beam, smoothstep(0., 1.0, lift * .72));
+  col = mix(col, u_light, smoothstep(.9, 1.9, lift) * .7);
+  col = mix(col, u_peak, smoothstep(1.5, 2.2, lift) * .3);
   vec3 dim = mix(ground, mix(u_card, u_beam, .40), smoothstep(0., 1.0, lift * .8));
   col = mix(col, dim, zone);
-  col *= 1. + .04 * u_beat;
 
   gl_FragColor = vec4(srgb(col), 1.);
 }`;
@@ -219,16 +187,13 @@ export interface BeamRenderer {
   /** Sets the canvas's backing store size in pixels (this clears it: draw again). */
   setSize(width: number, height: number): void;
   setZone(zone: Zone): void;
-  /** 1: the copy's zone is fully shaded; 0: no shade. */
-  setZoneStrength(strength: number): void;
   setPalette(palette: BeamPalette): void;
   /**
    * Draws one frame.
    *
    * @param t - Time in seconds
-   * @param beat - The heartbeat envelope at that time, 0..1
    */
-  draw(t: number, beat: number): void;
+  draw(t: number): void;
   /** Frees the GPU resources. The renderer can't draw after this. */
   dispose(): void;
 }
@@ -300,16 +265,13 @@ export function createBeamRenderer(canvas: HTMLCanvasElement): BeamRenderer | nu
   const u = {
     res: uniform("u_res"),
     t: uniform("u_t"),
-    beat: uniform("u_beat"),
     zone: uniform("u_zone"),
-    zk: uniform("u_zk"),
     top: uniform("u_top"),
     card: uniform("u_card"),
     floor: uniform("u_floor"),
     beam: uniform("u_beam"),
     light: uniform("u_light"),
     peak: uniform("u_peak"),
-    pulse: uniform("u_pulse"),
   };
 
   const setPalette = (palette: BeamPalette) => {
@@ -325,12 +287,10 @@ export function createBeamRenderer(canvas: HTMLCanvasElement): BeamRenderer | nu
     context.uniform3fv(u.beam, mixRGB(card, beam, 0.85));
     context.uniform3fv(u.light, light);
     context.uniform3fv(u.peak, mixRGB(light, WHITE, 0.25));
-    context.uniform3fv(u.pulse, toLinear(palette.pulse));
   };
 
   setPalette(FALLBACK_PALETTE);
   context.uniform4f(u.zone, DEFAULT_ZONE.cx, DEFAULT_ZONE.cy, DEFAULT_ZONE.rx, DEFAULT_ZONE.ry);
-  context.uniform1f(u.zk, 1);
 
   return {
     setSize(width, height) {
@@ -344,13 +304,9 @@ export function createBeamRenderer(canvas: HTMLCanvasElement): BeamRenderer | nu
     setZone(zone) {
       context.uniform4f(u.zone, zone.cx, zone.cy, zone.rx, zone.ry);
     },
-    setZoneStrength(strength) {
-      context.uniform1f(u.zk, strength);
-    },
     setPalette,
-    draw(t, beat) {
+    draw(t) {
       context.uniform1f(u.t, t);
-      context.uniform1f(u.beat, beat);
       context.drawArrays(context.TRIANGLES, 0, 3);
     },
     dispose() {

@@ -58,7 +58,7 @@ describe("BeamShader", () => {
   });
 
   test("never starts WebGL on phones", async () => {
-    mockMatchMedia(["max-width: 719px"]);
+    mockMatchMedia(["max-width: 767px"]);
     await renderInCard();
     expect(getContext).not.toHaveBeenCalled();
   });
