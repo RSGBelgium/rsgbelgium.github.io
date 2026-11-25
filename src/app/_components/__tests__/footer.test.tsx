@@ -44,6 +44,16 @@ describe("Footer", () => {
     );
   });
 
+  test("shows the ISCB logo, with a variant for the dark theme", () => {
+    render(<Footer />);
+    const logos = screen.getAllByRole("img", { name: "RSG Belgium Logo" });
+    expect(logos).toHaveLength(2);
+    expect(logos[0]).toHaveAttribute("src", "/images/logo/rsgBe.svg");
+    expect(logos[0]).toHaveClass("dark:hidden");
+    expect(logos[1]).toHaveAttribute("src", "/images/logo/rsgBe_light.svg");
+    expect(logos[1]).toHaveClass("hidden", "dark:block");
+  });
+
   test("has no Twitter or Facebook links", () => {
     const { container } = render(<Footer />);
     expect(container.innerHTML).not.toMatch(/twitter|facebook/i);
