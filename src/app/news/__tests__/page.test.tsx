@@ -16,6 +16,7 @@ const posts: Post[] = [
     date: "2026-05-15",
     excerpt: "The newest excerpt.",
     coverImage: "/images/poster/newest.png",
+    coverImageSize: { width: 1200, height: 1600 },
   }),
   makePost({
     slug: "2026-04-09-second",
@@ -23,6 +24,7 @@ const posts: Post[] = [
     date: "2026-04-09",
     excerpt: "Second.",
     cardImage: "/images/poster/second.webp",
+    cardImageSize: { width: 1080, height: 1350 },
   }),
   makePost({ slug: "2026-03-12-third", title: "Third post", date: "2026-03-12" }),
 ];
@@ -79,8 +81,10 @@ describe("News page", () => {
 
   test("gives every preview a picture: its card or cover image, or else the RSG-Belgium logo", async () => {
     const { container } = await renderNewsPage();
-    // The pictures sit in the hidden links that duplicate the titles (the bylines have images too).
-    const pictures = [...container.querySelectorAll('a[aria-hidden="true"] img')];
+    // Each card's picture comes before its byline, which may have an image too.
+    const pictures = [...container.querySelectorAll("article")].map(
+      (card) => card.querySelector("img") as HTMLImageElement,
+    );
     expect(pictures.map(originalSrc)).toEqual([
       "/images/poster/newest.png",
       "/images/poster/second.webp",

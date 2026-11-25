@@ -1,60 +1,23 @@
 /**
- * Featured news section component.
+ * Featured news section component: the home page's latest news.
  *
- * Renders a grid of recent news posts with picture, title, date, excerpt, and link.
- *
- * Each card has exactly one link, the post title, stretched over the whole
- * card (a "stretched link"): keyboard and screen-reader users meet one link
- * per post instead of three (image, title, "Read more"), while the whole
- * card is still clickable (`link-card` in globals.css). The card shows the
- * focus outline when the link is focused.
+ * The section heading with "View All News" beside it, then one card per
+ * post (NewsCard): the post's poster or photo, its date, title and excerpt,
+ * and a "Read more" cue. A post without a picture shows the RSG-Belgium
+ * logo in its place. Each card's only link is its title, stretched over the
+ * whole card.
  */
 
 import React from "react";
-import cn from "classnames";
-import Image from "next/image";
-import Link from "next/link";
-import { Post } from "@/interfaces/post"; // Assuming Post interface exists
-import Button from "./Button"; // Reusable button
-import CardLogo from "@/app/_components/card-logo";
+import type { PostWithPicture } from "@/lib/post-picture";
+import Button from "./Button";
 import Container from "@/app/_components/container";
-import DateFormatter from "@/app/_components/date-formatter"; // Date formatter
-import { cardImageOf } from "@/lib/card-image";
-import { postPath } from "@/lib/urls";
+import { SECTION_HEADING } from "@/app/_components/page-header";
+import NewsCard from "./NewsCard";
 
 interface FeaturedNewsProps {
-  posts: Post[];
-}
-
-/** A card picture fades a little when the card is hovered. */
-const HOVER_FADE = "group-hover:opacity-90 transition-opacity duration-200";
-
-/**
- * A card's picture, in a full-width, 12rem-tall box: the post's card image
- * (see cardImageOf) or, for a post without one, the RSG-Belgium logo.
- *
- * Decorative: the title says what the post is about. The image fills the
- * box (cropped with object-cover), so next/image's `fill` mode needs no
- * intrinsic size; `sizes` matches the grid columns. The crop keeps the top
- * of the image (object-top), where a poster has its title, as the previews
- * on /news do.
- *
- * @param post - The post on the card
- */
-function CardPicture({ post }: { post: Post }) {
-  const image = cardImageOf(post);
-  if (!image) return <CardLogo className={cn("h-48", HOVER_FADE)} />;
-  return (
-    <div className="relative h-48">
-      <Image
-        src={image.src}
-        alt=""
-        fill
-        sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-        className={cn("object-cover object-top", HOVER_FADE)}
-      />
-    </div>
-  );
+  /** The latest posts, with their pictures (withPictures in src/lib/post-picture.ts). */
+  posts: PostWithPicture[];
 }
 
 /**
@@ -68,48 +31,19 @@ const FeaturedNews: React.FC<FeaturedNewsProps> = ({ posts }) => {
   }
 
   return (
-    <section className="py-16 md:py-24">
+    <section className="pb-12 pt-16 md:pb-16 md:pt-24">
       <Container>
-        <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 text-foreground">
-          Latest News
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {posts.map((post) => (
-            <article
-              key={post.slug}
-              className="link-card group bg-surface border border-border rounded-lg shadow-lg overflow-hidden flex flex-col transition-shadow hover:shadow-xl"
-            >
-              <CardPicture post={post} />
-              <div className="p-6 flex-grow">
-                <h3 className="text-xl font-semibold mb-2">
-                  {/* The card's only link: .link-card-link stretches it over the whole card. */}
-                  <Link
-                    href={postPath(post.slug)}
-                    className="link-card-link text-link hover:underline"
-                  >
-                    {post.title}
-                  </Link>
-                </h3>
-                <div className="text-sm text-foreground-muted mb-3">
-                  <DateFormatter dateString={post.date} />
-                </div>
-                {post.excerpt && (
-                  <p className="text-foreground leading-relaxed mb-4 text-sm">{post.excerpt}</p>
-                )}
-              </div>
-              {/* A visual cue only: the title link above already leads to the post. */}
-              <div className="p-6 pt-0" aria-hidden="true">
-                <span className="text-link group-hover:underline font-medium text-sm">
-                  Read more &rarr;
-                </span>
-              </div>
-            </article>
-          ))}
-        </div>
-        <div className="text-center mt-12">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-4 md:mb-10">
+          <h2 className={SECTION_HEADING}>Latest News</h2>
           <Button href="/news" variant="secondary">
             View All News
           </Button>
+        </div>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-5">
+          {posts.map((post) => (
+            // The "Read more" cue is a visual cue only: the title link already leads to the post.
+            <NewsCard key={post.slug} post={post} cue="Read more &rarr;" />
+          ))}
         </div>
       </Container>
     </section>

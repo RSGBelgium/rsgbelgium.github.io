@@ -14,6 +14,7 @@ import SponsorCallout from "@/components/SponsorCallout";
 import TeamSpotlight from "@/components/TeamSpotlight";
 import { Metadata } from "next";
 import { pageAlternates } from "@/lib/metadata";
+import { withPictures } from "@/lib/post-picture";
 
 // The title is the layout's default title; the share image is the site-wide default.
 export const metadata: Metadata = {
@@ -29,7 +30,8 @@ export const metadata: Metadata = {
  */
 async function getHomepageData() {
   const allPosts = await getAllPosts(); // Already sorts by date desc in api.ts
-  const latestNews = allPosts.slice(0, 3);
+  // Each card shows the post's cover, or else the first poster or photo in its text.
+  const latestNews = await withPictures(allPosts.slice(0, 3));
 
   // Already sorted by `order` (president and officers first), then by name.
   const allMembers = await getAllMembers();
