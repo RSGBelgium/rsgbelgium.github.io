@@ -47,6 +47,17 @@ describe("MoleculeShader", () => {
     expect(structure.pdb).toBe("2H1K");
   });
 
+  test("captions the drawing in plain text under it, not on a glass chip", async () => {
+    mockMatchMedia([]);
+    const { container } = await renderMolecule();
+    const caption = screen.getByText(/PDX1 homeodomain bound to DNA/);
+    expect(caption.tagName).toBe("FIGCAPTION");
+    expect(caption).not.toHaveClass("glass");
+    expect(caption).not.toHaveClass("frost");
+    const frame = container.querySelector('[aria-hidden="true"]')!;
+    expect(frame.compareDocumentPosition(caption) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
   test("shows a still picture of the drawing, hidden from screen readers with the canvas", async () => {
     mockMatchMedia([]);
     const { container } = await renderMolecule();

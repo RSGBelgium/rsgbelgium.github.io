@@ -39,17 +39,33 @@
   opacity: 0;
 }
 
-/* A small card of the site's dark glass (the `glass` class, as the nav pill),
-   so the white caption keeps its contrast whatever beam passes behind it. */
+/* A plain caption under the drawing: small white mono type. Under the letters
+   lie a 1px outline (eight hard shadows) and a soft halo, both in the card's
+   deepest blue: invisible on the card's own blue, they keep the white text
+   above AA contrast where a bright beam passes behind it. Shadows are always
+   painted beneath the text, in every browser. */
 .caption {
-  margin-top: 4px;
-  padding: 5px 12px;
-  border-radius: 8px;
+  --halo: rgb(0 28 74);
+  margin-top: 8px;
   font-size: 11px;
   letter-spacing: 0.04em;
   line-height: 1.5;
   text-align: center;
   color: rgb(var(--color-card-foreground, 255 255 255));
+  text-shadow:
+    1px 0 var(--halo),
+    -1px 0 var(--halo),
+    0 1px var(--halo),
+    0 -1px var(--halo),
+    1px 1px var(--halo),
+    -1px -1px var(--halo),
+    1px -1px var(--halo),
+    -1px 1px var(--halo),
+    0 0 2px var(--halo),
+    0 0 3px var(--halo),
+    0 0 4px var(--halo),
+    0 0 8px rgb(0 28 74 / 0.9),
+    0 0 16px rgb(0 28 74 / 0.6);
 }
 
 @media (max-width: 767px) {

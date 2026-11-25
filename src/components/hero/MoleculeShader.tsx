@@ -203,8 +203,7 @@ export default function MoleculeShader() {
         />
         <canvas ref={canvasRef} className={styles.canvas} />
       </div>
-      {/* on the site's dark glass (globals.css), so the white text keeps AA over any beam */}
-      <figcaption id={captionId} className={cn(styles.caption, "glass", "font-mono")}>
+      <figcaption id={captionId} className={cn(styles.caption, "font-mono")}>
         PDX1 homeodomain bound to DNA, PDB {structure.pdb}
       </figcaption>
       <p className="sr-only">
