@@ -14,6 +14,7 @@ import type { Metadata } from "next";
 import Container from "@/app/_components/container";
 import { PageHeader } from "@/app/_components/page-header";
 import Button from "@/components/Button";
+import { IconBrandDiscord } from "@/components/icons";
 import { pageAlternates } from "@/lib/metadata";
 import { DISCORD_PAGE } from "@/lib/navigation";
 import { DISCORD_INVITE_URL } from "@/lib/social";
@@ -36,7 +37,8 @@ export default function SlackPage() {
         description="You can join the RSG-Belgium community on Discord directly."
       />
       <div className="pb-16 md:pb-24">
-        <Button href={DISCORD_INVITE_URL} variant="primary">
+        <Button href={DISCORD_INVITE_URL} size="lg" variant="primary">
+          <IconBrandDiscord className="h-5 w-5" />
           Join Our Discord Server
         </Button>
       </div>
