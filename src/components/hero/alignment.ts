@@ -1,5 +1,5 @@
 /**
- * The alignment on the hero paper: which residues get a colour.
+ * The hero's alignment band: which residues get a colour.
  *
  * Residues fall into three classes (hydrophobic, polar, charged; the letters
  * of each are in the data file). A residue is coloured when its class is the

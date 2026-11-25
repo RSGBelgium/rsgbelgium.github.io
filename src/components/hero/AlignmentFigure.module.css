@@ -3,8 +3,8 @@
 
    A printed figure: white with its own fixed inks in both themes, so the
    residue colours always sit on the same white. The residue colours are the
-   data tokens (data-1 hydrophobic, data-2 polar, data-3 charged), with the
-   Direction C values as fallbacks.
+   data tokens (data-1 hydrophobic, data-2 polar, data-3 charged), with
+   their values as fallbacks.
    =========================================================================== */
 
 .band {

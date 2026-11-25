@@ -41,7 +41,7 @@ describe("readColor", () => {
 });
 
 describe("readPalette", () => {
-  test("falls back to the Direction C colours when the tokens are missing", () => {
+  test("falls back to the tokens' colours when the custom properties are missing", () => {
     expect(readPalette(styleWith({}))).toEqual(FALLBACK_PALETTE);
     expect(FALLBACK_PALETTE.card).toEqual(parseColor("#00347D"));
     expect(FALLBACK_PALETTE.beam).toEqual(parseColor("#4F86E0"));

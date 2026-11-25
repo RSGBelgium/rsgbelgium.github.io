@@ -1,7 +1,6 @@
 /**
  * The hero card's light beams, without React: a WebGL1 fragment shader (no
- * library) ported from the BenchEval demo's mesh.js and recoloured to the
- * RSG blue card.
+ * library) in the colours of the RSG blue card.
  *
  * Three long soft beams, bent by low-frequency noise, rotate at different
  * rates around drifting offsets, so they cross, part and cross again (a full
@@ -96,7 +95,7 @@ export function hex(value: string): RGB {
   return parseColor(value) as RGB;
 }
 
-/** The Direction C colours, used until the theme defines its tokens. */
+/** The tokens' colours, used when the theme's custom properties can't be read. */
 export const FALLBACK_PALETTE: BeamPalette = {
   card: hex("#00347D"),
   beam: hex("#4F86E0"),
@@ -207,9 +206,9 @@ const WHITE: RGB = [1, 1, 1];
  * the shader doesn't compile, in which case the card keeps its CSS ground.
  *
  * The context is created with `alpha: true` on purpose, although the shader
- * writes opaque pixels: Firefox moves an opaque WebGL canvas onto its own
- * compositor layer, which ignores the card's rounded clip, so the corners
- * went square in the BenchEval demo. A non-opaque canvas stays clipped.
+ * writes opaque pixels: Firefox can move an opaque WebGL canvas onto its own
+ * compositor layer, which ignores the card's rounded clip and squares the
+ * corners. A non-opaque canvas stays in the normal paint path, clipped.
  */
 export function createBeamRenderer(canvas: HTMLCanvasElement): BeamRenderer | null {
   let gl: WebGLRenderingContext | null = null;

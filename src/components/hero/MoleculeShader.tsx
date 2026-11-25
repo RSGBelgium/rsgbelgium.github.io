@@ -39,7 +39,7 @@ const MAX_FPS = 30;
 /** The still picture: the same drawing at rest (no turn, no swell), at twice its CSS size. */
 export const STILL = { src: "/images/hero/pdx1-dna-dots.webp", width: 640, height: 420 };
 
-/** The inks from the theme tokens, with the Direction C values as fallbacks. */
+/** The inks from the theme tokens, with their values as fallbacks. */
 function readInks(style: Pick<CSSStyleDeclaration, "getPropertyValue">): MoleculeInks {
   return {
     protein: readColor(style, ["--color-beam-light", "--beam-light"], hex("#BBD3FF")),

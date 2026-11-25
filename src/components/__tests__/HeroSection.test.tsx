@@ -50,17 +50,17 @@ describe("HeroSection", () => {
       <HeroSection
         {...props}
         ground={<canvas data-testid="shader" />}
-        figure={<figure data-testid="paper" />}
+        figure={<figure data-testid="alignment" />}
       />,
     );
     const card = screen.getByRole("heading", { level: 1 }).closest("[data-nav-ground]")!;
     const shader = screen.getByTestId("shader");
-    const paper = screen.getByTestId("paper");
+    const alignment = screen.getByTestId("alignment");
 
     expect(card).toContainElement(shader);
     expect(shader.closest('[aria-hidden="true"]')).not.toBeNull();
-    expect(card).not.toContainElement(paper);
-    expect(card.compareDocumentPosition(paper) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(card).not.toContainElement(alignment);
+    expect(card.compareDocumentPosition(alignment) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   test("renders no figure slot without a figure", () => {
