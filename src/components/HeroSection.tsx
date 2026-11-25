@@ -24,13 +24,14 @@ import Button from "./Button";
 import styles from "./HeroSection.module.css";
 
 interface HeroSectionProps {
-  /** The headline: the page's h1. */
-  headline: string;
   /**
-   * The end of the headline, set on its own line in the beam's light blue,
-   * with its last word in italic. The h1 reads `headline` then `headlineAccent`.
+   * The headline: the page's h1, as one string (the copy is swapped by its
+   * exact text). Its last `accentWords` words go on their own line in the
+   * beam's light blue, the last one in italic.
    */
-  headlineAccent?: string;
+  headline: string;
+  /** How many of the headline's last words form the accent line (default 2). A headline with no more words than that has no accent line. */
+  accentWords?: number;
   introText: string;
   ctaLabel: string;
   ctaLink: string;
@@ -43,18 +44,26 @@ interface HeroSectionProps {
 }
 
 /**
- * The accent line: its words in order, the last one in italic.
+ * The headline with its accent line: the last `accentWords` words on their
+ * own line, the last one in italic. The text reads exactly as `text`.
  *
- * @param text - The accent line, e.g. "RSG Belgium"
+ * @param text - The headline, e.g. "Welcome to RSG Belgium"
+ * @param accentWords - How many of its last words form the accent line
  */
-function AccentLine({ text }: { text: string }) {
+function Headline({ text, accentWords }: { text: string; accentWords: number }) {
   const words = text.trim().split(/\s+/);
-  const last = words.pop();
+  if (accentWords < 1 || words.length <= accentWords) return <>{text}</>;
+  const lead = words.slice(0, -accentWords).join(" ");
+  const accent = words.slice(-accentWords);
+  const last = accent.pop();
   return (
-    <span className={styles.accent}>
-      {words.length > 0 && `${words.join(" ")} `}
-      <span className={styles.italic}>{last}</span>
-    </span>
+    <>
+      {lead}{" "}
+      <span className={styles.accent}>
+        {accent.length > 0 && `${accent.join(" ")} `}
+        <span className={styles.italic}>{last}</span>
+      </span>
+    </>
   );
 }
 
@@ -62,7 +71,7 @@ function AccentLine({ text }: { text: string }) {
  * Displays the hero card with headline, intro and CTA button.
  *
  * @param headline - Main headline text
- * @param headlineAccent - Optional end of the headline, on its own accent line
+ * @param accentWords - How many of the headline's last words form the accent line
  * @param introText - Supporting intro text
  * @param ctaLabel - Call-to-action button label
  * @param ctaLink - Call-to-action button link
@@ -72,7 +81,7 @@ function AccentLine({ text }: { text: string }) {
  */
 const HeroSection = ({
   headline,
-  headlineAccent,
+  accentWords = 2,
   introText,
   ctaLabel,
   ctaLink,
@@ -93,13 +102,7 @@ const HeroSection = ({
 
         <div className={styles.copy}>
           <h1 className={styles.title} data-beam-zone>
-            {headline}
-            {headlineAccent && (
-              <>
-                {" "}
-                <AccentLine text={headlineAccent} />
-              </>
-            )}
+            <Headline text={headline} accentWords={accentWords} />
           </h1>
           <p className={styles.intro} data-beam-zone>
             {introText}

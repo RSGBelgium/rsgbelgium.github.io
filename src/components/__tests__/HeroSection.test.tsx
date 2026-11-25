@@ -15,12 +15,19 @@ describe("HeroSection", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(props.headline);
   });
 
-  test("sets the accent line after the headline, with its last word in italic", () => {
-    render(<HeroSection {...props} headline="Welcome to" headlineAccent="RSG Belgium" />);
+  test("sets the headline's last two words on an accent line, the last one in italic", () => {
+    render(<HeroSection {...props} />);
     const h1 = screen.getByRole("heading", { level: 1 });
-    expect(h1).toHaveTextContent("Welcome to RSG Belgium");
+    expect(h1).toHaveTextContent(/^Welcome to RSG Belgium$/);
     expect(screen.getByText("Belgium")).toHaveClass("italic");
     expect(screen.getByText("Belgium").parentElement).toHaveClass("accent");
+    expect(screen.getByText("Belgium").parentElement).toHaveTextContent(/^RSG Belgium$/);
+  });
+
+  test("keeps a headline no longer than the accent as it is, with no accent line", () => {
+    const { container } = render(<HeroSection {...props} headline="RSG-Belgium" />);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/^RSG-Belgium$/);
+    expect(container.querySelector(".accent")).toBeNull();
   });
 
   test("renders the intro text and the call-to-action link", () => {

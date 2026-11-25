@@ -57,8 +57,7 @@ export default async function Index() {
       {/* The hero's visuals (src/components/hero/): the drifting beams behind the copy, the
           homeodomain on its DNA beside it, and the alignment of its family under the card. */}
       <HeroSection
-        headline="Welcome to"
-        headlineAccent="RSG Belgium"
+        headline="Welcome to RSG Belgium"
         introText="Your hub for bioinformatics and computational biology students in Belgium. We connect, share, and grow together through workshops, symposia, and networking events."
         ctaLabel="Learn More About Us"
         ctaLink="/about"
