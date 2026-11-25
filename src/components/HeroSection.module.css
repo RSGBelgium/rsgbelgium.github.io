@@ -103,34 +103,79 @@
   );
 }
 
-/* The scrim: the card blue, deepened behind the headline, intro and button. */
+/* The scrim: the card blue, deepened behind the headline, intro and button,
+   and a little behind the visual, so its light dots keep their edge when a
+   beam passes behind them. */
 .scrim {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(
-    62% 56% at 50% 36%,
-    rgb(0 28 74 / 0.62) 0%,
-    rgb(0 28 74 / 0.3) 46%,
-    rgb(0 28 74 / 0) 74%
-  );
+  background:
+    radial-gradient(
+      56% 62% at 24% 42%,
+      rgb(0 28 74 / 0.62) 0%,
+      rgb(0 28 74 / 0.3) 46%,
+      rgb(0 28 74 / 0) 74%
+    ),
+    radial-gradient(
+      40% 48% at 74% 50%,
+      rgb(0 28 74 / 0.42) 0%,
+      rgb(0 28 74 / 0.2) 50%,
+      rgb(0 28 74 / 0) 78%
+    );
+}
+
+@media (max-width: 1023px) {
+  .scrim {
+    background: radial-gradient(
+      90% 46% at 30% 26%,
+      rgb(0 28 74 / 0.62) 0%,
+      rgb(0 28 74 / 0.3) 46%,
+      rgb(0 28 74 / 0) 74%
+    );
+  }
 }
 
 /* -------------------------------------------------------------------------
-   The copy
+   The copy, on the left; the visual on the right (under it below 1024 px)
    ------------------------------------------------------------------------- */
 .copy {
   position: relative;
   z-index: 2;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  padding: max(148px, 19vh) 24px 96px;
-  text-align: center;
+  align-items: flex-start;
+  max-width: 50%;
+  padding: max(148px, 19vh) 24px 96px clamp(24px, 6vw, 96px);
+  text-align: left;
+}
+
+.visual {
+  position: absolute;
+  top: 52%;
+  right: clamp(16px, 3vw, 48px);
+  width: min(48%, 740px);
+  transform: translateY(-50%);
+}
+
+@media (max-width: 1023px) {
+  .copy {
+    max-width: none;
+    padding-bottom: 32px;
+  }
+
+  .visual {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: min(88%, 620px);
+    margin: 0 auto 40px;
+    transform: none;
+  }
 }
 
 .title {
-  max-width: 17em;
+  max-width: 12em;
   font-size: clamp(2.625rem, 5.2vw, 5.5rem);
   font-weight: 400;
   line-height: 1.02;
@@ -161,7 +206,12 @@
 
 @media (max-width: 767px) {
   .copy {
-    padding: max(112px, 16svh) 18px 64px;
+    padding: max(112px, 16svh) 18px 24px;
+  }
+
+  .visual {
+    width: calc(100% - 20px);
+    margin-bottom: 28px;
   }
 
   .title {
@@ -178,7 +228,7 @@
   }
 }
 
-/* The figure that rises over the card's lower edge. */
+/* The figure right after the card. */
 .figure {
   position: relative;
   z-index: 2;

@@ -11,11 +11,12 @@
  * 2. a scrim that darkens the card behind the copy, so the white text keeps
  *    its contrast whatever the ground does;
  * 3. the grain;
- * 4. the copy: the headline (the page's h1, in Source Serif 4, with an
- *    optional accent line whose last word is italic), the intro and the
- *    frosted glass button.
- * Anything passed as `figure` is placed right after the card, above it, so it
- * can rise over the card's lower edge (the paper with the alignment).
+ * 4. the copy, on the left: the headline (the page's h1, in Source Serif 4,
+ *    with an optional accent line whose last word is italic), the intro and
+ *    the frosted glass button;
+ * 5. anything passed as `visual`, on the right (under the copy below 1024
+ *    px): the hero's figure, the dot drawing of a protein on its DNA.
+ * Anything passed as `figure` is placed right after the card (the alignment).
  */
 
 import type { ReactNode } from "react";
@@ -35,7 +36,9 @@ interface HeroSectionProps {
   ctaLink: string;
   /** Drawn over the CSS beams and under the scrim, grain and copy: the animated ground. */
   ground?: ReactNode;
-  /** Placed after the card and above it, to rise over its lower edge. */
+  /** The hero's figure, inside the card beside the copy. */
+  visual?: ReactNode;
+  /** Placed right after the card. */
   figure?: ReactNode;
 }
 
@@ -64,7 +67,8 @@ function AccentLine({ text }: { text: string }) {
  * @param ctaLabel - Call-to-action button label
  * @param ctaLink - Call-to-action button link
  * @param ground - Optional animated ground (over the CSS beams)
- * @param figure - Optional figure that rises over the card's lower edge
+ * @param visual - Optional figure inside the card, beside the copy
+ * @param figure - Optional figure right after the card
  */
 const HeroSection = ({
   headline,
@@ -73,6 +77,7 @@ const HeroSection = ({
   ctaLabel,
   ctaLink,
   ground,
+  visual,
   figure,
 }: HeroSectionProps) => {
   return (
@@ -87,7 +92,7 @@ const HeroSection = ({
         <div className={styles.scrim} aria-hidden="true" />
 
         <div className={styles.copy}>
-          <h1 className={styles.title}>
+          <h1 className={styles.title} data-beam-zone>
             {headline}
             {headlineAccent && (
               <>
@@ -96,11 +101,15 @@ const HeroSection = ({
               </>
             )}
           </h1>
-          <p className={styles.intro}>{introText}</p>
+          <p className={styles.intro} data-beam-zone>
+            {introText}
+          </p>
           <Button href={ctaLink} size="lg" variant="inverse" className={styles.cta}>
             {ctaLabel}
           </Button>
         </div>
+
+        {visual && <div className={styles.visual}>{visual}</div>}
       </div>
 
       {figure && <div className={styles.figure}>{figure}</div>}

@@ -12,6 +12,9 @@ import HeroSection from "@/components/HeroSection";
 import FeaturedNews from "@/components/FeaturedNews";
 import SponsorCallout from "@/components/SponsorCallout";
 import TeamSpotlight from "@/components/TeamSpotlight";
+import AlignmentFigure from "@/components/hero/AlignmentFigure";
+import BeamShader from "@/components/hero/BeamShader";
+import MoleculeShader from "@/components/hero/MoleculeShader";
 import { Metadata } from "next";
 import { pageAlternates } from "@/lib/metadata";
 import { withPictures } from "@/lib/post-picture";
@@ -51,12 +54,17 @@ export default async function Index() {
   return (
     // A fragment, not <main>: the root layout already wraps every page in the <main> landmark.
     <>
+      {/* The hero's visuals (src/components/hero/): the drifting beams behind the copy, the
+          homeodomain on its DNA beside it, and the alignment of its family under the card. */}
       <HeroSection
         headline="Welcome to"
         headlineAccent="RSG Belgium"
         introText="Your hub for bioinformatics and computational biology students in Belgium. We connect, share, and grow together through workshops, symposia, and networking events."
         ctaLabel="Learn More About Us"
         ctaLink="/about"
+        ground={<BeamShader />}
+        visual={<MoleculeShader />}
+        figure={<AlignmentFigure />}
       />
 
       {/* These sections could be wrapped in <Container> if they don't have full-width backgrounds */}
