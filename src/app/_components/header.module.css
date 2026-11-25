@@ -54,6 +54,8 @@
   background-color: var(--nav-bg);
   box-shadow: var(--nav-shadow);
   color: var(--nav-fg);
+  /* autoprefixer: ignore next */
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
   backdrop-filter: blur(20px) saturate(140%);
   transform: translate3d(-50%, var(--nav-drop), 0);
   transition:
@@ -294,6 +296,8 @@
   overflow-y: auto;
   padding: calc(var(--nav-space) + 12px) 24px max(28px, env(safe-area-inset-bottom));
   background-color: rgb(var(--color-background) / 0.82);
+  /* autoprefixer: ignore next */
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
   backdrop-filter: blur(24px) saturate(140%);
   animation: sheet-in 0.3s var(--ease-out) both;
 }

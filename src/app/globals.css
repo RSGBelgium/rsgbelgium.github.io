@@ -190,12 +190,16 @@
   .glass {
     background-color: var(--glass);
     border: 1px solid var(--glass-border);
+    /* autoprefixer: ignore next */
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
     backdrop-filter: blur(20px) saturate(140%);
   }
 
   .frost {
     background-color: var(--frost);
     border: 1px solid var(--frost-border);
+    /* autoprefixer: ignore next */
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
     backdrop-filter: blur(12px) saturate(140%);
   }
 
