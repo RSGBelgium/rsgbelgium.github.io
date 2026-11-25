@@ -39,10 +39,12 @@
   opacity: 0;
 }
 
-/* White on the beams: the caption is a beam zone (data-beam-zone="caption"),
-   so the beams dim behind it, and the phone still is rendered with it. */
+/* A small card of the site's dark glass (the `glass` class, as the nav pill),
+   so the white caption keeps its contrast whatever beam passes behind it. */
 .caption {
-  margin-top: 6px;
+  margin-top: 4px;
+  padding: 5px 12px;
+  border-radius: 8px;
   font-size: 11px;
   letter-spacing: 0.04em;
   line-height: 1.5;

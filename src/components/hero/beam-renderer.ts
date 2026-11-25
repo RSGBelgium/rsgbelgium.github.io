@@ -126,7 +126,6 @@ precision mediump float;
 uniform vec2 u_res;      // backing store size in px
 uniform float u_t;       // seconds
 uniform vec4 u_zone;     // the copy's zone: centre xy, radii zw (canvas uv, y up)
-uniform vec4 u_zone2;    // a second one (the visual's caption); radii 0 when unused
 uniform vec3 u_top, u_card, u_floor, u_beam, u_light, u_peak;   // linear RGB
 
 float hash(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
@@ -151,13 +150,6 @@ float beam(vec2 p, float ang, float off, float w, float seed, float t){
 }
 vec3 srgb(vec3 c){ return pow(max(c,0.), vec3(1./2.2)); }
 
-// 1 inside a zone, falling to 0 outside it; 0 everywhere for an unused zone
-float zoneAt(vec2 uv, vec4 z){
-  if (z.z <= 0. || z.w <= 0.) return 0.;
-  vec2 d = (uv - z.xy) / z.zw; d *= d;
-  return 1. - smoothstep(.12, 1.45, dot(d, d));
-}
-
 void main(){
   vec2 uv = gl_FragCoord.xy / u_res;
   vec2 p = (uv - .5) * vec2(u_res.x / u_res.y, 1.);
@@ -175,8 +167,9 @@ void main(){
   vec3 ground = mix(u_floor, u_top, top);
   ground = mix(ground, u_card, .35);
 
-  // the zones: soft superellipses over the copy (and the caption), no edge to see
-  float zone = max(zoneAt(uv, u_zone), zoneAt(uv, u_zone2));
+  // the copy's zone: a soft superellipse over the headline and the intro, no edge to see
+  vec2 dz = (uv - u_zone.xy) / u_zone.zw; dz *= dz;
+  float zone = 1. - smoothstep(.12, 1.45, dot(dz, dz));
 
   float lift = f * (1. - top * .55);
   // kept calm: the molecule in front carries the light and the beat
@@ -193,8 +186,7 @@ void main(){
 export interface BeamRenderer {
   /** Sets the canvas's backing store size in pixels (this clears it: draw again). */
   setSize(width: number, height: number): void;
-  /** The copy's zone and, optionally, a second one (the visual's caption). */
-  setZones(zone: Zone, second?: Zone): void;
+  setZone(zone: Zone): void;
   setPalette(palette: BeamPalette): void;
   /**
    * Draws one frame.
@@ -274,7 +266,6 @@ export function createBeamRenderer(canvas: HTMLCanvasElement): BeamRenderer | nu
     res: uniform("u_res"),
     t: uniform("u_t"),
     zone: uniform("u_zone"),
-    zone2: uniform("u_zone2"),
     top: uniform("u_top"),
     card: uniform("u_card"),
     floor: uniform("u_floor"),
@@ -300,7 +291,6 @@ export function createBeamRenderer(canvas: HTMLCanvasElement): BeamRenderer | nu
 
   setPalette(FALLBACK_PALETTE);
   context.uniform4f(u.zone, DEFAULT_ZONE.cx, DEFAULT_ZONE.cy, DEFAULT_ZONE.rx, DEFAULT_ZONE.ry);
-  context.uniform4f(u.zone2, 0, 0, 0, 0);
 
   return {
     setSize(width, height) {
@@ -311,10 +301,8 @@ export function createBeamRenderer(canvas: HTMLCanvasElement): BeamRenderer | nu
       context.viewport(0, 0, width, height);
       context.uniform2f(u.res, width, height);
     },
-    setZones(zone, second) {
+    setZone(zone) {
       context.uniform4f(u.zone, zone.cx, zone.cy, zone.rx, zone.ry);
-      if (second) context.uniform4f(u.zone2, second.cx, second.cy, second.rx, second.ry);
-      else context.uniform4f(u.zone2, 0, 0, 0, 0);
     },
     setPalette,
     draw(t) {
