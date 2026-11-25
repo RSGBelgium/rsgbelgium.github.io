@@ -25,11 +25,10 @@
      component therefore needs one class (`bg-surface`), not a light/dark
      pair (`bg-white dark:bg-slate-800`).
    - The palette is one family: a warm white page, RSG blue (#004AAD) as the
-     one accent, the deep blue hero card with its two beam blues, and pink
-     only in the shader's pulse. The dark theme keeps the card and the beams
-     and turns the page near-navy.
+     one accent, and the deep blue hero card with its two beam blues. The
+     dark theme keeps the card and the beams and turns the page near-navy.
    - `data-1` to `data-3` (Belgium's black, yellow and red) only ever appear
-     inside data figures, such as the alignment on the hero's paper.
+     inside data figures: the hero's molecule and its alignment band.
    - The glass tokens are complete colours with their alpha built in, the
      same in both themes (they only sit on the deep blue card): use them as
      they are, without an opacity modifier.
@@ -62,7 +61,6 @@
     --color-card-foreground: 255 255 255; /* #FFFFFF text on the card */
     --color-beam: 79 134 224; /* #4F86E0 the card's light */
     --color-beam-light: 187 211 255; /* #BBD3FF the light's peaks, accent text on the card */
-    --color-pulse: 227 133 236; /* #E385EC only on the shader's beat */
 
     --color-data-1: 26 26 26; /* #1A1A1A data figures only */
     --color-data-2: 242 194 0; /* #F2C200 data figures only */
@@ -82,7 +80,6 @@
     --card: #00347d;
     --beam: #4f86e0;
     --beam-light: #bbd3ff;
-    --pulse: #e385ec;
     --data-1: #1a1a1a;
     --data-2: #f2c200;
     --data-3: #e0312b;
@@ -110,7 +107,7 @@
     /* Unchanged: like the posters it stands in for, and for the logo's black lettering. */
     --color-poster-start: 252 224 227; /* #FCE0E3 */
     --color-poster-end: 254 238 173; /* #FEEEAD */
-    /* The card, its light, the pulse and the data colours stay as they are. */
+    /* The card, its light and the data colours stay as they are. */
   }
 
   /* Room for the floating nav pill at the top of every page (the header is

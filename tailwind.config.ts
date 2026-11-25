@@ -78,7 +78,6 @@ const config: Config = {
           DEFAULT: token("beam"),
           light: token("beam-light"),
         },
-        pulse: token("pulse"),
         data: {
           1: token("data-1"),
           2: token("data-2"),

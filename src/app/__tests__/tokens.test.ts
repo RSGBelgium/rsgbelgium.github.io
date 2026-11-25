@@ -125,7 +125,7 @@ describe.each(Object.entries(themes))("the %s theme", (_theme, tokens) => {
 
   test("the hex copies for scripts match the channels", () => {
     const rootCss = block(":root");
-    for (const name of ["card", "beam", "beam-light", "pulse", "data-1", "data-2", "data-3"]) {
+    for (const name of ["card", "beam", "beam-light", "data-1", "data-2", "data-3"]) {
       expect(hexToRgb(property(rootCss, name))).toEqual(tokens[name]);
     }
   });
@@ -133,11 +133,11 @@ describe.each(Object.entries(themes))("the %s theme", (_theme, tokens) => {
 
 describe("glass", () => {
   const rootCss = block(":root");
-  const { card, beam, "beam-light": beamLight, pulse } = light;
+  const { card, beam, "beam-light": beamLight } = light;
 
   test("white text on the dark glass pill passes AA over every colour of the card's light", () => {
     const glass = translucent(property(rootCss, "glass"));
-    for (const ground of [card, beam, beamLight, pulse]) {
+    for (const ground of [card, beam, beamLight]) {
       expect(contrast(WHITE, over(glass.rgb, glass.alpha, ground))).toBeGreaterThanOrEqual(4.5);
     }
   });

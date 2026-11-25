@@ -39,8 +39,7 @@
 /* -------------------------------------------------------------------------
    The ground: the card blue, a little deeper at the top where the pill
    sits, crossed by three soft beams of light that gather towards the lower
-   edge, where the paper rises. Still: the shader brings the motion and the
-   pulse.
+   edge. Still: the shader brings the motion.
    ------------------------------------------------------------------------- */
 .ground {
   position: absolute;
