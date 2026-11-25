@@ -1,0 +1,400 @@
+/*
+ * The floating nav pill and the phone sheet (header.tsx).
+ *
+ * The pill's colours are custom properties set in one place per look, and
+ * everything inside it (links, the filled button, the icon buttons, the
+ * focus outline) reads them:
+ * - the page look (default): frosted glass in the page's colours;
+ * - the card look: the dark tinted glass from globals.css, over the deep
+ *   blue hero card. header.tsx sets data-ground="card" while the card is
+ *   under the pill; before that, on a page that has a card, :has() picks
+ *   the card look, so the first paint is right.
+ * data-tight (set once the page scrolls) lifts the pill to the top and makes
+ * it a little lower and narrower. Colours cross-fade; the geometry moves
+ * only without reduced motion.
+ */
+
+.header {
+  height: var(--nav-space);
+  /* The header is only a spacer: the card under it on the home page stays reachable. */
+  pointer-events: none;
+}
+
+.pill {
+  --nav-top: 14px;
+  --nav-drop: 18px;
+  --nav-height: 60px;
+  --nav-width: min(1128px, 100% - 64px);
+
+  --nav-fg: rgb(var(--color-foreground));
+  --nav-bg: rgb(var(--color-surface) / 0.72);
+  --nav-border: rgb(var(--color-foreground) / 0.08);
+  --nav-shadow: 0 10px 30px -14px rgb(13 24 48 / 0.22);
+  --nav-hover: rgb(var(--color-foreground) / 0.06);
+  --nav-current: rgb(var(--color-accent-strong));
+  --nav-current-bg: rgb(var(--color-accent-strong) / 0.09);
+  --nav-focus: rgb(var(--color-accent-strong));
+  --nav-cta-bg: rgb(var(--color-primary));
+  --nav-cta-fg: rgb(var(--color-primary-foreground));
+  --nav-cta-hover: rgb(var(--color-primary-hover));
+
+  pointer-events: auto;
+  position: fixed;
+  top: var(--nav-top);
+  left: 50%;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: var(--nav-width);
+  height: var(--nav-height);
+  padding: 0 8px 0 20px;
+  border: 1px solid var(--nav-border);
+  border-radius: 999px;
+  background-color: var(--nav-bg);
+  box-shadow: var(--nav-shadow);
+  color: var(--nav-fg);
+  backdrop-filter: blur(20px) saturate(140%);
+  transform: translate3d(-50%, var(--nav-drop), 0);
+  transition:
+    transform 0.55s var(--ease-out),
+    width 0.55s var(--ease-out),
+    height 0.55s var(--ease-out),
+    background-color 0.5s ease,
+    border-color 0.5s ease,
+    color 0.5s ease,
+    box-shadow 0.5s ease;
+}
+
+:global(.dark) .pill {
+  --nav-shadow: 0 10px 30px -14px rgb(0 0 0 / 0.6);
+}
+
+/* The card look: dark tinted glass and white text, over the hero card. */
+.pill[data-ground="card"],
+:global(html):has([data-nav-ground="card"]) .pill:not([data-ground]) {
+  --nav-fg: rgb(var(--color-card-foreground));
+  --nav-bg: var(--glass);
+  --nav-border: var(--glass-border);
+  --nav-shadow: 0 10px 30px -14px rgb(13 24 48 / 0);
+  --nav-hover: rgb(255 255 255 / 0.1);
+  --nav-current: rgb(var(--color-beam-light));
+  --nav-current-bg: rgb(255 255 255 / 0.1);
+  --nav-focus: rgb(var(--color-beam-light));
+  --nav-cta-bg: rgb(var(--color-beam-light));
+  --nav-cta-fg: rgb(var(--color-card));
+  --nav-cta-hover: rgb(255 255 255);
+}
+
+.pill[data-tight] {
+  --nav-drop: 0px;
+  --nav-height: 52px;
+  --nav-width: min(1040px, 100% - 64px);
+}
+
+@media (max-width: 767px) {
+  .pill,
+  .pill[data-tight] {
+    --nav-top: 10px;
+    --nav-width: calc(100% - 40px);
+    padding-left: 16px;
+  }
+
+  .pill {
+    --nav-drop: 10px;
+    --nav-height: 56px;
+  }
+
+  .pill[data-tight] {
+    --nav-drop: 0px;
+    --nav-height: 52px;
+  }
+}
+
+/* Without backdrop-filter the pill is nearly opaque, so text on it keeps its contrast. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .pill {
+    --nav-bg: rgb(var(--color-surface) / 0.97);
+  }
+
+  .pill[data-ground="card"],
+  :global(html):has([data-nav-ground="card"]) .pill:not([data-ground]) {
+    background: linear-gradient(var(--glass), var(--glass)) rgb(var(--color-card));
+  }
+}
+
+.pill :focus-visible {
+  outline-color: var(--nav-focus);
+}
+
+/* The mark and the name, linked to the home page. */
+.brand {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 9px;
+  height: 44px;
+  padding-right: 6px;
+  border-radius: 999px;
+  color: inherit;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.mark {
+  height: 28px;
+  width: auto;
+  flex: none;
+}
+
+/* Desktop: the sections centred in the pill, then the filled button. */
+.desktopNav {
+  display: none;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .desktopNav {
+    display: flex;
+  }
+}
+
+.links {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  gap: 2px;
+}
+
+.link {
+  @apply font-mono;
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 10px;
+  border-radius: 999px;
+  color: inherit;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s ease,
+    color 0.5s ease;
+}
+
+@media (min-width: 1280px) {
+  .links {
+    gap: 6px;
+  }
+
+  .link {
+    padding: 0 14px;
+  }
+}
+
+.link:hover {
+  background-color: var(--nav-hover);
+}
+
+.link[aria-current="page"] {
+  background-color: var(--nav-current-bg);
+  color: var(--nav-current);
+}
+
+.pill .sponsor {
+  @apply font-mono;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background-color: rgb(var(--color-sponsor));
+  color: rgb(var(--color-sponsor-foreground));
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+}
+
+.pill .sponsor:hover,
+.pill .sponsor[aria-current="page"] {
+  background-color: rgb(var(--color-sponsor-hover));
+}
+
+/* "Join Discord": the only filled button. Its colours follow the pill's look. */
+.pill .cta {
+  flex: none;
+  border-color: transparent;
+  background-color: var(--nav-cta-bg);
+  color: var(--nav-cta-fg);
+  transition:
+    background-color 0.3s ease,
+    color 0.5s ease;
+}
+
+.pill .cta:hover {
+  background-color: var(--nav-cta-hover);
+}
+
+.actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  margin-left: auto;
+}
+
+@media (min-width: 1024px) {
+  .actions {
+    margin-left: 0;
+  }
+}
+
+.menuButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  color: inherit;
+  transition: background-color 0.2s ease;
+}
+
+.menuButton:hover {
+  background-color: var(--nav-hover);
+}
+
+@media (min-width: 1024px) {
+  .menuButton {
+    display: none;
+  }
+}
+
+/* -------------------------------------------------------------------------
+   The phone sheet: full height, frosted in the page's colours, under the
+   pill. It fades in and the links come in one after another.
+   ------------------------------------------------------------------------- */
+.sheet {
+  pointer-events: auto;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  overflow-y: auto;
+  padding: calc(var(--nav-space) + 12px) 24px max(28px, env(safe-area-inset-bottom));
+  background-color: rgb(var(--color-background) / 0.82);
+  backdrop-filter: blur(24px) saturate(140%);
+  animation: sheet-in 0.3s var(--ease-out) both;
+}
+
+.sheet[hidden] {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .sheet {
+    display: none;
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .sheet {
+    background-color: rgb(var(--color-background));
+  }
+}
+
+.sheetNav {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  width: 100%;
+  max-width: 32rem;
+  margin: 0 auto;
+}
+
+.sheetLinks > li,
+.sheetCta {
+  animation: sheet-item-in 0.5s var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 60ms + 80ms);
+}
+
+.sheetLink {
+  @apply font-serif;
+  display: flex;
+  align-items: center;
+  min-height: 64px;
+  color: rgb(var(--color-foreground));
+  font-size: 2.25rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.sheetCta {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sheetSponsor {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  border-radius: 999px;
+  background-color: rgb(var(--color-sponsor));
+  color: rgb(var(--color-sponsor-foreground));
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.sheetSponsor:hover,
+.sheetSponsor[aria-current="page"] {
+  background-color: rgb(var(--color-sponsor-hover));
+}
+
+.sheetLink[aria-current="page"] {
+  color: rgb(var(--color-accent-strong));
+  font-style: italic;
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes sheet-item-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pill {
+    transition:
+      background-color 0.5s ease,
+      border-color 0.5s ease,
+      color 0.5s ease,
+      box-shadow 0.5s ease;
+  }
+
+  .sheet,
+  .sheetLinks > li,
+  .sheetCta {
+    animation: none;
+  }
+}
