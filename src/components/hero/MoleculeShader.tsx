@@ -203,7 +203,12 @@ export default function MoleculeShader() {
         />
         <canvas ref={canvasRef} className={styles.canvas} />
       </div>
-      <figcaption id={captionId} className={cn(styles.caption, "font-mono")}>
+      {/* data-beam-zone: the beams behind dim under the caption, so its white text keeps AA */}
+      <figcaption
+        id={captionId}
+        className={cn(styles.caption, "font-mono")}
+        data-beam-zone="caption"
+      >
         PDX1 homeodomain bound to DNA, PDB {structure.pdb}
       </figcaption>
       <p className="sr-only">

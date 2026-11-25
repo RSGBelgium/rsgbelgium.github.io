@@ -7,8 +7,9 @@
  *
  * Put it in the hero card's ground layer: an element that covers the card,
  * is positioned and clips its content. The canvas fills that element. Mark
- * the headline and the intro with `data-beam-zone` (anywhere in the card):
- * the beams turn darker under them, so the white text keeps its contrast.
+ * the headline and the intro with `data-beam-zone` (anywhere in the card),
+ * and a caption over the beams with `data-beam-zone="caption"`: the beams
+ * turn darker under them, so the white text keeps its contrast.
  *
  * - It starts after the page has loaded, and draws at most 30 frames a second.
  * - It pauses while the card is off screen or the tab is hidden.
@@ -35,17 +36,19 @@ const MAX_FPS = 30;
 const STILL_TIME = 12;
 
 /**
- * The copy's zone in the canvas's coordinates: the union of the elements
- * marked `data-beam-zone` in the nearest ancestor that has any, padded.
+ * A zone in the canvas's coordinates: the union of some elements, padded.
+ *
+ * @param pad - Padding and smallest radii, as shares of the canvas
  */
-function measureZone(canvas: HTMLCanvasElement, box: DOMRect): Zone {
-  let root = canvas.parentElement;
-  while (root && !root.querySelector("[data-beam-zone]")) root = root.parentElement;
-  if (!root) return DEFAULT_ZONE;
-  const boxes = Array.from(root.querySelectorAll<HTMLElement>("[data-beam-zone]"))
+function unionZone(
+  elements: HTMLElement[],
+  box: DOMRect,
+  pad: { x: number; y: number; minX: number; minY: number },
+): Zone | undefined {
+  const boxes = elements
     .map((element) => element.getBoundingClientRect())
     .filter((rect) => rect.width > 0 && rect.height > 0);
-  if (boxes.length === 0) return DEFAULT_ZONE;
+  if (boxes.length === 0) return undefined;
   const top = Math.min(...boxes.map((b) => b.top));
   const bottom = Math.max(...boxes.map((b) => b.bottom));
   const left = Math.min(...boxes.map((b) => b.left));
@@ -53,9 +56,34 @@ function measureZone(canvas: HTMLCanvasElement, box: DOMRect): Zone {
   return {
     cx: ((left + right) / 2 - box.left) / box.width,
     cy: 1 - ((top + bottom) / 2 - box.top) / box.height,
-    rx: Math.max(0.2, (right - left) / 2 / box.width + 0.1),
-    ry: Math.max(0.14, (bottom - top) / 2 / box.height + 0.09),
+    rx: Math.max(pad.minX, (right - left) / 2 / box.width + pad.x),
+    ry: Math.max(pad.minY, (bottom - top) / 2 / box.height + pad.y),
   };
+}
+
+/**
+ * The zones where the beams dim, from the elements marked `data-beam-zone`
+ * in the nearest ancestor that has any: the copy, and the visual's caption
+ * (`data-beam-zone="caption"`), which gets a tighter zone of its own.
+ */
+function measureZones(canvas: HTMLCanvasElement, box: DOMRect): [Zone, Zone | undefined] {
+  let root = canvas.parentElement;
+  while (root && !root.querySelector("[data-beam-zone]")) root = root.parentElement;
+  if (!root) return [DEFAULT_ZONE, undefined];
+  const marked = Array.from(root.querySelectorAll<HTMLElement>("[data-beam-zone]"));
+  const isCaption = (element: HTMLElement) => element.dataset.beamZone === "caption";
+  const copy = unionZone(
+    marked.filter((element) => !isCaption(element)),
+    box,
+    { x: 0.1, y: 0.09, minX: 0.2, minY: 0.14 },
+  );
+  const caption = unionZone(marked.filter(isCaption), box, {
+    x: 0.08,
+    y: 0.07,
+    minX: 0.12,
+    minY: 0.09,
+  });
+  return [copy ?? DEFAULT_ZONE, caption];
 }
 
 /**
@@ -115,7 +143,7 @@ function startBeams(canvas: HTMLCanvasElement): (() => void) | undefined {
       Math.max(2, Math.round(box.width * scale)),
       Math.max(2, Math.round(box.height * scale)),
     );
-    renderer.setZone(measureZone(canvas, box));
+    renderer.setZones(...measureZones(canvas, box));
     if (!running) redraw();
   };
 

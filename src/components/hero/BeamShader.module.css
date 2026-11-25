@@ -36,7 +36,7 @@
     inset: 0;
     display: block;
     border-radius: inherit;
-    background: url("/images/hero/beams-phone.webp") 50% 0 / cover no-repeat;
+    background: url("/images/hero/beams-phone.webp") 50% 100% / cover no-repeat;
     pointer-events: none;
   }
 }
