@@ -28,10 +28,12 @@ import "./globals.css"; // Ensure Tailwind/global styles are imported
  *   the display cut.
  * - IBM Plex Sans (--font-sans): text and buttons, the body font.
  * - IBM Plex Mono (--font-mono): labels, captions and data.
- * Latin Extended is included for names such as Ž, ć and š.
+ * Only the Latin files are preloaded. next/font still declares the other
+ * subsets, which browsers fetch when a page needs them: Latin Extended for
+ * names such as Ž, ć and š, Greek for the letters in some posts.
  */
 const sourceSerif = Source_Serif_4({
-  subsets: ["latin", "latin-ext"],
+  subsets: ["latin"],
   style: ["normal", "italic"],
   axes: ["opsz"],
   display: "swap",
@@ -39,13 +41,13 @@ const sourceSerif = Source_Serif_4({
 });
 
 const plexSans = IBM_Plex_Sans({
-  subsets: ["latin", "latin-ext"],
+  subsets: ["latin"],
   display: "swap",
   variable: "--font-sans",
 });
 
 const plexMono = IBM_Plex_Mono({
-  subsets: ["latin", "latin-ext"],
+  subsets: ["latin"],
   weight: ["400", "500"],
   display: "swap",
   variable: "--font-mono",
