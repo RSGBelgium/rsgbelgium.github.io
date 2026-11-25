@@ -27,7 +27,7 @@ describe("Button", () => {
   test("uses the primary variant and the medium size by default", () => {
     render(<Button>Default</Button>);
     const button = screen.getByRole("button", { name: "Default" });
-    expect(button).toHaveClass("button-primary", "px-4", "py-2", "text-base");
+    expect(button).toHaveClass("button-primary", "rounded-full", "min-h-12", "text-[0.9375rem]");
   });
 
   test.each([
@@ -40,9 +40,14 @@ describe("Button", () => {
     expect(screen.getByRole("button", { name: "Variant" })).toHaveClass(className);
   });
 
+  test("the inverse variant is frosted glass", () => {
+    render(<Button variant="inverse">Glass</Button>);
+    expect(screen.getByRole("button", { name: "Glass" })).toHaveClass("button-inverse", "frost");
+  });
+
   test.each([
-    ["sm", ["px-3", "py-1.5", "text-sm"]],
-    ["lg", ["px-6", "py-3", "text-lg"]],
+    ["sm", ["min-h-10", "px-4", "text-sm"]],
+    ["lg", ["min-h-14", "px-7", "text-base"]],
   ] as const)("size %s", (size, classes) => {
     render(<Button size={size}>Sized</Button>);
     expect(screen.getByRole("button", { name: "Sized" })).toHaveClass(...classes);

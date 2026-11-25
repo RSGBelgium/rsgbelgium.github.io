@@ -2,7 +2,9 @@
    Global Styles for RSG-Belgium Website
    - Loads Tailwind base, components, and utilities
    - Defines the light and dark colour tokens (see "Color Palette" in README.md)
-   - Sets the default page background, text and link colours
+   - Sets the page background, text, type roles and focus outline
+   - Defines the shared pieces of the design system: the glass recipe, the
+     grain, and the button colour variants
    =========================================================================== */
 
 @tailwind base;
@@ -16,78 +18,131 @@
    turns each one into a Tailwind colour, e.g. --color-surface-muted becomes
    `bg-surface-muted`, `text-surface-muted`, `border-surface-muted`.
 
-   - Values are bare RGB channels ("248 250 252", not "#F8FAFC"), so that
+   - Values are bare RGB channels ("247 247 244", not "#F7F7F4"), so that
      Tailwind's opacity modifiers work, e.g. `bg-highlight/50`.
    - :root is the light theme. For the dark theme next-themes puts
      class="dark" on <html>, and .dark redefines the same variables. A
      component therefore needs one class (`bg-surface`), not a light/dark
      pair (`bg-white dark:bg-slate-800`).
-   - `accent` is decorative only (borders, gradients): as text on a light
-     background it fails WCAG contrast (2.4:1). Use `accent-strong` for
-     pink text and focus rings.
+   - The palette is one family: a warm white page, RSG blue (#004AAD) as the
+     one accent, the deep blue hero card with its two beam blues, and pink
+     only in the shader's pulse. The dark theme keeps the card and the beams
+     and turns the page near-navy.
+   - `data-1` to `data-3` (Belgium's black, yellow and red) only ever appear
+     inside data figures, such as the alignment on the hero's paper.
+   - The glass tokens are complete colours with their alpha built in, the
+     same in both themes (they only sit on the deep blue card): use them as
+     they are, without an opacity modifier.
    --------------------------------------------------------------------------- */
 @layer base {
   :root {
     /* Native form controls and scrollbars follow the theme. */
     color-scheme: light;
 
-    --color-background: 248 250 252; /* #F8FAFC page */
-    --color-surface: 255 255 255; /* #FFFFFF cards, header, footer */
-    --color-surface-muted: 241 245 249; /* #F1F5F9 code blocks, table headers */
-    --color-border: 226 232 240; /* #E2E8F0 dividers, card borders */
-    --color-foreground: 15 23 42; /* #0F172A body text */
-    --color-foreground-muted: 71 85 105; /* #475569 dates, captions */
-    --color-primary: 0 74 173; /* #004AAD buttons, active nav */
-    --color-primary-hover: 0 58 138; /* #003A8A */
-    --color-primary-foreground: 255 255 255; /* #FFFFFF text on primary and on the hero */
+    --color-background: 247 247 244; /* #F7F7F4 page */
+    --color-surface: 255 255 255; /* #FFFFFF cards, the footer, menus */
+    --color-surface-muted: 238 238 232; /* #EEEEE8 code blocks, table headers */
+    --color-border: 226 226 218; /* #E2E2DA dividers, card borders */
+    --color-foreground: 13 24 48; /* #0D1830 ink: body text */
+    --color-foreground-muted: 75 84 104; /* #4B5468 dates, captions */
+    --color-primary: 0 74 173; /* #004AAD filled buttons */
+    --color-primary-hover: 0 52 125; /* #00347D */
+    --color-primary-foreground: 255 255 255; /* #FFFFFF text on primary */
     --color-link: 0 74 173; /* #004AAD inline links */
-    --color-accent: 227 133 236; /* #E385EC decorative only */
-    --color-accent-strong: 154 43 166; /* #9A2BA6 pink text, focus rings */
-    --color-highlight: 214 232 255; /* #D6E8FF secondary buttons, info */
+    --color-accent: 0 74 173; /* #004AAD decorative accent: borders, rings */
+    --color-accent-strong: 0 74 173; /* #004AAD accent text, the focus outline */
+    --color-highlight: 225 234 251; /* #E1EAFB secondary buttons, info panels */
     --color-sponsor: 220 239 224; /* #DCEFE0 the header's "Sponsor us" link */
     --color-sponsor-hover: 194 227 202; /* #C2E3CA */
     --color-sponsor-foreground: 30 86 49; /* #1E5631 */
-    --color-hero-start: 0 74 173; /* #004AAD homepage hero gradient */
-    --color-hero-end: 154 43 166; /* #9A2BA6 */
     --color-poster-start: 252 224 227; /* #FCE0E3 our event posters' gradient, behind */
     --color-poster-end: 254 238 173; /* #FEEEAD the logo on cards without a picture */
+
+    --color-card: 0 52 125; /* #00347D the hero card */
+    --color-card-foreground: 255 255 255; /* #FFFFFF text on the card */
+    --color-beam: 79 134 224; /* #4F86E0 the card's light */
+    --color-beam-light: 187 211 255; /* #BBD3FF the light's peaks, accent text on the card */
+    --color-pulse: 227 133 236; /* #E385EC only on the shader's beat */
+
+    --color-data-1: 26 26 26; /* #1A1A1A data figures only */
+    --color-data-2: 242 194 0; /* #F2C200 data figures only */
+    --color-data-3: 224 49 43; /* #E0312B data figures only */
+
+    /* Dark tinted glass: the nav pill over the card. White text on it keeps
+       at least 5:1 even with the beam's lightest blue right under it. */
+    --glass: rgb(3 22 58 / 0.55);
+    --glass-border: rgb(255 255 255 / 0.14);
+    /* Light frosted glass: the hero's button, white text, over the card. */
+    --frost: rgb(255 255 255 / 0.12);
+    --frost-border: rgb(255 255 255 / 0.3);
+
+    /* The same colours as hex, for scripts that read them with
+       getComputedStyle (the hero shader, the alignment figure). They match
+       the channels above (src/app/__tests__/tokens.test.ts checks it). */
+    --card: #00347d;
+    --beam: #4f86e0;
+    --beam-light: #bbd3ff;
+    --pulse: #e385ec;
+    --data-1: #1a1a1a;
+    --data-2: #f2c200;
+    --data-3: #e0312b;
   }
 
   .dark {
     color-scheme: dark;
 
-    --color-background: 15 23 42; /* #0F172A */
-    --color-surface: 30 41 59; /* #1E293B */
-    --color-surface-muted: 39 52 73; /* #273449 */
-    --color-border: 51 65 85; /* #334155 */
-    --color-foreground: 241 245 249; /* #F1F5F9 */
-    --color-foreground-muted: 148 163 184; /* #94A3B8 */
-    --color-primary: 46 111 216; /* #2E6FD8 */
-    --color-primary-hover: 36 93 191; /* #245DBF */
-    --color-primary-foreground: 255 255 255; /* #FFFFFF */
-    --color-link: 143 187 255; /* #8FBBFF */
-    --color-accent: 227 133 236; /* #E385EC */
-    --color-accent-strong: 239 168 245; /* #EFA8F5 */
-    --color-highlight: 30 58 95; /* #1E3A5F */
+    --color-background: 10 19 40; /* #0A1328 near-navy page */
+    --color-surface: 17 28 54; /* #111C36 */
+    --color-surface-muted: 23 35 63; /* #17233F */
+    --color-border: 36 50 79; /* #24324F */
+    --color-foreground: 236 240 248; /* #ECF0F8 */
+    --color-foreground-muted: 157 169 196; /* #9DA9C4 */
+    --color-primary: 187 211 255; /* #BBD3FF light blue buttons, ink text */
+    --color-primary-hover: 220 232 255; /* #DCE8FF */
+    --color-primary-foreground: 13 24 48; /* #0D1830 */
+    --color-link: 156 192 255; /* #9CC0FF */
+    --color-accent: 79 134 224; /* #4F86E0 */
+    --color-accent-strong: 156 192 255; /* #9CC0FF */
+    --color-highlight: 22 48 92; /* #16305C */
     --color-sponsor: 36 69 58; /* #24453A */
     --color-sponsor-hover: 45 86 70; /* #2D5646 */
     --color-sponsor-foreground: 197 232 207; /* #C5E8CF */
-    --color-hero-start: 11 42 91; /* #0B2A5B */
-    --color-hero-end: 74 23 82; /* #4A1752 */
     /* Unchanged: like the posters it stands in for, and for the logo's black lettering. */
     --color-poster-start: 252 224 227; /* #FCE0E3 */
     --color-poster-end: 254 238 173; /* #FEEEAD */
+    /* The card, its light, the pulse and the data colours stay as they are. */
   }
 
-  /* The header is sticky (4rem tall). When the browser scrolls to an anchor
-     (#how-to-get-there, the skip link's #main-content) or to an element that
-     receives keyboard focus, keep it below the header instead of under it. */
+  /* Room for the floating nav pill at the top of every page (the header is
+     a spacer this tall; see header.module.css). The hero card slides up
+     under the pill instead. When the browser scrolls to an anchor or to an
+     element that receives keyboard focus, it keeps it below the pill. */
+  :root {
+    --nav-space: 108px;
+    --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  @media (max-width: 767px) {
+    :root {
+      --nav-space: 92px;
+    }
+  }
+
   html {
-    scroll-padding-top: 5rem;
+    scroll-padding-top: var(--nav-space);
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+
+  /* Type roles: Source Serif 4 for headings, IBM Plex Sans for text and
+     buttons (the body), IBM Plex Mono for labels, captions and data
+     (`font-mono`). */
+  h1,
+  h2,
+  h3 {
+    @apply font-serif;
   }
 
   /* Links that don't set their own colour. */
@@ -99,9 +154,9 @@
      element: a 2px accent-strong line with a 2px gap. It is an outline, so
      the gap is transparent on any background and it stays visible in
      forced-colors (high contrast) mode. Components don't add their own focus
-     styles; an element that must look different (e.g. .button-inverse on the
-     hero gradient) changes `outline-color` only. A .link-card (see below)
-     shows the outline around the whole card instead of around its link. */
+     styles; an element on the deep blue card (the hero's button, the nav
+     pill over the card) changes `outline-color` only. A .link-card (see
+     below) shows the outline around the whole card instead of its link. */
   :focus-visible,
   .link-card:has(.link-card-link:focus-visible) {
     outline: 2px solid rgb(var(--color-accent-strong));
@@ -118,49 +173,98 @@
   text-align: center;
 }
 
-/* ---------------------------------------------------------------------------
-   Buttons
-   ---------------------------------------------------------------------------
-   Colour variants used by src/components/Button.tsx, which adds the size,
-   font and corner radius. They live in the components layer, so utility
-   classes passed to a button (e.g. `w-full`) still override them.
-
-   Every variant has a 2px border (transparent when it shouldn't show), so
-   buttons of different variants side by side are the same height. Keyboard
-   focus uses the site-wide :focus-visible outline above.
-   --------------------------------------------------------------------------- */
 @layer components {
-  .button-primary,
-  .button-secondary,
-  .button-outline,
-  .button-inverse {
-    @apply border-2;
+  /* -------------------------------------------------------------------------
+     The glass recipe
+     -------------------------------------------------------------------------
+     Blur and saturation only, no SVG refraction, so it looks the same in
+     every browser. Text on glass is checked against the worst ground that
+     can sit under it (README, "Color Palette").
+
+     - .glass: dark tinted glass, for the nav pill over the hero card.
+     - .frost: light frosted glass, for the hero's button over the card.
+
+     Where backdrop-filter is unsupported, both fall back to the same colour
+     laid over solid card blue, which is what they look like over the card.
+     ------------------------------------------------------------------------- */
+  .glass {
+    background-color: var(--glass);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(20px) saturate(140%);
   }
 
-  /* Solid brand blue, for the main action on a page. */
+  .frost {
+    background-color: var(--frost);
+    border: 1px solid var(--frost-border);
+    backdrop-filter: blur(12px) saturate(140%);
+  }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass {
+      background: linear-gradient(var(--glass), var(--glass)) rgb(var(--color-card));
+    }
+
+    .frost {
+      background: linear-gradient(var(--frost), var(--frost)) rgb(var(--color-card));
+    }
+  }
+
+  /* -------------------------------------------------------------------------
+     Grain
+     -------------------------------------------------------------------------
+     Fine monochrome film grain for the deep blue grounds (the hero card):
+     put `grain` on a positioned element and it lays the grain over its
+     content (under anything with a z-index above 1). The noise is an SVG
+     filter in a data URI, so there is no image file to download.
+     ------------------------------------------------------------------------- */
+  .grain {
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g' x='0' y='0' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='2.2 0 0 0 -.6 2.2 0 0 0 -.6 2.2 0 0 0 -.6 0 0 0 0 .085'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E");
+  }
+
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: var(--grain) 0 0 / 180px 180px repeat;
+  }
+
+  /* -------------------------------------------------------------------------
+     Buttons
+     -------------------------------------------------------------------------
+     Colour variants used by src/components/Button.tsx, which adds the size,
+     shape and type. They live in the components layer, so utility classes
+     passed to a button (e.g. `w-full`) still override them. Every variant
+     has a 1px border (transparent when it shouldn't show), so buttons of
+     different variants side by side are the same size. Keyboard focus uses
+     the site-wide :focus-visible outline above.
+     ------------------------------------------------------------------------- */
+
+  /* Solid RSG blue (light blue in the dark theme), for the main action. */
   .button-primary {
     @apply border-transparent bg-primary text-primary-foreground hover:bg-primary-hover;
   }
 
-  /* Light blue, for secondary actions such as "View All News". */
+  /* Pale blue, for secondary actions such as "View All News". */
   .button-secondary {
     @apply border-transparent bg-highlight text-foreground hover:bg-primary hover:text-primary-foreground;
   }
 
-  /* Bordered, on the page background. The text uses `link`, because the
-     dark theme's primary blue is too dim for text on the page (3.7:1). */
+  /* Bordered, on the page background. */
   .button-outline {
     @apply border-primary text-link hover:bg-primary hover:text-primary-foreground;
   }
 
-  /* White outline, for the hero gradient and other dark or coloured backgrounds.
-     Its focus outline is white too: pink would be hard to see on the gradient. */
+  /* Frosted glass with white text (the .frost recipe above), for the hero
+     card and other deep blue grounds. Its focus outline is the beam's light
+     blue: the accent blue would vanish on the card. */
   .button-inverse {
-    @apply border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary;
+    @apply text-card-foreground hover:border-card-foreground/50 hover:bg-card-foreground/20;
   }
 
   .button-inverse:focus-visible {
-    outline-color: rgb(var(--color-primary-foreground));
+    outline-color: rgb(var(--color-beam-light));
   }
 
   /* A card that works as one big link (the homepage news cards, the contact

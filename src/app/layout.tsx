@@ -10,8 +10,7 @@
  * This file follows Next.js App Router conventions for layouts.
  */
 import type { Metadata, Viewport } from "next";
-import { Inter, Roboto_Mono } from "next/font/google";
-// import cn from "classnames"; // cn might not be needed if body class is simple
+import { IBM_Plex_Mono, IBM_Plex_Sans, Source_Serif_4 } from "next/font/google";
 import { ThemeProvider } from "./providers"; // Import the new ThemeProvider
 import Header from "@/app/_components/header"; // Corrected path
 import Footer from "@/app/_components/footer"; // Corrected path
@@ -21,17 +20,35 @@ import { BASE_OPEN_GRAPH, FEED_ALTERNATE_TYPES } from "@/lib/metadata";
 
 import "./globals.css"; // Ensure Tailwind/global styles are imported
 
-// Font setup (already configured from previous steps)
-const inter = Inter({
-  subsets: ["latin"],
+/*
+ * The site's three typefaces (all SIL Open Font License), self-hosted by
+ * next/font at build time and exposed as CSS variables for tailwind.config.ts:
+ * - Source Serif 4 (--font-serif): headings, with its italic for the accent
+ *   line. A variable font with an optical-size axis, so display sizes get
+ *   the display cut.
+ * - IBM Plex Sans (--font-sans): text and buttons, the body font.
+ * - IBM Plex Mono (--font-mono): labels, captions and data.
+ * Latin Extended is included for names such as Ž, ć and š.
+ */
+const sourceSerif = Source_Serif_4({
+  subsets: ["latin", "latin-ext"],
+  style: ["normal", "italic"],
+  axes: ["opsz"],
   display: "swap",
-  variable: "--font-inter",
+  variable: "--font-serif",
 });
 
-const roboto_mono = Roboto_Mono({
-  subsets: ["latin"],
+const plexSans = IBM_Plex_Sans({
+  subsets: ["latin", "latin-ext"],
   display: "swap",
-  variable: "--font-roboto-mono",
+  variable: "--font-sans",
+});
+
+const plexMono = IBM_Plex_Mono({
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "500"],
+  display: "swap",
+  variable: "--font-mono",
 });
 
 /** Id of the <main> landmark, the target of the "Skip to main content" link. */
@@ -91,16 +108,16 @@ export const metadata: Metadata = {
 /**
  * Site-wide viewport settings: the browser UI (address bar) colour.
  *
- * The colours are the `surface` token of each theme (see globals.css), the
- * colour of the sticky header, so the address bar and the header look like
- * one bar. Meta tags can't read CSS variables, hence the literal values.
- * Browsers choose by the operating system's colour scheme: a visitor who
- * picks the other theme with the site's switcher keeps the OS-based colour.
+ * The colours are the `background` token of each theme (see globals.css):
+ * the nav is a floating pill, so the page ground runs up to the address bar.
+ * Meta tags can't read CSS variables, hence the literal values. Browsers
+ * choose by the operating system's colour scheme: a visitor who picks the
+ * other theme with the site's switcher keeps the OS-based colour.
  */
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
-    { media: "(prefers-color-scheme: dark)", color: "#1E293B" },
+    { media: "(prefers-color-scheme: light)", color: "#F7F7F4" },
+    { media: "(prefers-color-scheme: dark)", color: "#0A1328" },
   ],
 };
 
@@ -118,7 +135,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${roboto_mono.variable}`}
+      className={`${sourceSerif.variable} ${plexSans.variable} ${plexMono.variable}`}
       suppressHydrationWarning
     >
       {/* Page background and text colours come from the theme tokens in globals.css. */}

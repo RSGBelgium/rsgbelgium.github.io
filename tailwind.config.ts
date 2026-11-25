@@ -4,6 +4,9 @@
  * Colours are semantic tokens (`bg-surface`, `text-foreground-muted`, ...)
  * backed by CSS variables in src/app/globals.css, which switch between the
  * light and the dark theme. See "Color Palette" in README.md.
+ *
+ * Fonts are loaded with next/font in src/app/layout.tsx, which sets the
+ * --font-serif, --font-sans and --font-mono variables used here.
  */
 import type { Config } from "tailwindcss";
 
@@ -31,8 +34,10 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["var(--font-inter)"],
-        mono: ["var(--font-roboto-mono)"],
+        // Headings: Source Serif 4. Text and buttons: IBM Plex Sans. Labels, captions and data: IBM Plex Mono.
+        serif: ["var(--font-serif)", "Georgia", "serif"],
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       backgroundImage: {
         "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
@@ -65,9 +70,28 @@ const config: Config = {
           hover: token("sponsor-hover"),
           foreground: token("sponsor-foreground"),
         },
-        hero: {
-          start: token("hero-start"),
-          end: token("hero-end"),
+        card: {
+          DEFAULT: token("card"),
+          foreground: token("card-foreground"),
+        },
+        beam: {
+          DEFAULT: token("beam"),
+          light: token("beam-light"),
+        },
+        pulse: token("pulse"),
+        data: {
+          1: token("data-1"),
+          2: token("data-2"),
+          3: token("data-3"),
+        },
+        // Translucent by design: the alpha is part of the token, so no opacity modifiers.
+        glass: {
+          DEFAULT: "var(--glass)",
+          border: "var(--glass-border)",
+        },
+        frost: {
+          DEFAULT: "var(--frost)",
+          border: "var(--frost-border)",
         },
         poster: {
           start: token("poster-start"),
