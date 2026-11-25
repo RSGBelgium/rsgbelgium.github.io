@@ -1,0 +1,29 @@
+{
+  "pdb": "2H1K",
+  "title": "Crystal structure of the Pdx1 homeodomain in complex with DNA",
+  "protein": "Pancreatic and duodenal homeobox 1 (PDX1)",
+  "organism": "Mesocricetus auratus",
+  "method": "X-ray diffraction",
+  "resolution": 2.42,
+  "citation": "Longo A, Guanga GP, Rose RB. Structural basis for induced fit mechanisms in DNA recognition by the pdx1 homeodomain. Biochemistry 2007.",
+  "drawn": {
+    "proteinChain": "A",
+    "dnaChains": ["C", "D"],
+    "residues": [3, 58],
+    "recognitionHelix": [44, 58],
+    "view": {
+      "angle": -40.0,
+      "tilt": 0.0
+    }
+  },
+  "matchesAlignmentRow": "PDX1_HUMAN",
+  "url": "https://www.rcsb.org/structure/2H1K",
+  "downloadUrl": "https://files.rcsb.org/download/2H1K.pdb",
+  "licence": "CC0 1.0",
+  "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "licenceStatement": "https://www.wwpdb.org/about/usage-policies",
+  "image": "/images/hero/pdx1-dna-halftone.png",
+  "imageWidth": 320,
+  "imageHeight": 236,
+  "retrieved": "2026-11-25"
+}

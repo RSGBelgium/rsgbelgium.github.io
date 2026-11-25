@@ -7,6 +7,7 @@ import {
   type AlignmentData,
 } from "../alignment";
 import data from "../homeodomain-alignment.json";
+import structure from "../pdx1-dna-structure.json";
 
 const alignment: AlignmentData = data;
 const classes = alignment.classes;
@@ -57,6 +58,25 @@ describe("the alignment data", () => {
       expect(row.seq[at(49)]).toBe("F");
       expect(row.seq[at(51)]).toBe("N");
     }
+  });
+});
+
+describe("the structure data", () => {
+  test("names its real PDB entry and licence", () => {
+    expect(structure.pdb).toBe("2H1K");
+    expect(structure.url).toBe("https://www.rcsb.org/structure/2H1K");
+    expect(structure.licence).toBe("CC0 1.0");
+    expect(structure.organism).toBe("Mesocricetus auratus");
+    expect(structure.image).toMatch(/^\/images\/hero\/[a-z0-9-]+\.png$/);
+  });
+
+  test("draws a stretch of the protein that is identical to the alignment row it names", () => {
+    expect(structure.matchesAlignmentRow).toBe("PDX1_HUMAN");
+    const [first, last] = structure.drawn.residues;
+    expect(first).toBeGreaterThanOrEqual(alignment.firstPosition);
+    expect(last).toBeLessThanOrEqual(alignment.firstPosition + alignment.columns - 1);
+    // helix 3, the recognition helix, ends the homeodomain at position 58
+    expect(structure.drawn.recognitionHelix).toEqual([44, 58]);
   });
 });
 
