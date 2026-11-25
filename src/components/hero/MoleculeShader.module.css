@@ -39,13 +39,32 @@
   opacity: 0;
 }
 
+/* The beams drift behind the caption, so it carries its own soft scrim, wider
+   than the text: white on it stays above 4.5:1 when a bright beam passes. */
 .caption {
+  position: relative;
+  isolation: isolate;
   margin-top: 6px;
+  padding: 2px 4px;
   font-size: 11px;
   letter-spacing: 0.04em;
   line-height: 1.5;
   text-align: center;
-  color: rgb(var(--color-card-foreground, 255 255 255) / 0.86);
+  color: rgb(var(--color-card-foreground, 255 255 255));
+}
+
+.caption::before {
+  content: "";
+  position: absolute;
+  inset: -18px -96px;
+  z-index: -1;
+  background: radial-gradient(
+    farthest-side,
+    rgb(0 28 74 / 0.74) 55%,
+    rgb(0 28 74 / 0.4) 75%,
+    rgb(0 28 74 / 0) 100%
+  );
+  pointer-events: none;
 }
 
 @media (max-width: 767px) {

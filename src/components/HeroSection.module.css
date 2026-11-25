@@ -158,7 +158,14 @@
   transform: translateY(-50%);
 }
 
+/* Below 1024 px the copy and the visual stack, the visual held to the
+   card's lower edge, so any spare height sits between them. */
 @media (max-width: 1023px) {
+  .card {
+    display: flex;
+    flex-direction: column;
+  }
+
   .copy {
     max-width: none;
     padding-bottom: 32px;
@@ -169,7 +176,7 @@
     top: auto;
     right: auto;
     width: min(88%, 620px);
-    margin: 0 auto 40px;
+    margin: auto auto 40px;
     transform: none;
   }
 }
