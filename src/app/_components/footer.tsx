@@ -66,7 +66,7 @@ export function Footer() {
             </div>
 
             {/* Navigation Links */}
-            <nav aria-label="Footer" className={styles.column}>
+            <nav aria-label="Footer">
               <h2 className={styles.label}>Quick Links</h2>
               <ul>
                 {FOOTER_NAV_ITEMS.map((item) => (
@@ -80,7 +80,7 @@ export function Footer() {
             </nav>
 
             {/* Contact channels: icon plus visible label */}
-            <div className={styles.column}>
+            <div>
               <h2 className={styles.label}>Connect With Us</h2>
               <ul>
                 {CONTACT_CHANNELS.map((channel) => (
