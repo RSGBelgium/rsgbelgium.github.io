@@ -4,10 +4,10 @@
  * The hero card's moving ground: soft light beams in the card's blue that
  * beat like a resting heart (see beam-renderer.ts for the look).
  *
- * Put it first inside the hero card. The card must be positioned and clip
- * its content (`position: relative; overflow: hidden`), and mark the
- * headline and the intro with `data-beam-zone`: the beams turn darker under
- * them, so the white text keeps its contrast.
+ * Put it in the hero card's ground layer: an element that covers the card,
+ * is positioned and clips its content. The canvas fills that element. Mark
+ * the headline and the intro with `data-beam-zone` (anywhere in the card):
+ * the beams turn darker under them, so the white text keeps its contrast.
  *
  * - It starts after the page has loaded, and draws at most 30 frames a second.
  * - It pauses while the card is off screen or the tab is hidden.
@@ -66,11 +66,14 @@ function afterLoad(start: () => void): () => void {
 }
 
 /**
- * The copy's zone in card coordinates: the union of the elements marked
- * `data-beam-zone`, padded.
+ * The copy's zone in the canvas's coordinates: the union of the elements
+ * marked `data-beam-zone` in the nearest ancestor that has any, padded.
  */
-function measureZone(card: HTMLElement, box: DOMRect): Zone {
-  const boxes = Array.from(card.querySelectorAll<HTMLElement>("[data-beam-zone]"))
+function measureZone(canvas: HTMLCanvasElement, box: DOMRect): Zone {
+  let root = canvas.parentElement;
+  while (root && !root.querySelector("[data-beam-zone]")) root = root.parentElement;
+  if (!root) return DEFAULT_ZONE;
+  const boxes = Array.from(root.querySelectorAll<HTMLElement>("[data-beam-zone]"))
     .map((element) => element.getBoundingClientRect())
     .filter((rect) => rect.width > 0 && rect.height > 0);
   if (boxes.length === 0) return DEFAULT_ZONE;
@@ -87,11 +90,11 @@ function measureZone(card: HTMLElement, box: DOMRect): Zone {
 }
 
 /**
- * Starts the beams on a canvas inside `card`.
+ * Starts the beams on the canvas.
  *
  * @returns A function that stops them and frees the GPU, or undefined when WebGL is unavailable
  */
-function startBeams(canvas: HTMLCanvasElement, card: HTMLElement): (() => void) | undefined {
+function startBeams(canvas: HTMLCanvasElement): (() => void) | undefined {
   const renderer = createBeamRenderer(canvas);
   if (!renderer) return undefined;
 
@@ -137,14 +140,14 @@ function startBeams(canvas: HTMLCanvasElement, card: HTMLElement): (() => void) 
   };
 
   const resize = () => {
-    const box = card.getBoundingClientRect();
+    const box = canvas.getBoundingClientRect();
     if (!box.width || !box.height) return;
     const scale = Math.min(window.devicePixelRatio || 1, 1) * RESOLUTION;
     renderer.setSize(
       Math.max(2, Math.round(box.width * scale)),
       Math.max(2, Math.round(box.height * scale)),
     );
-    renderer.setZone(measureZone(card, box));
+    renderer.setZone(measureZone(canvas, box));
     if (!running) redraw();
   };
 
@@ -158,8 +161,9 @@ function startBeams(canvas: HTMLCanvasElement, card: HTMLElement): (() => void) 
   });
   themeObserver.observe(root, { attributes: true, attributeFilter: ["class", "data-theme"] });
 
+  // the canvas fills the card, so its own box follows the card's
   const resizeObserver = new ResizeObserver(resize);
-  resizeObserver.observe(card);
+  resizeObserver.observe(canvas);
 
   const intersection = new IntersectionObserver(
     (entries) => {
@@ -168,7 +172,7 @@ function startBeams(canvas: HTMLCanvasElement, card: HTMLElement): (() => void) 
     },
     { rootMargin: "80px 0px" },
   );
-  intersection.observe(card);
+  intersection.observe(canvas);
 
   const onVisibility = () => {
     hidden = document.hidden;
@@ -214,15 +218,14 @@ export default function BeamShader() {
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    const card = canvas?.parentElement;
     // without matchMedia (very old browsers, jsdom) the card keeps its CSS ground
-    if (!canvas || !card || typeof window.matchMedia !== "function") return;
+    if (!canvas || typeof window.matchMedia !== "function") return;
 
     const phone = window.matchMedia(PHONE_QUERY);
     let stop: (() => void) | undefined;
     let cancelLoad: () => void = () => {};
     const start = () => {
-      if (!stop && !phone.matches) stop = startBeams(canvas, card);
+      if (!stop && !phone.matches) stop = startBeams(canvas);
     };
     const onPhoneChange = () => {
       if (phone.matches) {
