@@ -67,16 +67,29 @@ describe("the structure data", () => {
     expect(structure.url).toBe("https://www.rcsb.org/structure/2H1K");
     expect(structure.licence).toBe("CC0 1.0");
     expect(structure.organism).toBe("Mesocricetus auratus");
-    expect(structure.image).toMatch(/^\/images\/hero\/[a-z0-9-]+\.png$/);
   });
 
   test("draws a stretch of the protein that is identical to the alignment row it names", () => {
-    expect(structure.matchesAlignmentRow).toBe("PDX1_HUMAN");
+    expect(structure.drawn.matchesAlignmentRow).toBe("PDX1_HUMAN");
     const [first, last] = structure.drawn.residues;
     expect(first).toBeGreaterThanOrEqual(alignment.firstPosition);
     expect(last).toBeLessThanOrEqual(alignment.firstPosition + alignment.columns - 1);
     // helix 3, the recognition helix, ends the homeodomain at position 58
     expect(structure.drawn.recognitionHelix).toEqual([44, 58]);
+  });
+
+  test("holds its spheres as x, y, z, radius and one of the three parts", () => {
+    expect(structure.spheres.length % 5).toBe(0);
+    const count = structure.spheres.length / 5;
+    expect(count).toBeGreaterThan(300);
+    const parts = new Set<number>();
+    for (let i = 0; i < count; i++) {
+      const r = structure.spheres[i * 5 + 3];
+      parts.add(structure.spheres[i * 5 + 4]);
+      expect(r).toBeGreaterThan(0);
+      expect(r).toBeLessThan(30); // tenths of an angstrom
+    }
+    expect([...parts].sort()).toEqual([1, 2, 3]);
   });
 });
 

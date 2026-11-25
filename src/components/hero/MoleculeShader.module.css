@@ -1,0 +1,55 @@
+/* ===========================================================================
+   MoleculeShader: the live dot drawing over its still picture, and the
+   caption under it. The figure takes the width its slot gives it.
+   =========================================================================== */
+
+.figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+}
+
+.frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 640 / 420;
+}
+
+.still,
+.canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.6s ease;
+}
+
+/* The live drawing starts on the still picture's exact frame, so the cross-fade is invisible. */
+.canvas {
+  opacity: 0;
+}
+
+.frame[data-ready="true"] .canvas {
+  opacity: 1;
+}
+
+.frame[data-ready="true"] .still {
+  opacity: 0;
+}
+
+.caption {
+  margin-top: 6px;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  text-align: center;
+  color: rgb(var(--color-card-foreground, 255 255 255) / 0.86);
+}
+
+@media (max-width: 767px) {
+  .canvas {
+    display: none;
+  }
+}
