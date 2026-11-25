@@ -19,35 +19,46 @@ It is a static site built with [Next.js](https://nextjs.org) 15 (App Router, sta
 
 ## Color Palette
 
-Colours are semantic **tokens** that switch between a light and a dark theme (a "neutral slate" palette with the brand blue and pink). They are CSS variables in `src/app/globals.css` (`:root` is the light theme, `.dark` the dark theme), turned into Tailwind colours in `tailwind.config.ts`. Every text/background pairing in the table passes WCAG AA.
+Colours are semantic **tokens** that switch between a light and a dark theme. The palette is one family: a warm white page, RSG blue as the one accent, the deep blue hero card with its two beam blues, and pink only in the hero's pulse; the dark theme keeps the card and turns the page near-navy. The tokens are CSS variables in `src/app/globals.css` (`:root` is the light theme, `.dark` the dark theme), turned into Tailwind colours in `tailwind.config.ts`. Every text/background pairing in the table passes WCAG AA, and `src/app/__tests__/tokens.test.ts` checks it on every `npm test`.
 
-| Token                         | Light                 | Dark                  | Use                                                                                                       |
-| ----------------------------- | --------------------- | --------------------- | --------------------------------------------------------------------------------------------------------- |
-| `background`                  | `#F8FAFC`             | `#0F172A`             | Page background                                                                                           |
-| `surface`                     | `#FFFFFF`             | `#1E293B`             | Cards, header, footer                                                                                     |
-| `surface-muted`               | `#F1F5F9`             | `#273449`             | Code blocks, table headers, quote panels                                                                  |
-| `border`                      | `#E2E8F0`             | `#334155`             | Dividers, card borders (also the default colour of `border` and `<hr>`)                                   |
-| `foreground`                  | `#0F172A`             | `#F1F5F9`             | Body text                                                                                                 |
-| `foreground-muted`            | `#475569`             | `#94A3B8`             | Dates, captions, roles                                                                                    |
-| `primary`                     | `#004AAD`             | `#2E6FD8`             | Buttons, the active nav item (brand blue)                                                                 |
-| `primary-hover`               | `#003A8A`             | `#245DBF`             | Hover colour of primary buttons                                                                           |
-| `primary-foreground`          | `#FFFFFF`             | `#FFFFFF`             | Text on primary and on the hero gradient                                                                  |
-| `link`                        | `#004AAD`             | `#8FBBFF`             | Links                                                                                                     |
-| `accent`                      | `#E385EC`             | `#E385EC`             | Brand pink, **decorative only**                                                                           |
-| `accent-strong`               | `#9A2BA6`             | `#EFA8F5`             | Pink text, the keyboard focus outline                                                                     |
-| `highlight`                   | `#D6E8FF`             | `#1E3A5F`             | Secondary buttons, info panels                                                                            |
-| `sponsor`                     | `#DCEFE0`             | `#24453A`             | The header's "Sponsor us" link (pastel green)                                                             |
-| `sponsor-hover`               | `#C2E3CA`             | `#2D5646`             | Its hover colour, and its colour on the Sponsor page                                                      |
-| `sponsor-foreground`          | `#1E5631`             | `#C5E8CF`             | Its text (7.2:1 and 8.0:1; 6.2:1 on the hover colour)                                                     |
-| `hero-start` → `hero-end`     | `#004AAD` → `#9A2BA6` | `#0B2A5B` → `#4A1752` | Homepage hero gradient                                                                                    |
-| `poster-start` → `poster-end` | `#FCE0E3` → `#FEEEAD` | `#FCE0E3` → `#FEEEAD` | Our event posters' gradient, behind the logo on news cards without a picture (the logo's lettering: 13:1) |
+| Token                | Light     | Dark      | Use                                                                     |
+| -------------------- | --------- | --------- | ----------------------------------------------------------------------- |
+| `background`         | `#F7F7F4` | `#0A1328` | Page background                                                         |
+| `surface`            | `#FFFFFF` | `#111C36` | Cards, the footer, menus                                                |
+| `surface-muted`      | `#EEEEE8` | `#17233F` | Code blocks, table headers, quote panels                                |
+| `border`             | `#E2E2DA` | `#24324F` | Dividers, card borders (also the default colour of `border` and `<hr>`) |
+| `foreground`         | `#0D1830` | `#ECF0F8` | Body text                                                               |
+| `foreground-muted`   | `#4B5468` | `#9DA9C4` | Dates, captions, roles                                                  |
+| `primary`            | `#004AAD` | `#BBD3FF` | Filled buttons (RSG blue; light blue in the dark theme)                 |
+| `primary-hover`      | `#00347D` | `#DCE8FF` | Hover colour of primary buttons                                         |
+| `primary-foreground` | `#FFFFFF` | `#0D1830` | Text on primary                                                         |
+| `link`               | `#004AAD` | `#9CC0FF` | Links                                                                   |
+| `accent`             | `#004AAD` | `#4F86E0` | Decorative accent: borders, rings                                       |
+| `accent-strong`      | `#004AAD` | `#9CC0FF` | Accent text, the keyboard focus outline                                 |
+| `highlight`          | `#E1EAFB` | `#16305C` | Secondary buttons, info panels                                          |
+| `sponsor`            | `#DCEFE0` | `#24453A` | The header's "Sponsor us" link (pastel green)                           |
+| `sponsor-hover`      | `#C2E3CA` | `#2D5646` | Its hover colour, and its colour on the Sponsor page                    |
+| `sponsor-foreground` | `#1E5631` | `#C5E8CF` | Its text (7.2:1 and 8.0:1; 6.2:1 on the hover colour)                   |
+| `poster-start`       | `#FCE0E3` | `#FCE0E3` | Our event posters' gradient, behind the logo on news cards without one  |
+| `poster-end`         | `#FEEEAD` | `#FEEEAD` | The gradient's other end (the logo's lettering on it: 13:1)             |
+| `card`               | `#00347D` | `#00347D` | The home page's hero card                                               |
+| `card-foreground`    | `#FFFFFF` | `#FFFFFF` | Text on the card                                                        |
+| `beam`               | `#4F86E0` | `#4F86E0` | The card's light                                                        |
+| `beam-light`         | `#BBD3FF` | `#BBD3FF` | The light's peaks; accent text on the card                              |
+| `pulse`              | `#E385EC` | `#E385EC` | Pink, only on the hero shader's beat                                    |
+| `data-1`             | `#1A1A1A` | `#1A1A1A` | Data figures only (Belgium's black)                                     |
+| `data-2`             | `#F2C200` | `#F2C200` | Data figures only (yellow)                                              |
+| `data-3`             | `#E0312B` | `#E0312B` | Data figures only (red)                                                 |
 
-- **`accent` is decorative only** (gradients, borders, the ring around team avatars). As text on a light background it is 2.4:1 and fails WCAG; use `accent-strong` for pink text.
 - **Use the tokens, not fixed colours.** Write `bg-surface text-foreground`, not `bg-white text-gray-900 dark:bg-slate-800 dark:text-white`. The tokens change with the theme, so components don't need `dark:` classes. Opacity modifiers work, e.g. `bg-highlight/50`.
-- The class names follow the token names: `bg-background`, `bg-surface`, `bg-surface-muted`, `border-border`, `text-foreground`, `text-foreground-muted`, `bg-primary`, `hover:bg-primary-hover`, `text-primary-foreground`, `text-link`, `border-accent`, `text-accent-strong`, `bg-highlight`, `bg-sponsor`, `text-sponsor-foreground`, `from-hero-start to-hero-end`, `from-poster-start to-poster-end`.
-- Buttons: use `src/components/Button.tsx` with `variant="primary"`, `"secondary"`, `"outline"` or `"inverse"` (white, for the hero gradient). The variant colours are the `.button-*` classes in `globals.css`.
-- The theme is set by [next-themes](https://github.com/pacocoursey/next-themes), which puts `class="dark"` on `<html>`; visitors choose Light, System or Dark with the switcher in the header. Only use `dark:` for what a token can't do, such as swapping an image.
-- To change a colour, edit its value under both `:root` and `.dark` in `globals.css` (as RGB channels, e.g. `0 74 173`) and check the contrast: at least 4.5:1 for text, 3:1 for icons, control borders and the focus outline.
+- The class names follow the token names: `bg-background`, `bg-surface`, `bg-surface-muted`, `border-border`, `text-foreground`, `text-foreground-muted`, `bg-primary`, `hover:bg-primary-hover`, `text-primary-foreground`, `text-link`, `border-accent`, `text-accent-strong`, `bg-highlight`, `bg-sponsor`, `text-sponsor-foreground`, `from-poster-start to-poster-end`, `bg-card`, `text-card-foreground`, `bg-beam`, `text-beam-light`, `bg-pulse`, `bg-data-1` to `bg-data-3`.
+- **Pink and the data colours have one place each.** `pulse` is for the hero shader's heartbeat, `data-1` to `data-3` for data figures such as the alignment on the hero's paper. Nothing else uses them.
+- **Glass:** `glass` and `glass-border` (dark tinted glass, the nav pill over the hero card) and `frost` and `frost-border` (light frosted glass, the hero's button) are complete colours with their alpha built in, the same in both themes: use them without an opacity modifier. The recipes are the `.glass` and `.frost` classes in `globals.css`: blur and saturation only, with a solid fallback where `backdrop-filter` is unsupported. `.grain` lays fine film grain over a positioned element (the hero card).
+- **For scripts:** `--card`, `--beam`, `--beam-light`, `--pulse` and `--data-1` to `--data-3` hold the same colours as hex (`#00347d`), for code that reads them with `getComputedStyle`, such as the hero shader.
+- Buttons: use `src/components/Button.tsx` with `variant="primary"`, `"secondary"`, `"outline"` or `"inverse"` (frosted glass with white text, for the hero card). Buttons are pills in IBM Plex Sans; the variant colours are the `.button-*` classes in `globals.css`.
+- Type: Source Serif 4 for headings (`font-serif`, the default for `h1` to `h3`), IBM Plex Sans for text and buttons (`font-sans`, the body font), IBM Plex Mono for labels, captions and data (`font-mono`). All three are loaded with `next/font` in `src/app/layout.tsx`.
+- The theme is set by [next-themes](https://github.com/pacocoursey/next-themes), which puts `class="dark"` on `<html>`; visitors choose Light, System or Dark from the theme menu in the nav. Only use `dark:` for what a token can't do, such as swapping an image.
+- To change a colour, edit its value under both `:root` and `.dark` in `globals.css` (as RGB channels, e.g. `0 74 173`, and the hex copy if it has one) and run `npm test`: the token test checks at least 4.5:1 for text and 3:1 for the focus outline and filled buttons.
 
 ## Getting started
 
