@@ -95,9 +95,10 @@ export default async function OrganizationPage() {
           title="Organization"
           description="Meet the team behind RSG-Belgium and learn about our organizational structure."
         />
-        <h2 className={`${SECTION_HEADING} mb-6`}>Our Team</h2>
+        <h2 className={`${SECTION_HEADING} mb-8 md:mb-10`}>Our Team</h2>
         {membersWithBio.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+          // Two cards a row from `lg`; a last card alone in its row takes the whole row.
+          <div className="mb-16 grid grid-cols-1 gap-4 md:mb-24 lg:grid-cols-2 lg:gap-5 lg:[&>:last-child:nth-child(odd)]:col-span-2">
             {membersWithBio.map(({ member, bioHtml, bioMoreHtml }) => (
               <TeamMemberCard
                 key={member.slug}

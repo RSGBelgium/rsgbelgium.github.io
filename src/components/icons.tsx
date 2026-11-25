@@ -192,6 +192,19 @@ export function IconId(props: IconProps) {
   );
 }
 
+/** Tabler "book": a ResearchGate profile, with its publications. */
+export function IconBook(props: IconProps) {
+  return (
+    <TablerIcon {...props}>
+      <path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0" />
+      <path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0" />
+      <path d="M3 6l0 13" />
+      <path d="M12 6l0 13" />
+      <path d="M21 6l0 13" />
+    </TablerIcon>
+  );
+}
+
 /** Tabler "brand-linkedin". */
 export function IconBrandLinkedin(props: IconProps) {
   return (
