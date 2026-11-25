@@ -26,9 +26,11 @@ type Props = {
  *
  * The title and the byline (author and date) sit in the same centred column
  * as the post's body (PostBody, max-w-2xl), so they share its left edge.
- * The title is 30px on phones, 36px from `sm` and 40px from `lg`, and its
- * lines are balanced, so long titles don't leave a single word on the last
- * line, and TitleText keeps "COVID-19" and "Symposium -" from breaking apart.
+ * The title is Source Serif 4 at the hero's weight, 36px on phones to 56px
+ * on wide screens, and its lines are balanced, so long titles don't leave a
+ * single word on the last line, and TitleText keeps "COVID-19" and
+ * "Symposium -" from breaking apart. The cover is wider than the text, a
+ * framed figure between the header and the body.
  *
  * @param title - The post title
  * @param coverImage - The main image for the post (optional)
@@ -41,15 +43,15 @@ export default function PostHeader({ title, coverImage, coverImageSize, date, au
 
   return (
     <>
-      {/* pt-10 md:pt-16: the same space under the sticky header as PageHeader gives the other pages. */}
-      <div className="max-w-2xl mx-auto pt-10 md:pt-16 mb-8 md:mb-12">
-        <h1 className="mb-6 text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight text-balance break-words">
+      {/* pt-8 md:pt-14: the same space under the floating nav as PageHeader gives the other pages. */}
+      <div className="max-w-2xl mx-auto pt-8 md:pt-14 mb-10 md:mb-14">
+        <h1 className="mb-8 font-serif text-headline font-normal text-balance break-words">
           <TitleText text={title} />
         </h1>
         <Avatar name={displayAuthor.name} picture={displayAuthor.picture} date={date} />
       </div>
       {coverImage && (
-        <div className="mb-8 md:mb-16 sm:mx-0">
+        <div className="max-w-4xl mx-auto mb-10 md:mb-16">
           <CoverImage title={title} src={coverImage} size={coverImageSize} />
         </div>
       )}
