@@ -219,9 +219,11 @@
      Fine monochrome film grain for the deep blue grounds (the hero card):
      put `grain` on a positioned element and it lays the grain over its
      content (under anything with a z-index above 1). The noise is an SVG
-     filter in a data URI, so there is no image file to download.
+     filter in a data URI, so there is no image file to download. The
+     texture is the --grain variable on :root, so other deep blue grounds
+     (.ground-card below) can lay the same grain under their content.
      ------------------------------------------------------------------------- */
-  .grain {
+  :root {
     --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g' x='0' y='0' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='2.2 0 0 0 -.6 2.2 0 0 0 -.6 2.2 0 0 0 -.6 0 0 0 0 .085'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E");
   }
 
@@ -271,6 +273,17 @@
     outline-color: rgb(var(--color-beam-light));
   }
 
+  /* Solid white with deep blue text, for a button on a deep blue card other
+     than the hero (the invitations on the About and Discord pages): glass
+     stays in the nav and the hero. The same in both themes. */
+  .button-paper {
+    @apply border-transparent bg-card-foreground text-card hover:bg-beam-light;
+  }
+
+  .button-paper:focus-visible {
+    outline-color: rgb(var(--color-beam-light));
+  }
+
   /* A card that works as one big link (the homepage news cards, the contact
      cards): put `link-card` on the card and `link-card-link` on its one link.
      The link's ::after stretches over the card, so the whole card is
@@ -294,5 +307,143 @@
      spacing or a text size where it's used. */
   .touch-link {
     @apply inline-flex min-h-11 items-center rounded-md text-link hover:underline;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Page templates: cards, grounds, posters and the reveal
+   ---------------------------------------------------------------------------
+   Every page below the hero is built from the same few pieces. Structure
+   comes from cards on the page ground and from air, never from lines
+   between rows of text.
+
+   - .page-card: a solid card on the page ground (white; dark navy in the
+     dark theme) with the theme's border. Glass stays in the nav and the hero.
+   - .ground-card: the deep blue card ground with white text and the film
+     grain under its content, for the one card on a page that should stand
+     out (an invitation, the e-mail address, a post without a picture).
+     Focus outlines inside it turn the beam's light blue.
+   - .poster-mat and .poster-print: the muted ground a post's poster sits on,
+     like a printed sheet whose top always shows (CardPicture.tsx).
+   - .monogram and .monogram-letters: a member's initials, sized to their
+     plate (MemberAvatar.tsx).
+   - .mono-label: IBM Plex Mono capitals, for dates and small labels.
+   - .lift: a card that rises a little under the pointer, its poster with it.
+   - [data-reveal]: blocks that fade and rise into place the first time they
+     scroll into view (reveal-observer.tsx). Without JavaScript, under
+     reduced motion, or in view when the page loads, they are simply there.
+   --------------------------------------------------------------------------- */
+@layer components {
+  .page-card {
+    @apply rounded-card border border-border bg-surface text-foreground;
+  }
+
+  .ground-card {
+    @apply relative isolate overflow-hidden rounded-card bg-card text-card-foreground;
+  }
+
+  /* The grain sits under the card's content (z-index -1 inside the isolated
+     card), so the text stays crisp. */
+  .ground-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--grain) 0 0 / 180px 180px repeat;
+  }
+
+  .ground-card :focus-visible {
+    outline-color: rgb(var(--color-beam-light));
+  }
+
+  .poster-mat {
+    @apply relative overflow-hidden rounded-xl bg-surface-muted;
+  }
+
+  /* As tall as the mat and set 11% down from its top edge, so a poster's
+     title always shows and its foot runs off the mat's lower edge. */
+  .poster-print {
+    position: absolute;
+    top: 11%;
+    left: 50%;
+    width: auto;
+    max-width: none;
+    height: 100%;
+    border-radius: 3px;
+    box-shadow:
+      0 1px 2px rgb(13 24 48 / 0.14),
+      0 18px 36px -18px rgb(13 24 48 / 0.5);
+    transform: translateX(-50%);
+    transition: transform 0.6s var(--ease-out);
+  }
+
+  .monogram {
+    container-type: inline-size;
+  }
+
+  .monogram-letters {
+    font-size: 2.5rem;
+    font-size: 36cqi;
+  }
+
+  .mono-label {
+    @apply font-mono text-xs font-medium uppercase tracking-[0.08em];
+  }
+
+  .lift {
+    transition:
+      transform 0.45s var(--ease-out),
+      box-shadow 0.45s ease;
+  }
+
+  @media (hover: hover) {
+    .lift:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 22px 44px -28px rgb(13 24 48 / 0.45);
+    }
+
+    .dark .lift:hover {
+      box-shadow: 0 22px 44px -24px rgb(0 0 0 / 0.7);
+    }
+
+    .lift:hover .poster-print {
+      transform: translate(-50%, -6px);
+    }
+  }
+
+  [data-reveal="wait"] {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+
+  [data-reveal="in"] {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.7s ease,
+      transform 0.8s var(--ease-out);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-reveal] {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+
+    .lift,
+    .poster-print {
+      transition: none;
+    }
+
+    .lift:hover {
+      transform: none;
+    }
+
+    .lift:hover .poster-print {
+      transform: translateX(-50%);
+    }
   }
 }

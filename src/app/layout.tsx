@@ -15,6 +15,7 @@ import { ThemeProvider } from "./providers"; // Import the new ThemeProvider
 import Header from "@/app/_components/header"; // Corrected path
 import Footer from "@/app/_components/footer"; // Corrected path
 import SkipLink from "@/app/_components/skip-link";
+import RevealObserver from "@/app/_components/reveal-observer";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/constants";
 import { BASE_OPEN_GRAPH, FEED_ALTERNATE_TYPES } from "@/lib/metadata";
 
@@ -159,6 +160,8 @@ export default function RootLayout({
             </main>
             <Footer />
           </div>
+          {/* Fades blocks marked data-reveal into place as they scroll into view. */}
+          <RevealObserver />
         </ThemeProvider>
       </body>
     </html>

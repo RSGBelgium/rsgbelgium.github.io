@@ -135,6 +135,63 @@ export function IconBrandDiscord(props: IconProps) {
   );
 }
 
+/** Tabler "arrow-right": a card that leads to another page of this site. */
+export function IconArrowRight(props: IconProps) {
+  return (
+    <TablerIcon {...props}>
+      <path d="M5 12l14 0" />
+      <path d="M13 18l6 -6" />
+      <path d="M13 6l6 6" />
+    </TablerIcon>
+  );
+}
+
+/** Tabler "arrow-up-right": a card that leads to another website. */
+export function IconArrowUpRight(props: IconProps) {
+  return (
+    <TablerIcon {...props}>
+      <path d="M17 7l-10 10" />
+      <path d="M8 7l9 0l0 9" />
+    </TablerIcon>
+  );
+}
+
+/** Tabler "home": the homepage. */
+export function IconHome(props: IconProps) {
+  return (
+    <TablerIcon {...props}>
+      <path d="M5 12l-2 0l9 -9l9 9l-2 0" />
+      <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
+      <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" />
+    </TablerIcon>
+  );
+}
+
+/** Tabler "news": the news. */
+export function IconNews(props: IconProps) {
+  return (
+    <TablerIcon {...props}>
+      <path d="M16 6h3a1 1 0 0 1 1 1v11a2 2 0 0 1 -4 0v-13a1 1 0 0 0 -1 -1h-10a1 1 0 0 0 -1 1v12a3 3 0 0 0 3 3h11" />
+      <path d="M8 8l4 0" />
+      <path d="M8 12l4 0" />
+      <path d="M8 16l4 0" />
+    </TablerIcon>
+  );
+}
+
+/** Tabler "id": an ORCID iD. */
+export function IconId(props: IconProps) {
+  return (
+    <TablerIcon {...props}>
+      <path d="M3 7a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v10a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3l0 -10" />
+      <path d="M7 10a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+      <path d="M15 8l2 0" />
+      <path d="M15 12l2 0" />
+      <path d="M7 16l10 0" />
+    </TablerIcon>
+  );
+}
+
 /** Tabler "brand-linkedin". */
 export function IconBrandLinkedin(props: IconProps) {
   return (

@@ -113,6 +113,24 @@ const config: Config = {
         "6xl": "2.75rem",
         "7xl": "4.5rem",
         "8xl": "6.25rem",
+        // Source Serif 4 display sizes that grow with the screen: a page's <h1> (44 to 72px),
+        // a news post's title (36 to 56px) and the section headings (30 to 44px).
+        display: [
+          "clamp(2.75rem, 1.8rem + 3.3vw, 4.5rem)",
+          { lineHeight: "1.02", letterSpacing: "-0.03em" },
+        ],
+        headline: [
+          "clamp(2.25rem, 1.7rem + 2vw, 3.5rem)",
+          { lineHeight: "1.06", letterSpacing: "-0.025em" },
+        ],
+        title: [
+          "clamp(1.875rem, 1.45rem + 1.4vw, 2.75rem)",
+          { lineHeight: "1.1", letterSpacing: "-0.02em" },
+        ],
+      },
+      // The radius of the cards on every page, the hero card's and the footer's.
+      borderRadius: {
+        card: "1.25rem",
       },
       boxShadow: {
         sm: "0 5px 10px rgba(0, 0, 0, 0.12)",

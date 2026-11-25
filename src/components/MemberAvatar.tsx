@@ -1,8 +1,13 @@
 /**
- * Round avatar for a person: a team member, or a post author.
+ * Avatar for a person: a team member, or a post author.
  *
- * Shows the member's photo when there is one, otherwise their initials on a
- * brand-coloured circle, so profiles without a photo still look complete.
+ * Shows the member's photo when there is one, otherwise their initials, so
+ * profiles without a photo still look complete. Two shapes:
+ * - "circle": a round avatar of a fixed size (the byline of a post), with
+ *   the initials on a brand-coloured circle.
+ * - "plate": a rounded square that fills the box the caller gives it (the
+ *   team cards), with the initials as a monogram in Source Serif 4 on the
+ *   deep blue card ground with its grain, sized to the plate.
  *
  * Where the member's name is shown as text right next to the avatar (the team
  * cards), pass `decorative`: the avatar is then hidden from screen readers,
@@ -13,8 +18,9 @@
 import Image from "next/image";
 import cn from "classnames";
 
-/** Avatar sizes: wrapper size, initials font size and the rendered width in px. */
+/** Circle sizes: wrapper size, initials font size and the rendered width in px. */
 const SIZES = {
+  xs: { box: "w-8 h-8", text: "text-xs", px: 32 },
   sm: { box: "w-12 h-12", text: "text-lg", px: 48 },
   md: { box: "w-24 h-24", text: "text-3xl", px: 96 },
   lg: { box: "w-32 h-32", text: "text-4xl", px: 128 },
@@ -23,7 +29,10 @@ const SIZES = {
 type MemberAvatarProps = {
   name: string;
   image?: string;
+  /** The circle's size (default: "lg", 8rem). A plate takes its size from `className`. */
   size?: keyof typeof SIZES;
+  /** "circle" (default) or "plate", a rounded square that fills its box. */
+  shape?: "circle" | "plate";
   className?: string;
   decorative?: boolean;
 };
@@ -48,32 +57,62 @@ export function getInitials(name: string): string {
  *
  * @param name - Member's full name (alt text / accessible name unless decorative, and source of the initials)
  * @param image - Path to the photo; empty or missing shows the initials
- * @param size - Avatar size (default: "lg", 8rem)
- * @param className - Extra classes for the round wrapper, e.g. margins or a border
+ * @param size - The circle's size (default: "lg", 8rem)
+ * @param shape - "circle" (default) or "plate"
+ * @param className - Extra classes for the wrapper: margins or a border, and a plate's size
  * @param decorative - True when the name is visible next to the avatar: empty alt text, hidden initials
  */
 export default function MemberAvatar({
   name,
   image,
   size = "lg",
+  shape = "circle",
   className,
   decorative = false,
 }: MemberAvatarProps) {
   const { box, text, px } = SIZES[size];
+  const isPlate = shape === "plate";
+  const initialsA11y = decorative
+    ? { "aria-hidden": true as const }
+    : { role: "img", "aria-label": name };
+
+  if (isPlate && !image) {
+    return (
+      <div
+        className={cn(
+          "monogram ground-card flex shrink-0 items-center justify-center rounded-xl",
+          className,
+        )}
+      >
+        <span
+          {...initialsA11y}
+          className="monogram-letters select-none font-serif leading-none tracking-[-0.02em] text-beam-light"
+        >
+          {getInitials(name)}
+        </span>
+      </div>
+    );
+  }
 
   return (
-    <div className={cn("relative shrink-0 rounded-full overflow-hidden", box, className)}>
+    <div
+      className={cn(
+        "relative shrink-0 overflow-hidden",
+        isPlate ? "rounded-xl bg-surface-muted" : ["rounded-full", box],
+        className,
+      )}
+    >
       {image ? (
         <Image
           src={image}
           alt={decorative ? "" : name}
           fill
-          sizes={`${px}px`}
+          sizes={isPlate ? "(min-width: 768px) 280px, 50vw" : `${px}px`}
           className="object-cover"
         />
       ) : (
         <div
-          {...(decorative ? { "aria-hidden": true } : { role: "img", "aria-label": name })}
+          {...initialsA11y}
           className={cn(
             "w-full h-full flex items-center justify-center bg-primary text-primary-foreground font-bold select-none",
             text,

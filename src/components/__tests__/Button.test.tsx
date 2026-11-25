@@ -35,6 +35,7 @@ describe("Button", () => {
     ["secondary", "button-secondary"],
     ["outline", "button-outline"],
     ["inverse", "button-inverse"],
+    ["paper", "button-paper"],
   ] as const)("variant %s uses the theme-aware .%s class", (variant, className) => {
     render(<Button variant={variant}>Variant</Button>);
     expect(screen.getByRole("button", { name: "Variant" })).toHaveClass(className);
