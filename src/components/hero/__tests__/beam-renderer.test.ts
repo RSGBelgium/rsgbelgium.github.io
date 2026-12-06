@@ -44,8 +44,8 @@ describe("readPalette", () => {
   test("falls back to the tokens' colours when the custom properties are missing", () => {
     expect(readPalette(styleWith({}))).toEqual(FALLBACK_PALETTE);
     expect(FALLBACK_PALETTE.card).toEqual(parseColor("#00347D"));
-    expect(FALLBACK_PALETTE.beam).toEqual(parseColor("#4F86E0"));
-    expect(FALLBACK_PALETTE.beamLight).toEqual(parseColor("#BBD3FF"));
+    expect(FALLBACK_PALETTE.beam).toEqual(parseColor("#868686"));
+    expect(FALLBACK_PALETTE.beamLight).toEqual(parseColor("#D1D1D1"));
   });
 
   test("reads --color-* tokens first, then the short names", () => {

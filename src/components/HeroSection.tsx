@@ -1,19 +1,17 @@
 /**
  * Hero/landing section component: the home page's inset hero card.
  *
- * A rounded card in the deep card blue, inset from the page edges, with fine
- * grain over it. The floating nav pill sits inside its top edge (the card is
- * marked `data-nav-ground="card"`, which turns the pill to dark glass while
- * it is over the card). Inside, from back to front:
- * 1. the ground: soft beams of the two beam blues, drawn with CSS gradients,
+ * A rounded card in pale tints of the Belgian flag, inset from the page
+ * edges, with fine grain over it. The floating nav pill sits inside its top
+ * edge. Inside, from back to front:
+ * 1. the ground: the flag's bands and soft grey beams, drawn with CSS gradients,
  *    and anything passed as `ground` on top of them (the WebGL beam shader,
  *    which fades in over the CSS beams);
- * 2. a scrim that darkens the card behind the copy, so the white text keeps
- *    its contrast whatever the ground does;
+ * 2. a pale scrim behind the copy;
  * 3. the grain;
  * 4. the copy, on the left: the headline (the page's h1, in Source Serif 4,
  *    with an optional accent line whose last word is italic), the intro and
- *    the frosted glass button;
+ *    the button;
  * 5. anything passed as `visual`, on the right (under the copy below 1024
  *    px): the hero's figure, the dot drawing of a protein on its DNA.
  * Anything passed as `figure` is placed right after the card (the alignment).
@@ -26,8 +24,8 @@ import styles from "./HeroSection.module.css";
 interface HeroSectionProps {
   /**
    * The headline: the page's h1, as one string (the copy is swapped by its
-   * exact text). Its last `accentWords` words go on their own line in the
-   * beam's light blue, the last one in italic.
+   * exact text). Its last `accentWords` words go on their own line, the last
+   * one in italic.
    */
   headline: string;
   /** How many of the headline's last words form the accent line (default 2). A headline with no more words than that has no accent line. */
@@ -91,7 +89,7 @@ const HeroSection = ({
 }: HeroSectionProps) => {
   return (
     <section className={styles.hero}>
-      <div className={`${styles.card} grain`} data-nav-ground="card">
+      <div className={`${styles.card} grain`}>
         <div className={styles.ground} aria-hidden="true">
           <span className={`${styles.beam} ${styles.beamWide}`} />
           <span className={`${styles.beam} ${styles.beamBright}`} />
@@ -107,7 +105,7 @@ const HeroSection = ({
           <p className={styles.intro} data-beam-zone>
             {introText}
           </p>
-          <Button href={ctaLink} size="lg" variant="inverse" className={styles.cta}>
+          <Button href={ctaLink} size="lg" variant="primary" className={styles.cta}>
             {ctaLabel}
           </Button>
         </div>

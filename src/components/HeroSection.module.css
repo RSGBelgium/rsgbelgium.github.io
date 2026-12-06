@@ -20,8 +20,11 @@
   border-radius: 20px;
   /* The rounded clip again as a clip-path, so a WebGL canvas in the ground keeps the corners. */
   clip-path: inset(0 round 20px);
-  background-color: rgb(var(--color-card));
-  color: rgb(var(--color-card-foreground));
+  /* The beams keep their light grey whatever the site's card colours are. */
+  --color-beam: 134 134 134;
+  --color-beam-light: 209 209 209;
+  background-color: rgb(var(--color-flag-yellow));
+  color: rgb(var(--color-hero-ink));
 }
 
 @media (max-width: 767px) {
@@ -37,19 +40,22 @@
 }
 
 /* -------------------------------------------------------------------------
-   The ground: the card blue, a little deeper at the top where the pill
-   sits, crossed by three soft beams of light that gather towards the lower
-   edge. Still: the shader brings the motion.
+   The ground: the Belgian flag's black, yellow and red as pale vertical
+   bands, crossed by three soft beams of light grey. Still: the shader
+   brings the motion.
    ------------------------------------------------------------------------- */
 .ground {
   position: absolute;
   inset: 0;
   overflow: hidden;
   background: linear-gradient(
-    180deg,
-    rgb(0 38 96) 0%,
-    rgb(var(--color-card)) 42%,
-    rgb(var(--color-card)) 100%
+    90deg,
+    rgb(var(--color-flag-black)) 0%,
+    rgb(var(--color-flag-black)) 24%,
+    rgb(var(--color-flag-yellow)) 42%,
+    rgb(var(--color-flag-yellow)) 60%,
+    rgb(var(--color-flag-red)) 78%,
+    rgb(var(--color-flag-red)) 100%
   );
 }
 
@@ -102,35 +108,26 @@
   );
 }
 
-/* The scrim: the card blue, deepened behind the headline, intro and button,
-   and a little behind the visual, so its light dots keep their edge when a
-   beam passes behind them. */
+/* The scrim: a pale veil behind the headline, intro and button. */
 .scrim {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background:
-    radial-gradient(
-      56% 62% at 24% 42%,
-      rgb(0 28 74 / 0.62) 0%,
-      rgb(0 28 74 / 0.3) 46%,
-      rgb(0 28 74 / 0) 74%
-    ),
-    radial-gradient(
-      40% 48% at 74% 50%,
-      rgb(0 28 74 / 0.42) 0%,
-      rgb(0 28 74 / 0.2) 50%,
-      rgb(0 28 74 / 0) 78%
-    );
+  background: radial-gradient(
+    56% 62% at 24% 42%,
+    rgb(255 255 255 / 0.4) 0%,
+    rgb(255 255 255 / 0.18) 46%,
+    rgb(255 255 255 / 0) 74%
+  );
 }
 
 @media (max-width: 1023px) {
   .scrim {
     background: radial-gradient(
       90% 46% at 30% 26%,
-      rgb(0 28 74 / 0.62) 0%,
-      rgb(0 28 74 / 0.3) 46%,
-      rgb(0 28 74 / 0) 74%
+      rgb(255 255 255 / 0.4) 0%,
+      rgb(255 255 255 / 0.18) 46%,
+      rgb(255 255 255 / 0) 74%
     );
   }
 }
@@ -191,7 +188,7 @@
 
 .accent {
   display: block;
-  color: rgb(var(--color-beam-light));
+  color: rgb(var(--color-hero-accent));
 }
 
 .italic {
@@ -201,13 +198,24 @@
 .intro {
   max-width: 36rem;
   margin-top: 26px;
-  color: rgb(var(--color-card-foreground) / 0.86);
+  color: rgb(var(--color-hero-ink) / 0.86);
   font-size: 1.125rem;
   line-height: 1.6;
 }
 
 .cta {
   margin-top: 34px;
+}
+
+.cta,
+.cta:hover {
+  border-color: transparent;
+  background-color: rgb(var(--color-hero-accent));
+  color: rgb(255 255 255);
+}
+
+.cta:hover {
+  background-color: rgb(58 58 58);
 }
 
 @media (max-width: 767px) {

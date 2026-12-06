@@ -22,6 +22,8 @@ export interface BeamPalette {
   beam: RGB;
   /** The beams' bright cores. */
   beamLight: RGB;
+  /** The hero ground's three bands, left to right: the flag's black, yellow and red, as pale tints. */
+  flag: [RGB, RGB, RGB];
 }
 
 /**
@@ -98,8 +100,9 @@ export function hex(value: string): RGB {
 /** The tokens' colours, used when the theme's custom properties can't be read. */
 export const FALLBACK_PALETTE: BeamPalette = {
   card: hex("#00347D"),
-  beam: hex("#4F86E0"),
-  beamLight: hex("#BBD3FF"),
+  beam: hex("#868686"),
+  beamLight: hex("#D1D1D1"),
+  flag: [hex("#B3B3B3"), hex("#FFF1C2"), hex("#FBDCD8")],
 };
 
 /**
@@ -111,6 +114,11 @@ export function readPalette(style: Pick<CSSStyleDeclaration, "getPropertyValue">
     card: readColor(style, ["--color-card", "--card"], FALLBACK_PALETTE.card),
     beam: readColor(style, ["--color-beam", "--beam"], FALLBACK_PALETTE.beam),
     beamLight: readColor(style, ["--color-beam-light", "--beam-light"], FALLBACK_PALETTE.beamLight),
+    flag: [
+      readColor(style, ["--color-flag-black"], FALLBACK_PALETTE.flag[0]),
+      readColor(style, ["--color-flag-yellow"], FALLBACK_PALETTE.flag[1]),
+      readColor(style, ["--color-flag-red"], FALLBACK_PALETTE.flag[2]),
+    ],
   };
 }
 
@@ -125,7 +133,7 @@ precision mediump float;
 uniform vec2 u_res;      // backing store size in px
 uniform float u_t;       // seconds
 uniform vec4 u_zone;     // the copy's zone: centre xy, radii zw (canvas uv, y up)
-uniform vec3 u_top, u_card, u_floor, u_beam, u_light, u_peak;   // linear RGB
+uniform vec3 u_flag0, u_flag1, u_flag2, u_beam, u_light;   // linear RGB
 
 float hash(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
 float noise(vec2 p){
@@ -161,22 +169,18 @@ void main(){
   float b3 = beam(p, t * om * .41 + 3.9,    .30 * cos(t * .043 + 1.),  .27, 9.1, t);
   float f = b1 + b2 + .7 * b3;
 
-  // the card's blue, darkest at the top so the nav and the headline keep their floor
-  float top = smoothstep(.30, 1.0, uv.y);
-  vec3 ground = mix(u_floor, u_top, top);
-  ground = mix(ground, u_card, .35);
+  // the flag's three bands, their edges rippling slowly
+  float x = uv.x + (fbm(vec2(uv.y * 1.6, t * .04)) - .5) * .07;
+  vec3 ground = mix(u_flag0, u_flag1, smoothstep(.24, .42, x));
+  ground = mix(ground, u_flag2, smoothstep(.6, .78, x));
 
   // the copy's zone: a soft superellipse over the headline and the intro, no edge to see
   vec2 dz = (uv - u_zone.xy) / u_zone.zw; dz *= dz;
   float zone = 1. - smoothstep(.12, 1.45, dot(dz, dz));
 
-  float lift = f * (1. - top * .55);
-  // kept calm: the molecule in front carries the light and the beat
-  vec3 col = mix(ground, u_beam, smoothstep(0., 1.0, lift * .72));
-  col = mix(col, u_light, smoothstep(.9, 1.9, lift) * .7);
-  col = mix(col, u_peak, smoothstep(1.5, 2.2, lift) * .3);
-  vec3 dim = mix(ground, mix(u_card, u_beam, .30), smoothstep(0., 1.0, lift * .8));
-  col = mix(col, dim, zone);
+  vec3 col = mix(ground, u_beam, smoothstep(0., 1.0, f * .72) * .4);
+  col = mix(col, u_light, smoothstep(.9, 1.9, f) * .45);
+  col = mix(col, ground, zone * .7);
 
   gl_FragColor = vec4(srgb(col), 1.);
 }`;
@@ -265,27 +269,20 @@ export function createBeamRenderer(canvas: HTMLCanvasElement): BeamRenderer | nu
     res: uniform("u_res"),
     t: uniform("u_t"),
     zone: uniform("u_zone"),
-    top: uniform("u_top"),
-    card: uniform("u_card"),
-    floor: uniform("u_floor"),
+    flag0: uniform("u_flag0"),
+    flag1: uniform("u_flag1"),
+    flag2: uniform("u_flag2"),
     beam: uniform("u_beam"),
     light: uniform("u_light"),
-    peak: uniform("u_peak"),
   };
 
   const setPalette = (palette: BeamPalette) => {
-    const card = toLinear(palette.card);
-    const beam = toLinear(palette.beam);
     const light = toLinear(palette.beamLight);
-    context.uniform3fv(
-      u.top,
-      card.map((v) => v * 0.5),
-    );
-    context.uniform3fv(u.card, card);
-    context.uniform3fv(u.floor, mixRGB(card, beam, 0.08));
-    context.uniform3fv(u.beam, mixRGB(card, beam, 0.85));
-    context.uniform3fv(u.light, light);
-    context.uniform3fv(u.peak, mixRGB(light, WHITE, 0.25));
+    context.uniform3fv(u.flag0, toLinear(palette.flag[0]));
+    context.uniform3fv(u.flag1, toLinear(palette.flag[1]));
+    context.uniform3fv(u.flag2, toLinear(palette.flag[2]));
+    context.uniform3fv(u.beam, light);
+    context.uniform3fv(u.light, mixRGB(light, WHITE, 0.6));
   };
 
   setPalette(FALLBACK_PALETTE);

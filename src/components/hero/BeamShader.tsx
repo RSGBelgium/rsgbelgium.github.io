@@ -13,7 +13,7 @@
  * - It starts after the page has loaded, and draws at most 30 frames a second.
  * - It pauses while the card is off screen or the tab is hidden.
  * - Under `prefers-reduced-motion` it draws one still frame and stops.
- * - Phones (under 768 px) get no WebGL: a still picture of the beams instead.
+ * - Phones (under 768 px) get no WebGL: the card's CSS ground instead.
  * - Without WebGL the canvas stays transparent and the card's own CSS ground
  *   shows. The canvas fades in over that ground once its first frame is drawn.
  * - Colours come from the theme tokens `card`, `beam` and `beam-light`
@@ -119,12 +119,12 @@ function startBeams(canvas: HTMLCanvasElement): (() => void) | undefined {
     if (!running) redraw();
   };
 
-  renderer.setPalette(readPalette(getComputedStyle(root)));
+  renderer.setPalette(readPalette(getComputedStyle(canvas)));
   resize();
 
   // the theme switch puts class="dark" on <html>: read the colours again
   const themeObserver = new MutationObserver(() => {
-    renderer.setPalette(readPalette(getComputedStyle(root)));
+    renderer.setPalette(readPalette(getComputedStyle(canvas)));
     if (!running) redraw();
   });
   themeObserver.observe(root, { attributes: true, attributeFilter: ["class", "data-theme"] });

@@ -35,14 +35,15 @@ describe("HeroSection", () => {
     expect(screen.getByText(props.introText)).toBeInTheDocument();
     const cta = screen.getByRole("link", { name: props.ctaLabel });
     expect(cta).toHaveAttribute("href", props.ctaLink);
-    expect(cta).toHaveClass("button-inverse", "frost");
+    expect(cta).toHaveClass("button-primary");
+    expect(cta).not.toHaveClass("frost");
   });
 
-  test("is the deep blue card that the nav pill turns dark over", () => {
+  test("is a light card that leaves the nav pill in its page style", () => {
     render(<HeroSection {...props} />);
-    const card = screen.getByRole("heading", { level: 1 }).closest("[data-nav-ground]");
-    expect(card).toHaveAttribute("data-nav-ground", "card");
-    expect(card).toHaveClass("grain");
+    const card = screen.getByRole("heading", { level: 1 }).closest(".grain");
+    expect(card).not.toBeNull();
+    expect(card).not.toHaveAttribute("data-nav-ground");
   });
 
   test("puts the ground over the CSS beams and the figure after the card", () => {
@@ -53,7 +54,7 @@ describe("HeroSection", () => {
         figure={<figure data-testid="alignment" />}
       />,
     );
-    const card = screen.getByRole("heading", { level: 1 }).closest("[data-nav-ground]")!;
+    const card = screen.getByRole("heading", { level: 1 }).closest(".grain")!;
     const shader = screen.getByTestId("shader");
     const alignment = screen.getByTestId("alignment");
 
