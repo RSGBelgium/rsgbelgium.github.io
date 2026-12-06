@@ -20,6 +20,15 @@ describe("CardPicture", () => {
     expect(container.querySelector("img")).toHaveClass("object-cover", "h-full", "w-full");
   });
 
+  test("shows a landscape poster whole, centred on its ground", () => {
+    const { container } = render(
+      <CardPicture picture={{ src: "/images/poster/a.jpg", width: 1600, height: 800 }} />,
+    );
+    const image = container.querySelector("img");
+    expect(image).toHaveClass("poster-print", "poster-print-wide");
+    expect(image).not.toHaveClass("object-cover");
+  });
+
   test("is decorative, with the image's own size", () => {
     const { container } = render(
       <CardPicture picture={{ src: "/images/poster/a.webp", width: 1200, height: 1200 }} />,

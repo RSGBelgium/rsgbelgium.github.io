@@ -7,6 +7,8 @@
  *   title always shows and its foot runs off the lower edge. However tall
  *   the poster, the card keeps its shape.
  * - A photo (clearly wider than tall) fills the ground edge to edge.
+ * - A landscape poster (from /images/poster/) is shown whole, centred on the
+ *   ground, so its title isn't cropped.
  *
  * The ground's shape comes from the caller (`className`, e.g.
  * "aspect-[4/3]"). The picture is decorative (empty alt text): the card's
@@ -33,7 +35,9 @@ const PHOTO_RATIO = 1.2;
  * @param className - Classes for the ground, such as its aspect ratio
  */
 export default function CardPicture({ picture, className }: CardPictureProps) {
-  const isPhoto = picture.width / picture.height > PHOTO_RATIO;
+  const isWide = picture.width / picture.height > PHOTO_RATIO;
+  const isPoster = picture.src.startsWith("/images/poster/");
+  const print = isWide ? "poster-print poster-print-wide" : "poster-print";
 
   return (
     <div className={cn("poster-mat", className)}>
@@ -42,7 +46,7 @@ export default function CardPicture({ picture, className }: CardPictureProps) {
         alt=""
         width={picture.width}
         height={picture.height}
-        className={isPhoto ? "absolute inset-0 h-full w-full object-cover" : "poster-print"}
+        className={isWide && !isPoster ? "absolute inset-0 h-full w-full object-cover" : print}
       />
     </div>
   );

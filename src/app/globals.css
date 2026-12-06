@@ -330,7 +330,8 @@
      out (an invitation, the e-mail address).
      Focus outlines inside it turn light grey.
    - .poster-mat and .poster-print: the muted ground a post's poster sits on,
-     like a printed sheet whose top always shows (CardPicture.tsx).
+     like a printed sheet whose top always shows (CardPicture.tsx);
+     .poster-print-wide shows a landscape poster whole, centred on the mat.
    - .monogram and .monogram-letters: a member's initials, sized to their
      plate (MemberAvatar.tsx).
    - .mono-label: IBM Plex Mono capitals, for dates and small labels.
@@ -384,6 +385,13 @@
     transition: transform 0.6s var(--ease-out);
   }
 
+  .poster-print-wide {
+    top: 50%;
+    width: 88%;
+    height: auto;
+    transform: translate(-50%, -50%);
+  }
+
   .monogram {
     container-type: inline-size;
   }
@@ -415,6 +423,10 @@
 
     .lift:hover .poster-print {
       transform: translate(-50%, -6px);
+    }
+
+    .lift:hover .poster-print-wide {
+      transform: translate(-50%, calc(-50% - 6px));
     }
   }
 
@@ -450,6 +462,10 @@
 
     .lift:hover .poster-print {
       transform: translateX(-50%);
+    }
+
+    .lift:hover .poster-print-wide {
+      transform: translate(-50%, -50%);
     }
   }
 }
