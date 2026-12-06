@@ -327,7 +327,7 @@
      dark theme) with the theme's border. Glass stays in the nav and the hero.
    - .ground-card: the black card ground with white text and the film
      grain under its content, for the one card on a page that should stand
-     out (an invitation, the e-mail address, a post without a picture).
+     out (an invitation, the e-mail address).
      Focus outlines inside it turn light grey.
    - .poster-mat and .poster-print: the muted ground a post's poster sits on,
      like a printed sheet whose top always shows (CardPicture.tsx).

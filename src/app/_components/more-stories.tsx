@@ -2,8 +2,8 @@
  * Section for displaying additional post previews ("More Stories").
  *
  * Renders a grid of NewsCards for a list of posts: each post's poster or
- * photo with its title, excerpt and byline, or a typographic card on the
- * deep blue ground for a post without a picture. One column on phones, two
+ * photo with its title, excerpt and byline, or the RSG-Belgium logo for a
+ * post without a picture. One column on phones, two
  * from `md`, three from `lg`; every card takes one cell, so the cards of a
  * last row that is not full keep the size of the others.
  */
