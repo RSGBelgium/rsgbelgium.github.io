@@ -156,7 +156,7 @@ export async function getAllPosts(): Promise<Post[]> {
 }
 
 /**
- * Read an optional profile URL (LinkedIn, ORCID) from front matter.
+ * Read an optional profile URL (LinkedIn, ORCID, ResearchGate) from front matter.
  *
  * Anything that isn't an absolute http(s) URL is dropped with a warning, so a
  * value like "Jane Doe | LinkedIn" never becomes a broken relative link.
@@ -229,6 +229,7 @@ function parseMember(file: string, fileContents: string): Member | null {
     city: optionalString(data.city),
     linkedin: optionalUrl(data.linkedin, "linkedin", file),
     orcid: optionalUrl(data.orcid, "orcid", file),
+    researchgate: optionalUrl(data.researchgate, "researchgate", file),
     order,
     content: content.trim(),
   };

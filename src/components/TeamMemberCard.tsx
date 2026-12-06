@@ -16,7 +16,12 @@ import ExternalLink from "./ExternalLink";
 import MemberAvatar from "./MemberAvatar";
 
 type TeamMemberCardProps = Pick<Member, "name" | "title"> &
-  Partial<Pick<Member, "image" | "affiliation" | "position" | "city" | "linkedin" | "orcid">> & {
+  Partial<
+    Pick<
+      Member,
+      "image" | "affiliation" | "position" | "city" | "linkedin" | "orcid" | "researchgate"
+    >
+  > & {
     /** The member's bio (its first paragraph, for a long bio), converted from markdown to HTML. */
     bioHtml?: string;
     /** The rest of a long bio, as HTML, shown behind "Read more". */
@@ -40,12 +45,14 @@ const TeamMemberCard: React.FC<TeamMemberCardProps> = ({
   bioMoreHtml,
   linkedin,
   orcid,
+  researchgate,
 }) => {
   // e.g. "KU Leuven · PhD student · Brussels", skipping the parts that are empty.
   const details = [affiliation, position, city].filter(Boolean).join(" · ");
   const profileLinks = [
     { label: "LinkedIn", url: linkedin },
     { label: "ORCID", url: orcid },
+    { label: "ResearchGate", url: researchgate },
   ].filter((link): link is { label: string; url: string } => Boolean(link.url));
 
   return (

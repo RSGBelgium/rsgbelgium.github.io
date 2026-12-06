@@ -18,6 +18,7 @@ const members: Member[] = [
     affiliation: "KU Leuven",
     linkedin: "https://www.linkedin.com/in/alice",
     orcid: "https://orcid.org/0000-0001-0000-0001",
+    researchgate: "https://www.researchgate.net/profile/Alice",
     content: "Alice studies **genomics**.",
   }),
   makeMember({ slug: "bob", order: 2, name: "Bob </script> Builder" }),
@@ -65,7 +66,11 @@ describe("Organization page", () => {
       affiliation: { "@type": "Organization", name: "KU Leuven" },
       memberOf: { "@type": "Organization", name: "RSG-Belgium", url: "https://rsg-belgium.org" },
       url: "https://rsg-belgium.org/organization",
-      sameAs: ["https://www.linkedin.com/in/alice", "https://orcid.org/0000-0001-0000-0001"],
+      sameAs: [
+        "https://www.linkedin.com/in/alice",
+        "https://orcid.org/0000-0001-0000-0001",
+        "https://www.researchgate.net/profile/Alice",
+      ],
     });
 
     // Empty fields are left out.

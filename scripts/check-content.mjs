@@ -16,10 +16,10 @@
  *   <iframe> has a title.
  *
  * Member profiles (content/organization/*.md):
- * - the front matter parses; `name` is set; `linkedin`/`orcid` are empty
- *   or https URLs; `image` is empty or a file in public/; `order` is set
- *   and a whole number, and the profiles are numbered 1 to n: each number
- *   used once, without gaps;
+ * - the front matter parses; `name` is set; `linkedin`/`orcid`/
+ *   `researchgate` are empty or https URLs; `image` is empty or a file in
+ *   public/; `order` is set and a whole number, and the profiles are
+ *   numbered 1 to n: each number used once, without gaps;
  * - privacy: no e-mail addresses or phone numbers.
  *
  * Repository: no spreadsheets or data exports (.csv, .xlsx, ...) are
@@ -509,7 +509,7 @@ function checkMember(name) {
     );
   }
 
-  for (const field of ["linkedin", "orcid"]) {
+  for (const field of ["linkedin", "orcid", "researchgate"]) {
     const value = data[field];
     if (value === undefined || value === null || value === "") continue;
     if (typeof value !== "string" || !isAbsoluteUrl(value.trim())) {
