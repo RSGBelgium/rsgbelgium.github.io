@@ -24,7 +24,7 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
    * - secondary: pale blue, for secondary actions
    * - outline: bordered, for use on the page background
    * - inverse: frosted glass with white text, for the hero card
-   * - paper: solid white with deep blue text, for the other deep blue cards (glass stays in the hero)
+   * - paper: solid white with black text, for the other black cards (glass stays in the hero)
    */
   variant?: "primary" | "secondary" | "outline" | "inverse" | "paper";
   size?: "sm" | "md" | "lg";

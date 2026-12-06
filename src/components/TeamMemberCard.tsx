@@ -3,7 +3,7 @@
  *
  * Renders a card with the member's avatar, name, board role, affiliation,
  * bio and profile links. Empty fields are left out. The avatar is a plate
- * beside the name: the member's photo, or their monogram on the deep blue
+ * beside the name: the member's photo, or their monogram on the black
  * ground (most members have no photo yet). On phones the plate is smaller
  * and the bio runs under it, the full width of the card.
  *

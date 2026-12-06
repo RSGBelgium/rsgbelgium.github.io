@@ -29,7 +29,7 @@
   --nav-fg: rgb(var(--color-foreground));
   --nav-bg: rgb(var(--color-surface) / 0.72);
   --nav-border: rgb(var(--color-foreground) / 0.08);
-  --nav-shadow: 0 10px 30px -14px rgb(13 24 48 / 0.22);
+  --nav-shadow: 0 10px 30px -14px rgb(0 0 0 / 0.22);
   --nav-hover: rgb(var(--color-foreground) / 0.06);
   --nav-current: rgb(var(--color-accent-strong));
   --nav-current-bg: rgb(var(--color-accent-strong) / 0.09);
@@ -78,7 +78,7 @@
   --nav-fg: rgb(var(--color-card-foreground));
   --nav-bg: var(--glass);
   --nav-border: var(--glass-border);
-  --nav-shadow: 0 10px 30px -14px rgb(13 24 48 / 0);
+  --nav-shadow: 0 10px 30px -14px rgb(0 0 0 / 0);
   --nav-hover: rgb(255 255 255 / 0.1);
   --nav-current: rgb(var(--color-beam-light));
   --nav-current-bg: rgb(255 255 255 / 0.1);

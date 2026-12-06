@@ -7,7 +7,7 @@
  * Laid out in the site's cards and grounds: the welcome and the mission side
  * by side, the values on a pale blue ground, each kind of event on a card
  * with one of its real posters (from the news posts), and the invitation to
- * join on the deep blue card.
+ * join on the black card.
  */
 
 import React from "react";
@@ -139,7 +139,7 @@ const AboutPage = () => {
           </ul>
         </section>
 
-        {/* The invitation: the deep blue card. */}
+        {/* The invitation: the black card. */}
         <section data-reveal="" className="ground-card mt-16 p-8 sm:p-10 md:mt-24 lg:p-14">
           <h2 className={`${SECTION_HEADING} mb-4`}>Interested in Joining Us?</h2>
           <p className="mb-8 max-w-2xl text-lg leading-relaxed text-card-foreground/85">

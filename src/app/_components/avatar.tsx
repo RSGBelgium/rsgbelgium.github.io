@@ -5,7 +5,7 @@
  * The name is always shown as text next to the picture, so the picture is
  * decorative (`alt=""`): screen readers read the name once, not twice. The
  * text takes the colour of what is around it (the date a little lighter),
- * so the byline reads on a white card and on the deep blue one alike.
+ * so the byline reads on a white card and on the black one alike.
  */
 
 import MemberAvatar from "@/components/MemberAvatar";

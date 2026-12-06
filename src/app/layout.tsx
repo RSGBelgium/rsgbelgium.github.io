@@ -57,8 +57,8 @@ const plexMono = IBM_Plex_Mono({
 /** Id of the <main> landmark, the target of the "Skip to main content" link. */
 const MAIN_CONTENT_ID = "main-content";
 
-/** Brand blue: Safari pinned-tab and Windows tile colour. */
-const BRAND_COLOR = "#004AAD";
+/** Brand black: Safari pinned-tab and Windows tile colour. */
+const BRAND_COLOR = "#1A1A1A";
 
 /**
  * Global site metadata for SEO and social platforms.
@@ -120,7 +120,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#F7F7F4" },
-    { media: "(prefers-color-scheme: dark)", color: "#0A1328" },
+    { media: "(prefers-color-scheme: dark)", color: "#0A0A0A" },
   ],
 };
 

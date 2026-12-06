@@ -5,7 +5,7 @@
  * cards. The channels come from src/lib/social.ts, the same list as the
  * footer's, so the two never disagree. This is the one page that shows the
  * e-mail address itself: the footer shows the label "Email". The e-mail
- * card, the board's own address, stands on the deep blue ground; the others
+ * card, the board's own address, stands on the black ground; the others
  * are white cards.
  */
 

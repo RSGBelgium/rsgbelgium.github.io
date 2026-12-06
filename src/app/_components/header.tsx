@@ -9,7 +9,7 @@
  * under it, so on the home page the pill sits inside the card.
  *
  * The pill takes its look from what is under it:
- * - over a deep blue ground (an element with `data-nav-ground="card"`, the
+ * - over a black ground (an element with `data-nav-ground="card"`, the
  *   hero card), it is dark tinted glass with white text;
  * - over the page, it is frosted glass in the page's colours.
  * Before the script runs, CSS picks the card look on pages that have a card
@@ -52,7 +52,7 @@ const RELAX_AT = 14;
  */
 const CARD_HYSTERESIS = 40;
 
-/** What is under the pill: the deep blue hero card, or the page ground. */
+/** What is under the pill: the black hero card, or the page ground. */
 type Ground = "card" | "page";
 
 /**

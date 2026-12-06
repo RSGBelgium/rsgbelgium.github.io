@@ -7,7 +7,7 @@
  *   the initials on a brand-coloured circle.
  * - "plate": a rounded square that fills the box the caller gives it (the
  *   team cards), with the initials as a monogram in Source Serif 4 on the
- *   deep blue card ground with its grain, sized to the plate.
+ *   black card ground with its grain, sized to the plate.
  *
  * Where the member's name is shown as text right next to the avatar (the team
  * cards), pass `decorative`: the avatar is then hidden from screen readers,

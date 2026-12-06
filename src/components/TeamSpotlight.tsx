@@ -2,7 +2,7 @@
  * Team spotlight section component: the home page's "Meet the Team".
  *
  * The section heading with "View Full Team" beside it, then one card per
- * member: their photo, or their monogram on the deep blue ground (most
+ * member: their photo, or their monogram on the black ground (most
  * members have no photo yet), with their name and board role below.
  */
 

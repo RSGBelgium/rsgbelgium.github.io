@@ -28,7 +28,7 @@
 }
 
 .menu {
-  /* The pill's focus colour may be the beam blue of the card look: on this panel, use the accent. */
+  /* The pill's focus colour may be the yellow of the card look: on this panel, use the accent. */
   --nav-focus: rgb(var(--color-accent-strong));
 
   position: absolute;
@@ -43,7 +43,7 @@
   border: 1px solid rgb(var(--color-border));
   border-radius: 18px;
   background-color: rgb(var(--color-surface));
-  box-shadow: 0 18px 40px -16px rgb(13 24 48 / 0.3);
+  box-shadow: 0 18px 40px -16px rgb(0 0 0 / 0.3);
   color: rgb(var(--color-foreground));
   transform-origin: top right;
   animation: menu-in 0.18s var(--ease-out) both;

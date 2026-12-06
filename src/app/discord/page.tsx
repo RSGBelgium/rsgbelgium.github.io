@@ -4,7 +4,7 @@
  * Provides information and a call-to-action for joining the RSG-Belgium Discord
  * server. The header, the footer and the Contact page link here; the invite
  * itself is DISCORD_INVITE_URL in src/lib/social.ts, so a new invite link is
- * one change there. The invitation is the deep blue card, with the invite as
+ * one change there. The invitation is the black card, with the invite as
  * its one button.
  */
 
