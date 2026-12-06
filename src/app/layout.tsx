@@ -72,7 +72,9 @@ const BRAND_COLOR = "#1A1A1A";
  *   page with pageAlternates(), so a page can never inherit "/" as its canonical.
  * - `icons`: the RSG-Belgium mark, public/favicon/favicon.svg, for browsers that
  *   show SVG favicons. `npm run optimize:images` generates the other files in
- *   public/favicon/ from it (favicon.ico holds 16, 32 and 48 px icons).
+ *   public/favicon/ from it (favicon.ico holds 16, 32 and 48 px icons, and is
+ *   copied to the site root). Google Search wants a square favicon whose
+ *   size is a multiple of 48 px: the 48, 96 and 144 px PNGs, on white.
  */
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -95,6 +97,9 @@ export const metadata: Metadata = {
     icon: [
       { url: "/favicon/favicon.ico", sizes: "16x16 32x32 48x48" },
       { url: "/favicon/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon/favicon-48x48.png", sizes: "48x48", type: "image/png" },
+      { url: "/favicon/favicon-96x96.png", sizes: "96x96", type: "image/png" },
+      { url: "/favicon/favicon-144x144.png", sizes: "144x144", type: "image/png" },
       { url: "/favicon/favicon-32x32.png", sizes: "32x32", type: "image/png" },
       { url: "/favicon/favicon-16x16.png", sizes: "16x16", type: "image/png" },
     ],
