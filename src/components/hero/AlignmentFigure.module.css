@@ -18,10 +18,10 @@
 }
 
 .figure {
-  --ink: #0d1830;
-  --body: #3b4559;
-  --muted: #5a6478;
-  --faint: #646d80;
+  --ink: #1a1a1a;
+  --body: #3d3d3d;
+  --muted: #5c5c5c;
+  --faint: #6b6b6b;
   --hydrophobic: rgb(var(--color-data-1, 26 26 26));
   --polar: rgb(var(--color-data-2, 242 194 0));
   --charged: rgb(var(--color-data-3, 224 49 43));
@@ -35,8 +35,8 @@
   background: #ffffff;
   color: var(--ink);
   box-shadow:
-    0 0 0 1px rgba(13, 24, 48, 0.06),
-    0 2px 6px rgba(13, 24, 48, 0.05);
+    0 0 0 1px rgba(0, 0, 0, 0.06),
+    0 2px 6px rgba(0, 0, 0, 0.05);
 }
 
 :global(.dark) .figure {
@@ -60,6 +60,22 @@
     padding: 22px 18px;
     border-radius: 14px;
   }
+}
+
+/* In the hero, in the molecule's place: the caption above the alignment. */
+.figure.compact {
+  grid-template-columns: 1fr;
+  row-gap: 18px;
+  padding: clamp(20px, 2.4vw, 30px);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.35);
+}
+
+.compact .title {
+  font-size: 1.5rem;
+}
+
+.compact .legend {
+  margin-top: 12px;
 }
 
 /* ---------- the caption: what the figure is, then how to read it ---------- */
@@ -115,7 +131,7 @@
 .link {
   color: var(--ink);
   text-decoration: underline;
-  text-decoration-color: rgba(13, 24, 48, 0.3);
+  text-decoration-color: rgba(0, 0, 0, 0.3);
   text-underline-offset: 0.2em;
 }
 

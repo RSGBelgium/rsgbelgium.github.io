@@ -103,7 +103,7 @@ void main() {
   float cover = s.a;
   if (cover < 0.08) discard;
   float lit = (s.r + s.g + s.b) / cover;
-  float value = pow(clamp((lit - 0.1) / 0.9, 0.0, 1.0), 1.15) * cover;
+  float value = (0.45 + 0.55 * pow(clamp((lit - 0.1) / 0.9, 0.0, 1.0), 1.15)) * cover;
   float r = 0.5 * u_pitch * sqrt(value) * 1.16 * (1.0 + u_swell);
   float alpha = clamp(r - length(p - centre) + 0.5, 0.0, 1.0);
   if (r < 0.35 || alpha <= 0.0) discard;

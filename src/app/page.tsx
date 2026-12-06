@@ -12,7 +12,6 @@ import HeroSection from "@/components/HeroSection";
 import FeaturedNews from "@/components/FeaturedNews";
 import SponsorCallout from "@/components/SponsorCallout";
 import TeamSpotlight from "@/components/TeamSpotlight";
-import AlignmentFigure from "@/components/hero/AlignmentFigure";
 import BeamShader from "@/components/hero/BeamShader";
 import MoleculeShader from "@/components/hero/MoleculeShader";
 import { Metadata } from "next";
@@ -63,7 +62,6 @@ export default async function Index() {
         ctaLink="/about"
         ground={<BeamShader />}
         visual={<MoleculeShader />}
-        figure={<AlignmentFigure />}
       />
 
       {/* These sections could be wrapped in <Container> if they don't have full-width backgrounds */}

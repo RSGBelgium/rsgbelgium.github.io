@@ -75,12 +75,41 @@ describe("MoleculeShader", () => {
     expect(container.querySelector("[data-ready]")).toBeNull();
   });
 
-  test("never starts WebGL on phones or under reduced motion", async () => {
+  test("keeps the molecule's still picture on phones and under reduced motion, and only the two figures get WebGL", async () => {
     mockMatchMedia(["max-width: 767px"]);
-    await renderMolecule();
+    const { container } = await renderMolecule();
+    const [molecule, ...figures] = Array.from(container.querySelectorAll("canvas"));
+    expect(figures).toHaveLength(2);
+    const contexts = getContext.mock.contexts as HTMLCanvasElement[];
+    expect(contexts).not.toContain(molecule);
+    expect(contexts).toEqual(expect.arrayContaining(figures));
+    getContext.mockClear();
     mockMatchMedia(["prefers-reduced-motion"]);
-    await renderMolecule();
-    expect(getContext).not.toHaveBeenCalled();
+    const second = await renderMolecule();
+    const [stillMolecule] = Array.from(second.container.querySelectorAll("canvas"));
+    expect(getContext.mock.contexts).not.toContain(stillMolecule);
+  });
+});
+
+describe("MoleculeShader's alignment, in the molecule's place", () => {
+  test("replaces the drawing with the homeodomain alignment on a click, and goes back", async () => {
+    jest.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
+    mockMatchMedia([]);
+    const { container } = await renderMolecule();
+    const stage = container.firstElementChild as HTMLElement;
+    expect(stage).toHaveAttribute("data-view", "molecule");
+    expect(screen.queryByRole("figure", { name: /Homeodomain/ })).toBeNull();
+
+    const open = screen.getByRole("button", { name: "Show the homeodomain alignment" });
+    await act(async () => open.click());
+    expect(stage).toHaveAttribute("data-view", "alignment");
+    expect(open).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByRole("figure", { name: /Homeodomain/ })).toBeInTheDocument();
+    expect(screen.queryByRole("dialog")).toBeNull();
+
+    await act(async () => screen.getByRole("button", { name: "Back to the molecule" }).click());
+    expect(stage).toHaveAttribute("data-view", "molecule");
+    expect(open).toHaveAttribute("aria-expanded", "false");
   });
 });
 

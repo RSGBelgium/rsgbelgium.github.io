@@ -64,8 +64,12 @@ function Block({ start, end }: { start: number; end: number }) {
   );
 }
 
-/** The alignment band. */
-export default function AlignmentFigure() {
+/**
+ * The alignment band.
+ *
+ * @param compact - Caption above the alignment, no band spacing: the hero shows it in the molecule's place
+ */
+export default function AlignmentFigure({ compact = false }: { compact?: boolean }) {
   const figureRef = useRef<HTMLElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
@@ -106,10 +110,10 @@ export default function AlignmentFigure() {
   }, []);
 
   return (
-    <div className={styles.band}>
+    <div className={compact ? undefined : styles.band}>
       <figure
         ref={figureRef}
-        className={cn(styles.figure, "font-mono")}
+        className={cn(styles.figure, compact && styles.compact, "font-mono")}
         style={{ "--cols": alignment.columns } as CSSProperties}
         aria-labelledby={titleId}
       >
