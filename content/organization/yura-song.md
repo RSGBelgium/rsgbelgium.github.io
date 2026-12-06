@@ -4,7 +4,7 @@ title: "Vice-President"
 affiliation: "Université Libre de Bruxelles"
 position: "Postdoc"
 city: "Pajottegem"
-image: "" # TODO: add a photo to public/images/team/ (initials are shown until then)
+image: "/images/team/yura.webp"
 linkedin: "https://www.linkedin.com/in/yurasong/"
 orcid: "" # TODO (optional): ORCID iD URL
 order: 2

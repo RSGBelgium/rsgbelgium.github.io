@@ -4,7 +4,7 @@ title: "Outreach Officer"
 affiliation: "KU Leuven"
 position: "Bachelor's student"
 city: "Leuven"
-image: "" # TODO: add a photo to public/images/team/ (initials are shown until then)
+image: "/images/team/kayla.webp"
 linkedin: "" # TODO: registry gave "Kayla Linga | LinkedIn" instead of a URL
 orcid: "" # TODO (optional): ORCID iD URL
 order: 6
