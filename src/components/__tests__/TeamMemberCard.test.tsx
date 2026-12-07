@@ -37,12 +37,13 @@ describe("TeamMemberCard", () => {
     expect(screen.queryByRole("img")).not.toBeInTheDocument();
   });
 
-  test("links to LinkedIn and ORCID in a new tab, saying so", () => {
+  test("links to LinkedIn, ORCID and ResearchGate in a new tab, saying so", () => {
     render(
       <TeamMemberCard
         {...props}
         linkedin="https://www.linkedin.com/in/janedoe"
         orcid="https://orcid.org/0000-0000-0000-0000"
+        researchgate="https://www.researchgate.net/profile/Jane-Doe"
       />,
     );
 
@@ -55,6 +56,11 @@ describe("TeamMemberCard", () => {
 
     const orcid = screen.getByRole("link", { name: "Jane Doe on ORCID (opens in a new tab)" });
     expect(orcid).toHaveAttribute("href", "https://orcid.org/0000-0000-0000-0000");
+
+    const researchgate = screen.getByRole("link", {
+      name: "Jane Doe on ResearchGate (opens in a new tab)",
+    });
+    expect(researchgate).toHaveAttribute("href", "https://www.researchgate.net/profile/Jane-Doe");
   });
 
   test("renders no profile links when there are none", () => {

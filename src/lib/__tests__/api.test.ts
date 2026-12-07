@@ -56,6 +56,7 @@ const MEMBER_FIXTURES = {
       'image: "/images/team/zoe.png"',
       'linkedin: "https://www.linkedin.com/in/zoe"',
       'orcid: "https://orcid.org/0000-0000-0000-0001"',
+      'researchgate: "https://www.researchgate.net/profile/Zoe"',
       "order: 1",
     ],
     "\n  Bio of Zoe.  \n\n",
@@ -314,6 +315,7 @@ describe("getAllMembers", () => {
 
     expect(byName["Zoe President"].linkedin).toBe("https://www.linkedin.com/in/zoe");
     expect(byName["Zoe President"].orcid).toBe("https://orcid.org/0000-0000-0000-0001");
+    expect(byName["Zoe President"].researchgate).toBe("https://www.researchgate.net/profile/Zoe");
     expect(byName["Carl Member"].linkedin).toBe("");
     expect(warn).toHaveBeenCalledWith(expect.stringContaining('carl.md: ignoring "linkedin"'));
   });

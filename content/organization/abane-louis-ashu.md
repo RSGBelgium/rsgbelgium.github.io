@@ -4,7 +4,7 @@ title: "Logistics Volunteer"
 affiliation: "" # TODO: university or institute
 position: "" # TODO: academic position, e.g. "Master student"
 city: "" # TODO: city
-image: "" # TODO: add a photo to public/images/team/ (initials are shown until then)
+image: "/images/team/abane.webp"
 linkedin: "" # TODO: LinkedIn profile URL
 orcid: "" # TODO (optional): ORCID iD URL
 order: 10

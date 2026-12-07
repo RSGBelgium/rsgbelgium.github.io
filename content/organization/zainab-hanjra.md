@@ -4,9 +4,10 @@ title: "Marketing Officer"
 affiliation: "KU Leuven"
 position: "Master's student"
 city: "Leuven"
-image: "" # TODO: add a photo to public/images/team/ (initials are shown until then)
+image: "/images/team/zainab.webp"
 linkedin: "https://www.linkedin.com/in/zainab-hanjra-2a8a09242"
 orcid: "" # TODO (optional): ORCID iD URL
+researchgate: "https://www.researchgate.net/profile/Zainab-Hanjra"
 order: 9
 ---
 

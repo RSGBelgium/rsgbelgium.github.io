@@ -82,8 +82,8 @@ Posts are ordered by the `date` in their front matter, not by file name.
    Without a photo, the website shows their initials in a blue circle.
 3. Fill in the front matter: `name` (required), `title` (their board role),
    `affiliation` (university), `position` (e.g. "PhD student"), `city`,
-   `image`, and `linkedin`/`orcid` profile URLs if they have them. Write a
-   short bio below the front matter.
+   `image`, and `linkedin`/`orcid`/`researchgate` profile URLs if they have
+   them. Write a short bio below the front matter.
 4. Run `npm run check:content`. Never add e-mail addresses or phone numbers:
    profiles are public, and the check rejects them.
 
@@ -92,12 +92,12 @@ you don't have yet, use the placeholders below and add a `# TODO: ...`
 comment after the field, so anyone can find the gaps by searching for
 `TODO` in `content/organization/`:
 
-| Field                                                  | Placeholder               |
-| ------------------------------------------------------ | ------------------------- |
-| `title`                                                | `"Board Member"`          |
-| `image`                                                | `""` (initials are shown) |
-| `affiliation`, `position`, `city`, `linkedin`, `orcid` | `""`                      |
-| Bio (the text below the front matter)                  | `Bio coming soon.`        |
+| Field                                                                  | Placeholder               |
+| ---------------------------------------------------------------------- | ------------------------- |
+| `title`                                                                | `"Board Member"`          |
+| `image`                                                                | `""` (initials are shown) |
+| `affiliation`, `position`, `city`, `linkedin`, `orcid`, `researchgate` | `""`                      |
+| Bio (the text below the front matter)                                  | `Bio coming soon.`        |
 
 Members are ordered by their `order` field on `/organization` and on the
 homepage, which shows the first four: lower numbers come first. The numbers

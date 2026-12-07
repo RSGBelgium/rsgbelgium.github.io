@@ -33,7 +33,9 @@ export const metadata: Metadata = {
  * @returns A JSON-LD object
  */
 function personJsonLd(member: Member) {
-  const sameAs = [member.linkedin, member.orcid].filter((url): url is string => Boolean(url));
+  const sameAs = [member.linkedin, member.orcid, member.researchgate].filter((url): url is string =>
+    Boolean(url),
+  );
 
   return {
     "@context": "https://schema.org",
