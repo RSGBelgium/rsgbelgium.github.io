@@ -5,7 +5,7 @@ affiliation: "KU Leuven"
 position: "Bachelor's student"
 city: "Leuven"
 image: "/images/team/kayla.webp"
-linkedin: "" # TODO: registry gave "Kayla Linga | LinkedIn" instead of a URL
+linkedin: "https://www.linkedin.com/in/kayla-linga-ba0024289/"
 orcid: "" # TODO (optional): ORCID iD URL
 order: 6
 ---
