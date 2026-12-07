@@ -1,18 +1,20 @@
 /**
  * News listing page for RSG-Belgium.
  *
- * Displays the latest news, events, and announcements.
+ * Displays the latest news, events, and announcements: the newest post as
+ * one wide card, the others in a grid below it. Each card shows the post's
+ * cover, or else the first poster or photo in its text.
  */
 
 import { Metadata } from "next";
 import Container from "@/app/_components/container";
 import { PageHeader } from "@/app/_components/page-header";
 import { getAllPosts } from "@/lib/api";
-import { cardImageOf } from "@/lib/card-image";
 import { MoreStories } from "@/app/_components/more-stories";
 import { HeroPost } from "@/app/_components/hero-post";
-import { DEFAULT_AUTHOR, SITE_NAME } from "@/lib/constants";
+import { SITE_NAME } from "@/lib/constants";
 import { pageAlternates } from "@/lib/metadata";
+import { withPictures } from "@/lib/post-picture";
 
 export const metadata: Metadata = {
   title: "News",
@@ -24,7 +26,7 @@ export const metadata: Metadata = {
  * Renders the News page with a list of posts and featured content.
  */
 export default async function NewsPage() {
-  const allPosts = await getAllPosts();
+  const allPosts = await withPictures(await getAllPosts());
   const heroPost = allPosts[0];
   const morePosts = allPosts.slice(1);
 
@@ -34,16 +36,7 @@ export default async function NewsPage() {
         title="News"
         description={`Stay updated with the latest news and events from ${SITE_NAME}.`}
       />
-      {heroPost && (
-        <HeroPost
-          title={heroPost.title}
-          image={cardImageOf(heroPost)}
-          date={heroPost.date}
-          author={heroPost.author || DEFAULT_AUTHOR}
-          slug={heroPost.slug}
-          excerpt={heroPost.excerpt}
-        />
-      )}
+      {heroPost && <HeroPost post={heroPost} />}
       {morePosts.length > 0 && <MoreStories posts={morePosts} />}
     </Container>
   );

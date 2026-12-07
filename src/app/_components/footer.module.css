@@ -1,0 +1,134 @@
+/*
+ * The footer card (footer.tsx): inset from the page edges like the hero
+ * card, on the surface colour, with three columns that end at about the
+ * same height (the logo column's logo, name and description against the
+ * two link columns' label and four 44px links).
+ */
+
+.footer {
+  padding: 48px 16px 16px;
+}
+
+/* The side padding comes from the page-width wrapper inside the card. */
+.card {
+  padding: 40px 0 28px;
+  border: 1px solid rgb(var(--color-border));
+  border-radius: 20px;
+  background-color: rgb(var(--color-surface));
+  color: rgb(var(--color-foreground));
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 24px;
+}
+
+.about {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 1024px) {
+  .footer {
+    padding-top: 64px;
+  }
+
+  .card {
+    padding: 52px 0 32px;
+  }
+
+  .columns {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 48px;
+  }
+
+  .about {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .footer {
+    padding: 40px 10px 10px;
+  }
+
+  .card {
+    border-radius: 14px;
+  }
+}
+
+.logo {
+  width: 112px;
+  height: auto;
+}
+
+.name {
+  margin-top: 20px;
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.description {
+  max-width: 28rem;
+  margin-top: 8px;
+  color: rgb(var(--color-foreground-muted));
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.label {
+  @apply font-mono;
+  margin-bottom: 8px;
+  color: rgb(var(--color-foreground-muted));
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  border-radius: 6px;
+  color: rgb(var(--color-foreground));
+  font-size: 0.9375rem;
+  transition: color 0.2s ease;
+}
+
+/* From the three-column layout up, 48px rows bring the two link columns level with the logo column. */
+@media (min-width: 1024px) {
+  .link {
+    min-height: 48px;
+  }
+}
+
+.link:hover {
+  color: rgb(var(--color-accent-strong));
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  color: rgb(var(--color-foreground-muted));
+  transition: color 0.2s ease;
+}
+
+.link:hover .icon {
+  color: inherit;
+}
+
+.copyright {
+  @apply font-mono;
+  margin-top: 40px;
+  color: rgb(var(--color-foreground-muted));
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+}

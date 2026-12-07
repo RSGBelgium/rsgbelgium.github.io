@@ -1,13 +1,16 @@
 /**
- * Team spotlight section component.
+ * Team spotlight section component: the home page's "Meet the Team".
  *
- * Renders a grid of featured team members with their avatar and board role.
+ * The section heading with "View Full Team" beside it, then one card per
+ * member: their photo, or their monogram on the black ground (most
+ * members have no photo yet), with their name and board role below.
  */
 
 import React from "react";
 import { Member } from "@/interfaces/member";
 import Button from "./Button"; // Reusable button
 import Container from "@/app/_components/container";
+import { SECTION_HEADING } from "@/app/_components/page-header";
 import MemberAvatar from "./MemberAvatar";
 
 interface TeamSpotlightProps {
@@ -25,33 +28,37 @@ const TeamSpotlight: React.FC<TeamSpotlightProps> = ({ members }) => {
   }
 
   return (
-    <section className="py-12 md:py-20">
+    <section className="pb-16 pt-12 md:pb-24 md:pt-16">
       <Container>
-        <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 text-foreground">
-          Meet the Team
-        </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-10">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-4 md:mb-10">
+          <h2 className={SECTION_HEADING}>Meet the Team</h2>
+          <Button href="/organization" variant="secondary">
+            View Full Team
+          </Button>
+        </div>
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
           {members.map((member) => (
-            <div
-              key={member.slug}
-              className="text-center bg-surface border border-border p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300"
-            >
+            <div key={member.slug} data-reveal="" className="page-card flex flex-col p-2">
               {/* Decorative: the name is the heading right below it. */}
               <MemberAvatar
                 name={member.name}
                 image={member.image}
+                shape="plate"
                 decorative
-                className="mx-auto mb-4 border-2 border-accent"
+                className="aspect-square w-full"
               />
-              <h3 className="text-xl font-semibold mb-1 text-foreground">{member.name}</h3>
-              {member.title && <p className="text-foreground-muted">{member.title}</p>}
+              <div className="px-2 pb-3 pt-4 md:px-3 md:pb-4">
+                <h3 className="font-serif text-lg font-normal leading-snug text-balance md:text-xl">
+                  {member.name}
+                </h3>
+                {member.title && (
+                  <p className="mt-1 text-sm leading-snug text-foreground-muted md:text-[0.9375rem]">
+                    {member.title}
+                  </p>
+                )}
+              </div>
             </div>
           ))}
-        </div>
-        <div className="text-center mt-12">
-          <Button href="/organization" variant="secondary">
-            View Full Team
-          </Button>
         </div>
       </Container>
     </section>

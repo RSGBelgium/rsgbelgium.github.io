@@ -1,0 +1,249 @@
+/*
+ * The home page's hero card (HeroSection.tsx).
+ *
+ * The section slides up under the header spacer (--nav-space), so the card
+ * starts 16px below the top of the page (10px on phones) and the fixed nav
+ * pill floats inside its top edge.
+ */
+
+.hero {
+  position: relative;
+  margin-top: calc(-1 * var(--nav-space));
+  padding: 16px 16px 0;
+}
+
+.card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: max(560px, 90vh);
+  border-radius: 20px;
+  /* The rounded clip again as a clip-path, so a WebGL canvas in the ground keeps the corners. */
+  clip-path: inset(0 round 20px);
+  /* The beams keep their light grey whatever the site's card colours are. */
+  --color-beam: 134 134 134;
+  --color-beam-light: 209 209 209;
+  background-color: rgb(var(--color-flag-yellow));
+  color: rgb(var(--color-hero-ink));
+}
+
+@media (max-width: 767px) {
+  .hero {
+    padding: 10px 10px 0;
+  }
+
+  .card {
+    min-height: calc(100svh - 20px);
+    border-radius: 14px;
+    clip-path: inset(0 round 14px);
+  }
+}
+
+/* -------------------------------------------------------------------------
+   The ground: the Belgian flag's black, yellow and red as pale vertical
+   bands, crossed by three soft beams of light grey. Still: the shader
+   brings the motion.
+   ------------------------------------------------------------------------- */
+.ground {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(
+    90deg,
+    rgb(var(--color-flag-black)) 0%,
+    rgb(var(--color-flag-black)) 24%,
+    rgb(var(--color-flag-yellow)) 42%,
+    rgb(var(--color-flag-yellow)) 60%,
+    rgb(var(--color-flag-red)) 78%,
+    rgb(var(--color-flag-red)) 100%
+  );
+}
+
+.beam {
+  position: absolute;
+  border-radius: 50%;
+}
+
+/* A wide, faint band crossing from the left to the lower right. */
+.beamWide {
+  left: -30%;
+  top: 46%;
+  width: 135%;
+  height: 52%;
+  transform: rotate(-9deg);
+  background: radial-gradient(
+    closest-side,
+    rgb(var(--color-beam) / 0.5),
+    rgb(var(--color-beam) / 0.2) 55%,
+    rgb(var(--color-beam) / 0)
+  );
+}
+
+/* A narrower, brighter beam rising from the lower right. */
+.beamBright {
+  right: -38%;
+  top: 50%;
+  width: 110%;
+  height: 50%;
+  transform: rotate(-24deg);
+  background: radial-gradient(
+    closest-side,
+    rgb(var(--color-beam-light) / 0.4),
+    rgb(var(--color-beam-light) / 0.14) 48%,
+    rgb(var(--color-beam-light) / 0)
+  );
+}
+
+/* The pale light along the lower edge. */
+.beamLow {
+  left: 12%;
+  bottom: -34%;
+  width: 76%;
+  height: 62%;
+  background: radial-gradient(
+    closest-side,
+    rgb(var(--color-beam-light) / 0.42),
+    rgb(var(--color-beam) / 0.22) 52%,
+    rgb(var(--color-beam) / 0)
+  );
+}
+
+/* The scrim: a pale veil behind the headline, intro and button. */
+.scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    56% 62% at 24% 42%,
+    rgb(255 255 255 / 0.4) 0%,
+    rgb(255 255 255 / 0.18) 46%,
+    rgb(255 255 255 / 0) 74%
+  );
+}
+
+@media (max-width: 1023px) {
+  .scrim {
+    background: radial-gradient(
+      90% 46% at 30% 26%,
+      rgb(255 255 255 / 0.4) 0%,
+      rgb(255 255 255 / 0.18) 46%,
+      rgb(255 255 255 / 0) 74%
+    );
+  }
+}
+
+/* -------------------------------------------------------------------------
+   The copy, on the left; the visual on the right (under it below 1024 px)
+   ------------------------------------------------------------------------- */
+.copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 50%;
+  padding: max(148px, 19vh) 24px 96px clamp(24px, 6vw, 96px);
+  text-align: left;
+}
+
+.visual {
+  position: absolute;
+  top: 52%;
+  right: clamp(16px, 3vw, 48px);
+  width: min(48%, 740px);
+  transform: translateY(-50%);
+}
+
+/* Below 1024 px the copy and the visual stack, the visual held to the
+   card's lower edge, so any spare height sits between them. */
+@media (max-width: 1023px) {
+  .card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .copy {
+    max-width: none;
+    padding-bottom: 32px;
+  }
+
+  .visual {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: min(88%, 620px);
+    margin: auto auto 40px;
+    transform: none;
+  }
+}
+
+.title {
+  max-width: 12em;
+  font-size: clamp(2.625rem, 5.2vw, 5.5rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.accent {
+  display: block;
+  color: rgb(var(--color-hero-accent));
+}
+
+.italic {
+  font-style: italic;
+}
+
+.intro {
+  max-width: 36rem;
+  margin-top: 26px;
+  color: rgb(var(--color-hero-ink) / 0.86);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+.cta {
+  margin-top: 34px;
+}
+
+.cta,
+.cta:hover {
+  border-color: transparent;
+  background-color: rgb(var(--color-hero-accent));
+  color: rgb(255 255 255);
+}
+
+.cta:hover {
+  background-color: rgb(58 58 58);
+}
+
+@media (max-width: 767px) {
+  .copy {
+    padding: max(112px, 16svh) 18px 24px;
+  }
+
+  .visual {
+    width: calc(100% - 20px);
+    margin-bottom: 28px;
+  }
+
+  .title {
+    font-size: clamp(2.25rem, 10.5vw, 3rem);
+  }
+
+  .intro {
+    margin-top: 20px;
+    font-size: 1rem;
+  }
+
+  .cta {
+    margin-top: 28px;
+  }
+}
+
+/* The figure right after the card. */
+.figure {
+  position: relative;
+  z-index: 2;
+}

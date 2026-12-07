@@ -1,0 +1,200 @@
+/* ===========================================================================
+   MoleculeShader: the live dot drawing over its still picture, and the
+   caption under it. The figure takes the width its slot gives it.
+   =========================================================================== */
+
+.figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+}
+
+.frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 640 / 420;
+  filter: drop-shadow(0 10px 16px rgb(var(--color-hero-ink) / 0.22));
+}
+
+.still,
+.canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.6s ease;
+}
+
+/* The live drawing starts on the still picture's exact frame, so the cross-fade is invisible. */
+.canvas {
+  opacity: 0;
+}
+
+.frame[data-ready="true"] .canvas {
+  opacity: 1;
+}
+
+.frame[data-ready="true"] .still {
+  opacity: 0;
+}
+
+.caption {
+  margin-top: 8px;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  text-align: center;
+  color: rgb(var(--color-hero-ink));
+}
+
+@media (max-width: 767px) {
+  .canvas {
+    display: none;
+  }
+}
+
+.mascot {
+  position: absolute;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+}
+
+.frame[data-mascots="true"] .mascot {
+  opacity: 1;
+}
+
+.scientist {
+  left: 7.5%;
+  bottom: 61%;
+  width: 19%;
+  height: 41%;
+}
+
+.beer {
+  left: 64.5%;
+  bottom: 60%;
+  width: 16%;
+  height: 24%;
+}
+
+.open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: none;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.open:hover {
+  transform: scale(1.015);
+}
+
+.open:focus-visible {
+  outline: 2px solid rgb(var(--color-hero-accent));
+  outline-offset: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .open,
+  .open:hover {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---------- the swap: the molecule makes way for the alignment ---------- */
+
+.stage {
+  display: grid;
+}
+
+.layer {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.moleculeLayer {
+  transition:
+    opacity 450ms ease,
+    transform 450ms cubic-bezier(0.4, 0, 0.2, 1),
+    filter 450ms ease;
+}
+
+.stage[data-view="alignment"] .moleculeLayer {
+  opacity: 0;
+  transform: scale(0.86);
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+/* Above the card's grain, which would speckle the white figure. */
+.alignmentLayer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  align-self: center;
+  gap: 14px;
+  opacity: 0;
+  transform: translateY(16px) scale(0.96);
+  pointer-events: none;
+  transition:
+    opacity 300ms ease,
+    transform 300ms ease;
+}
+
+.alignmentLayer > :first-child {
+  width: 100%;
+}
+
+.stage[data-view="alignment"] .alignmentLayer {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  transition:
+    opacity 500ms ease 180ms,
+    transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1) 180ms;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px 0 14px;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  border-radius: 999px;
+  background: rgb(var(--color-hero-accent));
+  font-size: 0.875rem;
+  color: rgb(255 255 255);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.back:hover {
+  background: rgb(52 52 52);
+}
+
+.back:focus-visible {
+  outline: 2px solid rgb(var(--color-hero-accent));
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moleculeLayer,
+  .alignmentLayer,
+  .stage[data-view="alignment"] .moleculeLayer,
+  .stage[data-view="alignment"] .alignmentLayer {
+    transform: none;
+    filter: none;
+    transition: opacity 150ms linear;
+  }
+}

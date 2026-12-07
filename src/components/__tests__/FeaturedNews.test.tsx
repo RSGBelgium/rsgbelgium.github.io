@@ -1,26 +1,30 @@
 import { render, screen, within } from "@testing-library/react";
-import type { Post } from "@/interfaces/post";
+import type { PostWithPicture } from "@/lib/post-picture";
 import FeaturedNews from "../FeaturedNews";
 import { makePost } from "@/test-utils/fixtures";
 import { originalSrc } from "@/test-utils/next-image";
 
 const LOGO = "/images/logo/rsgBe.svg";
 
-const posts: Post[] = [
-  makePost({
-    slug: "news-1",
-    title: "First news article",
-    date: "2023-10-01",
-    coverImage: "/images/poster/news1.jpg",
-    excerpt: "This is the excerpt for the first news.",
-  }),
-  makePost({
-    slug: "news-2",
-    title: "Second news article",
-    date: "2023-10-02",
-    coverImage: "cover.jpg",
-    excerpt: "Excerpt for the second article.",
-  }),
+const posts: PostWithPicture[] = [
+  {
+    ...makePost({
+      slug: "news-1",
+      title: "First news article",
+      date: "2023-10-01",
+      excerpt: "This is the excerpt for the first news.",
+    }),
+    picture: { src: "/images/poster/news1.jpg", width: 1200, height: 1200 },
+  },
+  {
+    ...makePost({
+      slug: "news-2",
+      title: "Second news article",
+      date: "2023-10-02",
+      excerpt: "Excerpt for the second article.",
+    }),
+    picture: { src: "/images/photo_gallery/news2.webp", width: 1366, height: 768 },
+  },
   makePost({ slug: "news-3", title: "Third news article without image", date: "2023-10-03" }),
 ];
 
@@ -60,33 +64,18 @@ describe("FeaturedNews", () => {
     }
   });
 
-  test("gives every card a decorative picture: the cover image, or else the RSG-Belgium logo", () => {
+  test("shows each post's picture, or the RSG-Belgium logo, as a decorative image", () => {
     const { container } = render(<FeaturedNews posts={posts} />);
     // Decorative images (alt="") have no img role, so query the DOM directly.
-    const images = [...container.querySelectorAll("img")];
-    // A bare file name ("cover.jpg") is not a site path: that card shows the logo too.
-    expect(images.map(originalSrc)).toEqual(["/images/poster/news1.jpg", LOGO, LOGO]);
-    for (const image of images) expect(image).toHaveAttribute("alt", "");
-  });
-
-  test("shows a post's card image instead of its cover image", () => {
-    const { container } = render(
-      <FeaturedNews
-        posts={[
-          makePost({
-            slug: "both",
-            cardImage: "/images/poster/card.webp",
-            coverImage: "/images/poster/cover.jpg",
-          }),
-        ]}
-      />,
-    );
-    expect(originalSrc(container.querySelector("img")!)).toBe("/images/poster/card.webp");
-  });
-
-  test("crops cover images to the card, keeping their top, where a poster has its title", () => {
-    const { container } = render(<FeaturedNews posts={posts} />);
-    expect(container.querySelector("img")).toHaveClass("object-cover", "object-top");
+    const images = container.querySelectorAll("img");
+    expect(images).toHaveLength(3);
+    images.forEach((image) => expect(image).toHaveAttribute("alt", ""));
+    expect([...images].map(originalSrc)).toEqual([
+      "/images/poster/news1.jpg",
+      "/images/photo_gallery/news2.webp",
+      LOGO,
+    ]);
+    for (const card of screen.getAllByRole("article")) expect(card).toHaveClass("page-card");
   });
 
   test("links to all news", () => {

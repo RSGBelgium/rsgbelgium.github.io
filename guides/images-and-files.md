@@ -124,7 +124,9 @@ so the image stays where it is in the post:
 cardImage: "/images/poster/2026-10-15-beerformatics-ghent.webp"
 ```
 
-A post with neither `cardImage` nor `coverImage` shows the RSG-Belgium logo
+Without `cardImage` or `coverImage`, the card shows the first poster or photo
+in the post (an image from `/images/poster/` or `/images/photo_gallery/`; maps
+and logos are skipped). A post with none of these shows the RSG-Belgium logo
 on its card.
 
 ## Always write alt text

@@ -21,8 +21,8 @@
  *    drawing, e.g. an Inkscape poster) are rendered to WebP the same way.
  *    Plain drawings such as logos stay SVG.
  * 3. The favicons in public/favicon/ (PNGs, favicon.ico with 16, 32 and
- *    48 px icons, and the single-colour Safari pinned-tab icon) are
- *    generated from public/favicon/favicon.svg.
+ *    48 px icons, also copied to public/favicon.ico, and the single-colour
+ *    Safari pinned-tab icon) are generated from public/favicon/favicon.svg.
  *
  * Images that are already WebP (JPEG for covers), small enough and free of
  * metadata are left alone, and generated files are only written when their
@@ -95,10 +95,16 @@ const FAVICON_PNGS = [
   { file: "favicon/android-chrome-512x512.png", size: 512 }, // web manifest
   { file: "favicon/mstile-150x150.png", size: 270, margin: 0.2 }, // Windows tile, on the tile colour
   { file: "favicon/apple-touch-icon.png", size: 180, margin: 0.1, background: "#ffffff" }, // iOS shows transparency as black
+  { file: "favicon/favicon-48x48.png", size: 48, margin: 0.04, background: "#ffffff" }, // Google Search: a multiple of 48 px
+  { file: "favicon/favicon-96x96.png", size: 96, margin: 0.04, background: "#ffffff" },
+  { file: "favicon/favicon-144x144.png", size: 144, margin: 0.04, background: "#ffffff" },
 ];
 
-/** Icon sizes in favicon.ico, for browsers and tools that only read .ico files. */
-const ICO = { file: "favicon/favicon.ico", sizes: [16, 32, 48] };
+/**
+ * Icon sizes in favicon.ico, for browsers and tools that only read .ico files,
+ * also copied to the site root, where crawlers look without reading the page.
+ */
+const ICO = { files: ["favicon/favicon.ico", "favicon.ico"], sizes: [16, 32, 48] };
 
 /** The Safari pinned-tab icon: a single-colour copy of {@link FAVICON_SOURCE}. */
 const MASK_ICON = "favicon/safari-pinned-tab.svg";
@@ -334,7 +340,7 @@ async function generateFavicons() {
   }
   const icons = [];
   for (const size of ICO.sizes) icons.push({ size, png: await renderIcon(svg, { size }) });
-  await updateGenerated(ICO.file, encodeIco(icons), ICO.sizes.join("+"));
+  for (const file of ICO.files) await updateGenerated(file, encodeIco(icons), ICO.sizes.join("+"));
   await updateGenerated(MASK_ICON, Buffer.from(toMaskIcon(svg.toString("utf8"))), "SVG");
 }
 

@@ -10,35 +10,55 @@
  * This file follows Next.js App Router conventions for layouts.
  */
 import type { Metadata, Viewport } from "next";
-import { Inter, Roboto_Mono } from "next/font/google";
-// import cn from "classnames"; // cn might not be needed if body class is simple
+import { IBM_Plex_Mono, IBM_Plex_Sans, Source_Serif_4 } from "next/font/google";
 import { ThemeProvider } from "./providers"; // Import the new ThemeProvider
 import Header from "@/app/_components/header"; // Corrected path
 import Footer from "@/app/_components/footer"; // Corrected path
 import SkipLink from "@/app/_components/skip-link";
+import RevealObserver from "@/app/_components/reveal-observer";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/constants";
 import { BASE_OPEN_GRAPH, FEED_ALTERNATE_TYPES } from "@/lib/metadata";
 
 import "./globals.css"; // Ensure Tailwind/global styles are imported
 
-// Font setup (already configured from previous steps)
-const inter = Inter({
+/*
+ * The site's three typefaces (all SIL Open Font License), self-hosted by
+ * next/font at build time and exposed as CSS variables for tailwind.config.ts:
+ * - Source Serif 4 (--font-serif): headings, with its italic for the accent
+ *   line. A variable font with an optical-size axis, so display sizes get
+ *   the display cut.
+ * - IBM Plex Sans (--font-sans): text and buttons, the body font.
+ * - IBM Plex Mono (--font-mono): labels, captions and data.
+ * Only the Latin files are preloaded. next/font still declares the other
+ * subsets, which browsers fetch when a page needs them: Latin Extended for
+ * names such as Ž, ć and š, Greek for the letters in some posts.
+ */
+const sourceSerif = Source_Serif_4({
   subsets: ["latin"],
+  style: ["normal", "italic"],
+  axes: ["opsz"],
   display: "swap",
-  variable: "--font-inter",
+  variable: "--font-serif",
 });
 
-const roboto_mono = Roboto_Mono({
+const plexSans = IBM_Plex_Sans({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-roboto-mono",
+  variable: "--font-sans",
+});
+
+const plexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  display: "swap",
+  variable: "--font-mono",
 });
 
 /** Id of the <main> landmark, the target of the "Skip to main content" link. */
 const MAIN_CONTENT_ID = "main-content";
 
-/** Brand blue: Safari pinned-tab and Windows tile colour. */
-const BRAND_COLOR = "#004AAD";
+/** Brand black: Safari pinned-tab and Windows tile colour. */
+const BRAND_COLOR = "#1A1A1A";
 
 /**
  * Global site metadata for SEO and social platforms.
@@ -52,7 +72,9 @@ const BRAND_COLOR = "#004AAD";
  *   page with pageAlternates(), so a page can never inherit "/" as its canonical.
  * - `icons`: the RSG-Belgium mark, public/favicon/favicon.svg, for browsers that
  *   show SVG favicons. `npm run optimize:images` generates the other files in
- *   public/favicon/ from it (favicon.ico holds 16, 32 and 48 px icons).
+ *   public/favicon/ from it (favicon.ico holds 16, 32 and 48 px icons, and is
+ *   copied to the site root). Google Search wants a square favicon whose
+ *   size is a multiple of 48 px: the 48, 96 and 144 px PNGs, on white.
  */
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -75,6 +97,9 @@ export const metadata: Metadata = {
     icon: [
       { url: "/favicon/favicon.ico", sizes: "16x16 32x32 48x48" },
       { url: "/favicon/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon/favicon-48x48.png", sizes: "48x48", type: "image/png" },
+      { url: "/favicon/favicon-96x96.png", sizes: "96x96", type: "image/png" },
+      { url: "/favicon/favicon-144x144.png", sizes: "144x144", type: "image/png" },
       { url: "/favicon/favicon-32x32.png", sizes: "32x32", type: "image/png" },
       { url: "/favicon/favicon-16x16.png", sizes: "16x16", type: "image/png" },
     ],
@@ -91,16 +116,16 @@ export const metadata: Metadata = {
 /**
  * Site-wide viewport settings: the browser UI (address bar) colour.
  *
- * The colours are the `surface` token of each theme (see globals.css), the
- * colour of the sticky header, so the address bar and the header look like
- * one bar. Meta tags can't read CSS variables, hence the literal values.
- * Browsers choose by the operating system's colour scheme: a visitor who
- * picks the other theme with the site's switcher keeps the OS-based colour.
+ * The colours are the `background` token of each theme (see globals.css):
+ * the nav is a floating pill, so the page ground runs up to the address bar.
+ * Meta tags can't read CSS variables, hence the literal values. Browsers
+ * choose by the operating system's colour scheme: a visitor who picks the
+ * other theme with the site's switcher keeps the OS-based colour.
  */
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
-    { media: "(prefers-color-scheme: dark)", color: "#1E293B" },
+    { media: "(prefers-color-scheme: light)", color: "#F7F7F4" },
+    { media: "(prefers-color-scheme: dark)", color: "#0A0A0A" },
   ],
 };
 
@@ -118,7 +143,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${roboto_mono.variable}`}
+      className={`${sourceSerif.variable} ${plexSans.variable} ${plexMono.variable}`}
       suppressHydrationWarning
     >
       {/* Page background and text colours come from the theme tokens in globals.css. */}
@@ -140,6 +165,8 @@ export default function RootLayout({
             </main>
             <Footer />
           </div>
+          {/* Fades blocks marked data-reveal into place as they scroll into view. */}
+          <RevealObserver />
         </ThemeProvider>
       </body>
     </html>

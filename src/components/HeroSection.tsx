@@ -1,71 +1,119 @@
 /**
- * Hero/landing section component.
+ * Hero/landing section component: the home page's inset hero card.
  *
- * Renders a prominent hero section with headline, intro text, and call-to-action button.
- * The background is the brand gradient from the `hero-start`/`hero-end` tokens
- * (deeper in dark mode); white text stays above 6.4:1 contrast along all of it.
+ * A rounded card in pale tints of the Belgian flag, inset from the page
+ * edges, with fine grain over it. The floating nav pill sits inside its top
+ * edge. Inside, from back to front:
+ * 1. the ground: the flag's bands and soft grey beams, drawn with CSS gradients,
+ *    and anything passed as `ground` on top of them (the WebGL beam shader,
+ *    which fades in over the CSS beams);
+ * 2. a pale scrim behind the copy;
+ * 3. the grain;
+ * 4. the copy, on the left: the headline (the page's h1, in Source Serif 4,
+ *    with an optional accent line whose last word is italic), the intro and
+ *    the button;
+ * 5. anything passed as `visual`, on the right (under the copy below 1024
+ *    px): the hero's figure, the dot drawing of a protein on its DNA.
+ * Anything passed as `figure` is placed right after the card (the alignment).
  */
 
-import React from "react";
-import Button from "./Button"; // Assuming Button is in the same directory or adjust path
-import Container from "@/app/_components/container"; // Common container
-import Image from "next/image";
+import type { ReactNode } from "react";
+import Button from "./Button";
+import styles from "./HeroSection.module.css";
 
 interface HeroSectionProps {
+  /**
+   * The headline: the page's h1, as one string (the copy is swapped by its
+   * exact text). Its last `accentWords` words go on their own line, the last
+   * one in italic.
+   */
   headline: string;
+  /** How many of the headline's last words form the accent line (default 2). A headline with no more words than that has no accent line. */
+  accentWords?: number;
   introText: string;
   ctaLabel: string;
   ctaLink: string;
+  /** Drawn over the CSS beams and under the scrim, grain and copy: the animated ground. */
+  ground?: ReactNode;
+  /** The hero's figure, inside the card beside the copy. */
+  visual?: ReactNode;
+  /** Placed right after the card. */
+  figure?: ReactNode;
 }
 
 /**
- * Displays a hero section with headline, intro, and CTA button.
+ * The headline with its accent line: the last `accentWords` words on their
+ * own line, the last one in italic. The text reads exactly as `text`.
+ *
+ * @param text - The headline, e.g. "Welcome to RSG Belgium"
+ * @param accentWords - How many of its last words form the accent line
+ */
+function Headline({ text, accentWords }: { text: string; accentWords: number }) {
+  const words = text.trim().split(/\s+/);
+  if (accentWords < 1 || words.length <= accentWords) return <>{text}</>;
+  const lead = words.slice(0, -accentWords).join(" ");
+  const accent = words.slice(-accentWords);
+  const last = accent.pop();
+  return (
+    <>
+      {lead}{" "}
+      <span className={styles.accent}>
+        {accent.length > 0 && `${accent.join(" ")} `}
+        <span className={styles.italic}>{last}</span>
+      </span>
+    </>
+  );
+}
+
+/**
+ * Displays the hero card with headline, intro and CTA button.
  *
  * @param headline - Main headline text
+ * @param accentWords - How many of the headline's last words form the accent line
  * @param introText - Supporting intro text
  * @param ctaLabel - Call-to-action button label
  * @param ctaLink - Call-to-action button link
+ * @param ground - Optional animated ground (over the CSS beams)
+ * @param visual - Optional figure inside the card, beside the copy
+ * @param figure - Optional figure right after the card
  */
-const HeroSection: React.FC<HeroSectionProps> = ({ headline, introText, ctaLabel, ctaLink }) => {
+const HeroSection = ({
+  headline,
+  accentWords = 2,
+  introText,
+  ctaLabel,
+  ctaLink,
+  ground,
+  visual,
+  figure,
+}: HeroSectionProps) => {
   return (
-    <section className="bg-gradient-to-r from-hero-start to-hero-end text-primary-foreground py-20 md:py-32">
-      <Container>
-        <div className="max-w-3xl mx-auto flex flex-col md:flex-row items-center md:items-start text-center md:text-left gap-8">
-          <div className="flex-shrink-0 flex justify-center md:justify-start w-full md:w-auto">
-            {/* The logo's black lettering is hard to read on the gradient, so it sits on a
-                tile in both themes: in light mode on a white (surface) tile, padded so both
-                variants are 240px wide; in dark mode the variant with grey lettering, which
-                has its own dark tile (rounded here). An image can't follow the colour
-                tokens, hence the dark: classes.
-                The logo is the only image on the site that is `priority` (preloaded, never
-                lazy): it is at the top of the home page. Both variants are, because the
-                theme is only known in the browser; each SVG is about 20 KB. */}
-            <Image
-              src="/images/logo/rsgBe.svg"
-              alt="RSG Belgium Logo"
-              width={240}
-              height={240}
-              priority
-              className="dark:hidden rounded-2xl bg-surface p-3 shadow-md"
-            />
-            <Image
-              src="/images/logo/rsgBe_light.svg"
-              alt="RSG Belgium Logo"
-              width={240}
-              height={240}
-              priority
-              className="hidden dark:block rounded-2xl"
-            />
-          </div>
-          <div className="flex-1">
-            <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-6">{headline}</h1>
-            <p className="text-lg md:text-xl mb-10 leading-relaxed">{introText}</p>
-            <Button href={ctaLink} size="lg" variant="inverse">
-              {ctaLabel}
-            </Button>
-          </div>
+    <section className={styles.hero}>
+      <div className={`${styles.card} grain`}>
+        <div className={styles.ground} aria-hidden="true">
+          <span className={`${styles.beam} ${styles.beamWide}`} />
+          <span className={`${styles.beam} ${styles.beamBright}`} />
+          <span className={`${styles.beam} ${styles.beamLow}`} />
+          {ground}
         </div>
-      </Container>
+        <div className={styles.scrim} aria-hidden="true" />
+
+        <div className={styles.copy}>
+          <h1 className={styles.title} data-beam-zone>
+            <Headline text={headline} accentWords={accentWords} />
+          </h1>
+          <p className={styles.intro} data-beam-zone>
+            {introText}
+          </p>
+          <Button href={ctaLink} size="lg" variant="primary" className={styles.cta}>
+            {ctaLabel}
+          </Button>
+        </div>
+
+        {visual && <div className={styles.visual}>{visual}</div>}
+      </div>
+
+      {figure && <div className={styles.figure}>{figure}</div>}
     </section>
   );
 };

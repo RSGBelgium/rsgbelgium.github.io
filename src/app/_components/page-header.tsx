@@ -4,9 +4,11 @@
  *
  * Every page except the home page (which has its hero) and the news posts
  * (which have their own header) starts with it, so page titles look the same
- * everywhere: left-aligned on the page-width wrapper, 36px on phones and
- * 44px from `md`. Headings further down the page are `<h2>`s, styled with
- * SECTION_HEADING so they stay clearly smaller than the title.
+ * everywhere: left-aligned on the page-width wrapper, in Source Serif 4 at
+ * the hero's weight, from 44px on phones to 72px on wide screens, with the
+ * description in IBM Plex Sans below. Headings further down the page are
+ * `<h2>`s, styled with SECTION_HEADING so they stay clearly smaller than
+ * the title.
  */
 
 type PageHeaderProps = {
@@ -16,11 +18,11 @@ type PageHeaderProps = {
   eyebrow?: string;
 };
 
-/** Classes for a page's section headings (`<h2>`): 24px on phones, 30px from `md`. */
-export const SECTION_HEADING = "text-2xl md:text-3xl font-bold tracking-tight leading-snug";
+/** Classes for a page's section headings (`<h2>`): Source Serif 4, 30px on phones to 44px. */
+export const SECTION_HEADING = "font-serif text-title font-normal text-balance";
 
-/** Classes for a short label above a title or heading, e.g. "Error 404": small pink capitals. */
-export const EYEBROW = "text-sm font-semibold uppercase tracking-wide text-accent-strong";
+/** Classes for a short label above a title or heading, e.g. "Error 404": small monospaced capitals. */
+export const EYEBROW = "mono-label text-accent-strong";
 
 /**
  * Displays a page's title (`<h1>`) and description.
@@ -34,12 +36,10 @@ export const EYEBROW = "text-sm font-semibold uppercase tracking-wide text-accen
  */
 export function PageHeader({ title, description, eyebrow }: PageHeaderProps) {
   return (
-    <div className="pt-10 pb-8 md:pt-16 md:pb-12">
-      {eyebrow && <p className={`${EYEBROW} mb-2`}>{eyebrow}</p>}
-      <h1 className="text-4xl md:text-6xl font-bold tracking-tight leading-tight text-balance">
-        {title}
-      </h1>
-      <p className="mt-4 max-w-3xl text-lg md:text-xl leading-relaxed text-foreground-muted">
+    <div className="pb-10 pt-8 md:pb-16 md:pt-14">
+      {eyebrow && <p className={`${EYEBROW} mb-5`}>{eyebrow}</p>}
+      <h1 className="font-serif text-display font-normal text-balance">{title}</h1>
+      <p className="mt-5 max-w-[40rem] text-lg leading-relaxed text-foreground-muted text-pretty md:mt-6 md:text-xl">
         {description}
       </p>
     </div>

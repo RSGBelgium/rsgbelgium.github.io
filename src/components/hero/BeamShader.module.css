@@ -1,0 +1,32 @@
+/* ===========================================================================
+   BeamShader: the WebGL canvas over the hero card's CSS ground, and the still
+   picture of the beams that phones get instead.
+   =========================================================================== */
+
+/* Over the card's CSS ground, under its grain and copy. Transparent until the
+   first frame is drawn, then it fades in over the ground. */
+.beams {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  pointer-events: none;
+}
+
+.beams[data-ready="true"] {
+  opacity: 1;
+}
+
+.beamsStill {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .beams {
+    display: none;
+  }
+}

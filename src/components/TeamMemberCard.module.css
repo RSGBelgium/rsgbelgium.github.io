@@ -1,0 +1,55 @@
+/*
+ * A team member's card (TeamMemberCard.tsx): the plate (photo or monogram),
+ * the head (name, board role, affiliation) and the body (bio, "Read more",
+ * profile links).
+ *
+ * On phones the plate and the head share the first row and the body runs
+ * under both, the full width of the card. From `sm` the plate stands on the
+ * left of the card and the head and the body are stacked beside it. The
+ * body fills the rest of the card's height, so the profile links of the
+ * cards in a row sit level at the bottom.
+ */
+
+.card {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  grid-template-areas:
+    "plate head"
+    "body body";
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  gap: 1.25rem 1rem;
+  padding: 1.25rem;
+}
+
+.plate {
+  grid-area: plate;
+}
+
+.head {
+  grid-area: head;
+  align-self: center;
+}
+
+.body {
+  grid-area: body;
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .card {
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    grid-template-areas:
+      "plate head"
+      "plate body";
+    gap: 1rem 1.75rem;
+    padding: 1.5rem;
+  }
+
+  .head {
+    align-self: start;
+  }
+}

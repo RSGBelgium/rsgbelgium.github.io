@@ -4,8 +4,8 @@
  * Presents our sponsorship proposals, one card per event, and how to get in
  * touch. Each proposal is a PDF in public/assets/pdf/, published as its
  * authors designed it; the facts on its card come from it, so update the two
- * together. The homepage (src/components/SponsorCallout.tsx) and the footer
- * link here; the header doesn't.
+ * together. The header, the footer and the homepage
+ * (src/components/SponsorCallout.tsx) link here.
  *
  * Each card has one link, its PDF, stretched over the whole card
  * (`link-card` in globals.css, as on the Contact page). It is a plain `<a>`,
@@ -18,6 +18,7 @@ import type { Metadata } from "next";
 import Container from "@/app/_components/container";
 import { EYEBROW, PageHeader, SECTION_HEADING } from "@/app/_components/page-header";
 import { breakBeforeAt } from "@/components/ContactChannels";
+import { IconArrowRight } from "@/components/icons";
 import { formatFileSize, readPublicFileSize } from "@/lib/file-size";
 import { pageAlternates } from "@/lib/metadata";
 import { SPONSOR_PAGE } from "@/lib/navigation";
@@ -124,39 +125,45 @@ export default function SponsorPage() {
         description="Put your organization in front of the next generation of bioinformatics talent. Our events bring together master's students, PhD students and postdocs from universities across Belgium, and your support goes straight into them."
       />
       <div className="pb-16 md:pb-24">
-        <ul className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-4 md:gap-5 lg:grid-cols-2">
           {PROPOSALS.map((proposal) => (
             <li
               key={proposal.pdf}
-              className="link-card flex flex-col rounded-lg border border-border bg-surface p-6 shadow-md transition-shadow hover:shadow-lg md:p-8"
+              data-reveal=""
+              className="page-card link-card lift group flex flex-col p-6 md:p-8"
             >
               <p className={EYEBROW}>{proposal.kind}</p>
-              <h2 className={`${SECTION_HEADING} mt-1`}>{proposal.name}</h2>
-              <p className="mt-3 text-lg leading-relaxed">{proposal.summary}</p>
-              <dl className="mt-6 space-y-4">
+              <h2 className="mt-3 font-serif text-[1.75rem] font-normal leading-tight md:text-[2rem]">
+                {proposal.name}
+              </h2>
+              <p className="mt-3 text-lg leading-relaxed text-foreground-muted text-pretty">
+                {proposal.summary}
+              </p>
+              <dl className="mt-6 space-y-3">
                 {proposal.facts.map(({ term, details }) => (
-                  <div key={term}>
-                    <dt className="font-semibold">{term}</dt>
-                    <dd className="text-foreground-muted">{details}</dd>
+                  <div key={term} className="rounded-xl bg-surface-muted px-4 py-3">
+                    <dt className="mono-label text-foreground-muted">{term}</dt>
+                    <dd className="mt-1 leading-relaxed">{details}</dd>
                   </div>
                 ))}
               </dl>
               {/* mt-auto keeps the links of both cards on one line when they sit side by side. */}
-              <p className="mt-auto pt-6">
+              <p className="mt-auto flex items-center gap-2 pt-6">
                 <a
                   href={proposal.pdf}
-                  className="link-card-link font-medium text-link hover:underline after:rounded-lg"
+                  className="link-card-link font-medium text-link hover:underline after:rounded-card"
                 >
                   {`${proposal.linkText} (PDF, ${formatFileSize(readPublicFileSize(proposal.pdf))})`}
                 </a>
+                <IconArrowRight className="h-5 w-5 shrink-0 opacity-60 transition-opacity group-hover:opacity-100" />
               </p>
             </li>
           ))}
         </ul>
 
-        <div className="mt-12 rounded-lg border border-border bg-surface p-6 md:p-8">
-          <h2 className={`${SECTION_HEADING} mb-3`}>Get in Touch</h2>
-          <p className="text-lg leading-relaxed">
+        <div data-reveal="" className="ground-card mt-16 p-8 sm:p-10 md:mt-24 lg:p-14">
+          <h2 className={`${SECTION_HEADING} mb-4`}>Get in Touch</h2>
+          <p className="max-w-2xl text-lg leading-relaxed text-card-foreground/85">
             To sponsor one of our events, or with any question about the proposals, e-mail us at{" "}
             {/* The inline-block moves the address and its full stop to the next line whole,
                 instead of breaking the address after "rsg-"; on the narrowest phones it
@@ -164,7 +171,7 @@ export default function SponsorPage() {
             <span className="inline-block [overflow-wrap:anywhere]">
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
-                className="text-link underline underline-offset-2 transition-colors hover:text-accent-strong"
+                className="text-card-foreground underline underline-offset-2 transition-colors hover:text-beam-light"
               >
                 {breakBeforeAt(CONTACT_EMAIL)}
               </a>

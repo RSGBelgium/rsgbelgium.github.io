@@ -1,0 +1,248 @@
+/* ===========================================================================
+   AlignmentFigure: the band under the hero card.
+
+   A printed figure: white with its own fixed inks in both themes, so the
+   residue colours always sit on the same white. The residue colours are the
+   data tokens (data-1 hydrophobic, data-2 polar, data-3 charged), with
+   their values as fallbacks.
+   =========================================================================== */
+
+.band {
+  padding-top: 16px;
+}
+
+@media (max-width: 767px) {
+  .band {
+    padding-top: 10px;
+  }
+}
+
+.figure {
+  --ink: #1a1a1a;
+  --body: #3d3d3d;
+  --muted: #5c5c5c;
+  --faint: #6b6b6b;
+  --hydrophobic: rgb(var(--color-data-1, 26 26 26));
+  --polar: rgb(var(--color-data-2, 242 194 0));
+  --charged: rgb(var(--color-data-3, 224 49 43));
+  display: grid;
+  grid-template-columns: minmax(220px, 23%) 1fr;
+  column-gap: clamp(24px, 4vw, 64px);
+  align-items: center;
+  margin: 0;
+  padding: clamp(28px, 3.4vw, 48px) clamp(24px, 3.6vw, 56px);
+  border-radius: 20px;
+  background: #ffffff;
+  color: var(--ink);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.06),
+    0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+:global(.dark) .figure {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+/* The page's focus colour is made for the page's ground; the figure is always white. */
+.figure :focus-visible {
+  outline-color: #9a2ba6;
+}
+
+@media (max-width: 1023px) {
+  .figure {
+    grid-template-columns: 1fr;
+    row-gap: 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  .figure {
+    padding: 22px 18px;
+    border-radius: 14px;
+  }
+}
+
+/* In the hero, in the molecule's place: the caption above the alignment. */
+.figure.compact {
+  grid-template-columns: 1fr;
+  row-gap: 18px;
+  padding: clamp(20px, 2.4vw, 30px);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.35);
+}
+
+.compact .title {
+  font-size: 1.5rem;
+}
+
+.compact .legend {
+  margin-top: 12px;
+}
+
+/* ---------- the caption: what the figure is, then how to read it ---------- */
+
+.caption {
+  display: block;
+}
+
+.head {
+  display: block;
+}
+
+.title {
+  display: block;
+  font-size: 1.875rem;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.meta {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.6875rem;
+  line-height: 1.6;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.meta > span {
+  display: block;
+}
+
+.legend,
+.data {
+  display: block;
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
+.legend {
+  margin-top: 18px;
+  color: var(--body);
+}
+
+.data {
+  margin-top: 10px;
+  color: var(--muted);
+}
+
+.link {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: rgba(0, 0, 0, 0.3);
+  text-underline-offset: 0.2em;
+}
+
+.link:hover {
+  text-decoration-color: currentColor;
+}
+
+/* ---------- the alignment ----------
+   Sizes are in em of the block's font size, which fits the block's columns
+   into the alignment's width: a name column of 6.3em and .8em per residue. */
+
+.alignment {
+  container-type: inline-size;
+}
+
+.wide {
+  --span: var(--cols);
+}
+
+/* phones: the alignment wraps into two blocks, as printed alignments do */
+.split {
+  --span: 29;
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .wide {
+    display: none;
+  }
+
+  .split {
+    display: grid;
+    gap: 16px;
+  }
+}
+
+.block {
+  font-size: min(17px, calc(100cqi / (6.3 + var(--span) * 0.8)));
+  line-height: 1;
+}
+
+.row {
+  display: flex;
+  height: 1.36em;
+}
+
+.name {
+  display: flex;
+  flex: 0 0 7.68em; /* 6.3em of the block, at this element's .82em */
+  align-items: center;
+  font-size: 0.82em;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+.cell {
+  display: flex;
+  flex: 0 0 0.8em;
+  align-items: center;
+  justify-content: center;
+  color: var(--body);
+}
+
+.ruler {
+  height: 1.25em;
+}
+
+.ruler .cell {
+  position: relative;
+}
+
+.tick {
+  position: absolute;
+  bottom: 0.2em;
+  left: 50%;
+  font-size: 0.74em;
+  color: var(--faint);
+  transform: translateX(-50%);
+}
+
+.hydrophobic {
+  background: var(--hydrophobic);
+  color: #ffffff;
+}
+
+.polar {
+  background: var(--polar);
+  color: #1a1a1a;
+}
+
+.charged {
+  background: var(--charged);
+  color: #ffffff;
+}
+
+/* The fill-in (AlignmentFigure): armed hides the residues, filling brings
+   them in column by column, 45 ms apart. The names and the ruler stay. */
+.figure[data-fill="armed"] .residue {
+  opacity: 0;
+}
+
+.figure[data-fill="filling"] .residue {
+  opacity: 1;
+  transition: opacity 320ms ease;
+  transition-delay: calc(var(--c) * 45ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .figure .residue {
+    opacity: 1 !important;
+    transition: none !important;
+  }
+}

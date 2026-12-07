@@ -32,14 +32,15 @@ describe("Discord page", () => {
     ).toBeInTheDocument();
   });
 
-  test("links to the invite, in a new tab", () => {
+  test("links to the invite, in a new tab, from the white button on the deep blue card", () => {
     render(<DiscordPage />);
     const invite = screen.getByRole("link", {
       name: "Join Our Discord Server (opens in a new tab)",
     });
     expect(invite).toHaveAttribute("href", DISCORD_INVITE_URL);
     expect(invite).toHaveAttribute("target", "_blank");
-    expect(invite).toHaveClass("button-primary");
+    expect(invite).toHaveClass("button-paper");
+    expect(invite.closest("section")).toHaveClass("ground-card");
   });
 
   test("sets its title and canonical URL", () => {
